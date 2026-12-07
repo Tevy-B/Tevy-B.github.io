@@ -1,4 +1,7 @@
 ---
+evidenceSummary:
+  contribution: "Built MATLAB tools and used Monte Carlo methods to analyze measurement error."
+  observed: "Research visuals, reports, and a presentation drawing on approximately 17 million data points."
 order: 1
 archived: true
 name: NIST Surface Measurement

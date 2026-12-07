@@ -1,4 +1,7 @@
 ---
+evidenceSummary:
+  contribution: "Chose and visualized service KPIs using Tableau and Excel."
+  observed: "Public workbook covering 75,513 complaints."
 order: 4
 name: Financial Complaint Analytics
 title: Turning complaint records into decision signals

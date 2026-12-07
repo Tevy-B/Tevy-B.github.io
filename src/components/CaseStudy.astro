@@ -4,9 +4,10 @@ import type { CollectionEntry } from 'astro:content';
 import Site from '../layouts/Site.astro';
 const { entry, next } = Astro.props as { entry: CollectionEntry<'work'>; next?: CollectionEntry<'work'> };
 const { data } = entry;
-const section = data.archived ? '/archive/' : '/work/';
-const sectionLabel = data.archived ? 'Project archive' : 'All work';
+const section = data.lab ? '/lab/' : data.archived ? '/archive/' : '/work/';
+const sectionLabel = data.lab ? 'Product Lab' : data.archived ? 'Project archive' : 'All work';
 const { Content, headings } = await render(entry);
+const quickLink = data.quickLink && headings.find(({ text }) => text === data.quickLink?.heading);
 ---
 <Site title={data.name} description={data.description}>
   <header class="case-header">
@@ -30,6 +31,13 @@ const { Content, headings } = await render(entry);
       {data.evidence && <a class="text-link" href={data.evidence.href}>{data.evidence.label} →</a>}
     </nav>
     <article class="prose">
+      {data.evidenceSummary && (
+        <dl class="evidence-summary">
+          <div><dt>My contribution</dt><dd>{data.evidenceSummary.contribution}</dd></div>
+          <div><dt>Documented result</dt><dd>{data.evidenceSummary.observed}</dd></div>
+        </dl>
+      )}
+      {quickLink && <p class="case-jump"><a class="text-link" href={`#${quickLink.slug}`}>{data.quickLink?.label} →</a></p>}
       <Content />
       {data.artifact && (
         <figure class="case-artifact">
