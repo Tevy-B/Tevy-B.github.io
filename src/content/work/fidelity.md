@@ -18,6 +18,10 @@ Money Market trading and cash management workflows bring together business stake
 
 I partner with business and technology stakeholders to understand workflows and write functional requirements, user stories, and acceptance criteria. I contribute to roadmap discussions and backlog refinement by surfacing implementation risks and dependencies and weighing them against business value and feasibility. Product owners and partner teams participate in prioritization and release decisions.
 
+## Technical approach
+
+I trace business workflows through system and data dependencies to identify where a proposed change may affect another team or an existing operational process. Those dependencies inform acceptance criteria, test coverage, and release sequencing. I use issue triage and post-release checks to verify expected behavior with partner teams.
+
 ## From requirements to release
 
 I help make upcoming work ready for development by clarifying acceptance criteria and identifying cross-team dependencies. During delivery, I support user acceptance testing, issue triage, production releases, and post-release validation. That work connects the behavior stakeholders asked for with the behavior the team checks after release.

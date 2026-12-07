@@ -7,6 +7,7 @@ category: SaaS product development
 role: Technology Consultant (Contract)
 stage: Early-stage product validation
 period: June 2022–January 2023
+tools: [SaaS prototyping, Front-end and back-end integration, Pre-trained data models]
 motif: prototype
 evidence:
   label: Tadavo relaunch announcement
@@ -20,6 +21,10 @@ An early idea is hard to evaluate when the workflow only exists in requirements 
 ## My contribution
 
 I worked with a multidisciplinary startup team and researchers in a Northeastern University engagement. I helped shape the initial architecture, collaborated with UX designers to translate workflows into features, and integrated front-end and back-end components.
+
+## Technical approach
+
+The proof of concept needed a user-facing workflow connected to application logic and pre-trained models. I helped design the initial system architecture and implemented and integrated front-end and back-end components so stakeholders could try the workflow end to end. I worked with UX designers to turn requirements into functional features and used sprint feedback to guide testing, debugging, and iteration.
 
 ## Delivery and feedback
 

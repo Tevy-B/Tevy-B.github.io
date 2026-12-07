@@ -7,6 +7,7 @@ category: Applied AI research
 role: Student Researcher
 stage: Academic research sponsored by Toyota Research Institute
 period: September 2021–May 2022
+tools: [Common Lisp, Emacs, SLIME, Natural language processing]
 motif: research
 ---
 
@@ -17,6 +18,10 @@ The project explored automated story generation in a faculty-led academic initia
 ## My contribution
 
 I collaborated with researchers to test language-generation capabilities, investigate technical issues, and communicate implementation considerations. I created documentation and debugging tutorials to help collaborators work with the code and reproduce development steps.
+
+## Technical approach
+
+I worked in Common Lisp using Emacs and SLIME. I contributed to improving a discriminator network for a script-based story generator and translated decomposed story events into conceptual dependency representations. I documented debugging techniques and shared testing observations with the research team.
 
 ## Product relevance
 

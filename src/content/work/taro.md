@@ -6,6 +6,7 @@ description: Using customer interviews, market research, and prototyping to shap
 category: Zero-to-one product
 role: Product strategy and prototyping
 stage: Marketplace concept and MVP development
+tools: [Figma, Customer interviews, Competitive analysis, Financial forecasting]
 motif: marketplace
 evidence:
   label: Smith College coverage
@@ -19,6 +20,10 @@ Taro explored how a digital marketplace could help informal food vendors in Phno
 ## Discovery and scope
 
 I conducted customer discovery interviews and used market and competitor research to inform the concept. I worked on pricing and financial forecasts, translated needs into product requirements and MVP priorities, and created interactive Figma prototypes of vendor and customer workflows.
+
+## Technical approach
+
+I used Figma to prototype the marketplace from both sides. The flows showed how a customer would find a vendor and how a vendor would participate in the service. I paired the prototypes with requirements and a feature backlog so the team could discuss the minimum workflow needed for an MVP alongside pricing and operating assumptions.
 
 ## From prototype to pitch
 

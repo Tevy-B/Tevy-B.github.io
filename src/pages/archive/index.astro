@@ -1,20 +1,20 @@
 ---
 import Site from '../../layouts/Site.astro';
+import { getWork } from '../../site';
+const archive = await getWork(true);
 ---
 <Site title="Project Archive" description="Earlier research and academic projects by Tevy Bong.">
   <section class="wrap section">
     <header class="page-heading"><h1>Project archive</h1><p>Earlier work in applied research, analytics, and software development.</p></header>
     <div class="archive-grid">
-      <article>
-        <img src="/media/nist-surface.webp" alt="Surface texture visualization from the NIST additive manufacturing project" width="960" height="630" loading="lazy" />
-        <h2>NIST surface measurement research</h2><p>Developed analytical tools and applied statistical and Monte Carlo methods to study measurement quality across roughly 17 million data points.</p>
-      </article>
-      <article>
-        <img src="/media/valetbike.webp" alt="Home page of the ValetBike bike-sharing application" width="1200" height="551" loading="lazy" />
-        <h2>ValetBike</h2><p>Academic bike-sharing application with hands-on product planning, backlog prioritization, and MVP development.</p><a class="text-link" href="https://github.com/Tevy-B/valetbike">View the GitHub project →</a>
-      </article>
-      <article><h2>Library of Congress</h2><p>Collected and organized data on election systems and infrastructure across all 50 U.S. states.</p></article>
-      <article><h2>Statistical and Data Sciences coursework</h2><p>An archived academic analysis.</p><a class="text-link" href="/docs/mp5.html">Read the original report →</a></article>
+      {archive.map(({ id, data }) => (
+        <article>
+          {data.artifact && <img src={data.artifact.src} alt={data.artifact.alt} width={data.artifact.width} height={data.artifact.height} loading="lazy" />}
+          <h2>{data.name}</h2>
+          <p>{data.description}</p>
+          <a class="text-link" href={`/archive/${id}/`}>Read about {data.name} →</a>
+        </article>
+      ))}
     </div>
   </section>
 </Site>

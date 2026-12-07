@@ -189,3 +189,5 @@ img { display: block; max-width: 100%; height: auto; }
   .button { transition: none; }
 }
 .button.resume-link { color: var(--lime); padding-inline: .65rem; gap: .45rem; text-decoration: underline; }
+.case-artifact { margin: 2rem 0 0; }
+.case-artifact figcaption { margin-top: .65rem; color: var(--muted); font-size: .875rem; }

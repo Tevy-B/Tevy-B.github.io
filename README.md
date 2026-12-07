@@ -15,7 +15,7 @@ Open the URL printed by Astro. To check the deployable output, run `npm run buil
 
 ## Publishing content
 
-- Add a Markdown file to `src/content/work/` for a case study. Its filename becomes the URL under `/work/`. Copy the frontmatter from a neighboring entry and assign a unique `order`. The first three appear as homepage cards and the next two as text links.
+- Add a Markdown file to `src/content/work/` for a case study. Its filename becomes the URL under `/work/`. Copy the frontmatter from a neighboring entry and assign a unique `order`. The first three selected cases appear as homepage cards and the next two as text links. Set `archived: true` for supporting work under `/archive/`, with a separate display order. Use `tools` for verified methods and technologies and `artifact` for an original image with alt text, dimensions, and a caption.
 - Give each case a clear problem, your role, the decisions or trade-offs you can document, and actual outcomes. Label future experiments as proposals. Add an `evidence` link only for an artifact cleared for public sharing.
 - Add a page under `src/pages/insights/` when an article is ready and link it from its index. Update the lab index when an experiment changes stage.
 - Put web-ready assets in `public/media/`. The included Instrument Serif font files are licensed under the SIL Open Font License.
