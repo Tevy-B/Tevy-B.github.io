@@ -1,7 +1,7 @@
 # Phase III status
 
 **Deadline:** December 13, 2026
-**Current milestone:** 2B — deployed and verified
+**Current milestone:** 3A — Insights publication readiness confirmed
 **Deployed:** `master` at `04c93f3`
 
 ## Completed
@@ -29,8 +29,17 @@ Git history, older branches, and cached or downloaded copies may retain the reti
 - The homepage Résumé CTA opens the current PDF directly. Let’s Connect still lists the same PDF after the contact links.
 - The résumé uses approved wording that places the $1.7T+ figure at Fidelity’s business level. The Fidelity case cites Crane Data’s July 2026 rankings for $1.724 trillion in money fund assets.
 - The Ada IQ case, About page, and résumé use **Technology Consultant (Product Development)**. The supplied résumé documents **Technology Consultant (Contract)**, so the new wording uses the documented title stem and a functional qualifier. Dates and project claims are unchanged.
-- The seven legacy PDFs remain removed from the release candidate. No Git history changes.
+- The seven legacy PDFs were removed from the deployed site. No Git history changes.
 
 ## Checks and next action
 
-The Astro build passed. Targeted checks covered direct résumé access, the Contact path, source and title consistency, a one-page extractable PDF with no phone number, and the seven legacy 404s in the candidate. Production verification confirmed the homepage CTA and Contact link, the current PDF (HTTP 200), all seven retired URLs (HTTP 404), and the Ada IQ and Fidelity wording. Research publication and Anchor AI work are outside this milestone.
+The Astro build passed. Targeted checks covered direct résumé access, the Contact path, source and title consistency, a one-page extractable PDF with no phone number, and the seven legacy 404s in the candidate. Production verification confirmed the homepage CTA and Contact link, the current PDF (HTTP 200), all seven retired URLs (HTTP 404), and the Ada IQ and Fidelity wording. These are the recorded Milestone 2B results. Deployment verification was not repeated for Milestone 3A.
+
+## Milestone 3A
+
+The existing Astro Insights collection and article layout support metadata, an executive summary, Markdown research sections and comparison tables, image or chart assets, and a Sources list. Draft entries are excluded from public routes and listings. A valid publication date and at least one verified source are required for an entry to pass schema validation, including drafts. No implementation change, build, or deployment was needed.
+
+- Planned article: **The AI Infrastructure Bottleneck: How High-Bandwidth Memory Is Shaping AI Product Strategy**
+- Category: **Market Intelligence**
+- Suggested file: `src/content/articles/ai-infrastructure-bottleneck-hbm.md`
+- Next action: Supply the approved research, verified sources, and any cleared charts. Keep the working draft outside the public repository until ready for review.
