@@ -19,7 +19,7 @@ Open the URL printed by Astro. To check the deployable output, run `npm run buil
 - Give each case a clear problem, your role, the decisions or trade-offs you can document, and actual outcomes. Label future experiments as proposals. Add an `evidence` link only for an artifact cleared for public sharing.
 - Add a page under `src/pages/insights/` when an article is ready and link it from its index. Update the lab index when an experiment changes stage.
 - Put web-ready assets in `public/media/`. The included Instrument Serif font files are licensed under the SIL Open Font License.
-- Replace the public résumé PDF in `public/docs/` when an updated version is ready. The homepage and contact page share the URL in `src/site.ts`. Keep the public copy to one page and omit the phone number.
+- Replace the public résumé PDF in `public/docs/` when an updated version is ready. The homepage résumé button leads to the contact page, where the last row opens the PDF URL from `src/site.ts`. Keep the public copy to one page and omit the phone number.
 
 ## Pages release
 
