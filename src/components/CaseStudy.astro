@@ -4,8 +4,8 @@ import type { CollectionEntry } from 'astro:content';
 import Site from '../layouts/Site.astro';
 const { entry, next } = Astro.props as { entry: CollectionEntry<'work'>; next?: CollectionEntry<'work'> };
 const { data } = entry;
-const section = data.archived ? '/archive/' : '/work/';
-const sectionLabel = data.archived ? 'Project archive' : 'All work';
+const section = data.lab ? '/lab/' : data.archived ? '/archive/' : '/work/';
+const sectionLabel = data.lab ? 'Product Lab' : data.archived ? 'Project archive' : 'All work';
 const { Content, headings } = await render(entry);
 ---
 <Site title={data.name} description={data.description}>

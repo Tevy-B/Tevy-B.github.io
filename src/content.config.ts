@@ -11,6 +11,7 @@ const work = defineCollection({
       observed: z.string(),
     }).optional(),
     archived: z.boolean().default(false),
+    lab: z.boolean().default(false),
     tools: z.array(z.string()).optional(),
     artifact: z.object({
       src: z.string(),
