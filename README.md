@@ -19,7 +19,7 @@ Open the URL printed by Astro. To check the deployable output, run `npm run buil
 - Give each case a clear problem, your role, the decisions or trade-offs you can document, and actual outcomes. Label future experiments as proposals. Add an `evidence` link only for an artifact cleared for public sharing.
 - Add a page under `src/pages/insights/` when an article is ready and link it from its index. Update the lab index when an experiment changes stage.
 - Put web-ready assets in `public/media/`. The included Instrument Serif font files are licensed under the SIL Open Font License.
-- To add a cleared résumé, place the approved PDF in `public/docs/` and replace the résumé request link in the contact page with a descriptive PDF link. The site currently sends a résumé request by email.
+- Replace the public résumé PDF in `public/docs/` when an updated version is ready. The homepage and contact page share the URL in `src/site.ts`. Keep the public copy to one page and omit the phone number.
 
 ## Pages release
 
@@ -33,4 +33,4 @@ The Portfolio workflow also builds pull requests. The manual Actions deployment 
 - Taro role and operating timeline, MVP maturity, and original artifacts approved for publication.
 - Ada IQ title wording across the résumé and LinkedIn. The public case uses the supplied résumé title and dates shared by both documents.
 - Dataset methodology for the complaints dashboard and exact interpretation of NIST's reported accuracy figure before citing it.
-- Approval for the résumé PDF and any portrait or additional original artifacts.
+- Approval for any portrait or additional original artifacts.
