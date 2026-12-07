@@ -1,7 +1,7 @@
 # Phase III status
 
 **Deadline:** December 13, 2026
-**Current milestone:** 2A — privacy cleanup prepared for review
+**Current milestone:** 2B — professional wording and privacy cleanup ready for review
 **Production baseline:** `master` at `a7dc9a7`
 
 ## Completed
@@ -24,13 +24,13 @@ These paths should return HTTP 404 after the cleanup reaches production. Spaces 
 
 Production still serves the legacy PDFs until the branch cleanup is released. After approval and deployment, verify seven 404 responses and that Let’s Connect still links to a working current PDF. Git history, older branches, and cached or downloaded copies may retain the retired files. No history rewrite was performed.
 
-## Claims awaiting approval
+## Milestone 2B
 
-- **Fidelity AUM:** Current résumé, page 1 under Fidelity, in the matching `public/docs/` and Pages-root `docs/` PDF copies. Existing phrase: “over $1.7T in assets under management.” Option A: “Build and analyze systems that support Fidelity’s day-to-day money market trading and cash-management workflows.” Option B: retain a verified scope and date as business context once a dated source supports them.
-- **Ada IQ title:** `src/content/work/ada-iq.md`, `src/pages/about/index.astro`, their published HTML, and page 1 of the current résumé. The portfolio and résumé use “Technology Consultant (Contract).” The supplied LinkedIn export uses “Technical Product Consultant.” Confirm which title to use consistently and whether the contract qualifier should be retained.
-
-Both claims were left as written.
+- The homepage Résumé CTA opens the current PDF directly. Let’s Connect still lists the same PDF after the contact links.
+- The résumé uses approved wording that places the $1.7T+ figure at Fidelity’s business level. The Fidelity case cites Crane Data’s July 2026 rankings for $1.724 trillion in money fund assets.
+- The Ada IQ case, About page, and résumé use **Technology Consultant (Product Development)**. The supplied résumé documents **Technology Consultant (Contract)**, so the new wording uses the documented title stem and a functional qualifier. Dates and project claims are unchanged.
+- The seven legacy PDFs remain removed from the release candidate. No Git history changes.
 
 ## Checks and next action
 
-Targeted local HTTP checks produced 404 for all seven retired paths and 200 for the current PDF. Verified the current PDF copies and the homepage-to-Contact résumé path. Production is pending approval. Next, approve the privacy release and confirm claim wording before any résumé or biography revision.
+The Astro build passed. Targeted checks covered direct résumé access, the Contact path, source and title consistency, a one-page extractable PDF with no phone number, and the seven legacy 404s in the candidate. Production remains pending approval. Approve deployment before checking the seven live legacy URLs again. Research publication and Anchor AI work are outside this milestone.

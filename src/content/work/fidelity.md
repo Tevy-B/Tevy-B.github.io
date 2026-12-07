@@ -17,6 +17,8 @@ motif: platform
 
 Money Market trading and cash management workflows bring together business stakeholders, operations teams, product owners, and engineers. Operations staff and product owners need clarity on which workflow conditions must hold after a change. Engineering partners need to know which data and downstream handoffs a release depends on.
 
+[Crane Data’s July 2026 U.S. money fund family rankings](https://k8.cranedata.com/archives/news/2026/7/) reported $1.724 trillion in money fund assets for Fidelity Investments. This is firm-level business context.
+
 ## My contribution
 
 I partner with business and technology stakeholders to understand workflows and write functional requirements, user stories, and acceptance criteria. I contribute to roadmap discussions and backlog refinement by surfacing implementation risks and dependencies and weighing them against business value and feasibility. Product owners and partner teams participate in prioritization and release decisions.

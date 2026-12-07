@@ -1,7 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { getWork, linkedIn } from '../site';
+import { getWork, linkedIn, resume } from '../site';
 const [work, archive] = await Promise.all([getWork(), getWork(true)]);
 const evidence = [
   { entry: work.find(({ id }) => id === 'financial-complaints'), path: '/work/', detail: 'A public Tableau workbook covering 75,513 complaints.' },
@@ -18,7 +18,7 @@ const evidence = [
         <div class="actions">
           <a class="button primary" href="#selected-work">Explore my work <span aria-hidden="true">↓</span></a>
           <a class="button secondary" href={linkedIn}>LinkedIn <span aria-hidden="true">→</span></a>
-          <a class="button resume-link" href="/contact/">Résumé <span aria-hidden="true">→</span></a>
+          <a class="button resume-link" href={resume}>Résumé <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="hero-figure" aria-hidden="true">
