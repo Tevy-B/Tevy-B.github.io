@@ -1,0 +1,20 @@
+---
+import Site from '../../layouts/Site.astro';
+import { getWork } from '../../site';
+const archive = await getWork(true);
+---
+<Site title="Project Archive" description="Earlier research and academic projects by Tevy Bong.">
+  <section class="wrap section">
+    <header class="page-heading"><h1>Project archive</h1><p>Earlier work in applied research, analytics, and software development.</p></header>
+    <div class="archive-grid">
+      {archive.map(({ id, data }) => (
+        <article>
+          {data.artifact && <img src={data.artifact.src} alt={data.artifact.alt} width={data.artifact.width} height={data.artifact.height} loading="lazy" />}
+          <h2>{data.name}</h2>
+          <p>{data.description}</p>
+          <a class="text-link" href={`/archive/${id}/`}>Read about {data.name} →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Site>

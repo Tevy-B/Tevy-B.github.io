@@ -1,0 +1,15 @@
+---
+import Site from '../../layouts/Site.astro';
+import { email, linkedIn, github } from '../../site';
+---
+<Site title="Contact" description="Contact Tevy Bong about product and technology opportunities or request a résumé.">
+  <section class="wrap section">
+    <header class="page-heading"><h1>Let’s connect.</h1><p>Get in touch about product, platform, or technical product opportunities.</p></header>
+    <div class="contact-list">
+      <a href={`mailto:${email}`}><span><strong>Email</strong><small>{email}</small></span><span aria-hidden="true">→</span></a>
+      <a href={linkedIn}><span><strong>LinkedIn</strong><small>Tevy Bong</small></span><span aria-hidden="true">→</span></a>
+      <a href={github}><span><strong>GitHub</strong><small>Tevy-B</small></span><span aria-hidden="true">→</span></a>
+      <a id="resume" href={`mailto:${email}?subject=R%C3%A9sum%C3%A9%20request`}><span><strong>Request my résumé</strong><small>Send an email request</small></span><span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Site>
