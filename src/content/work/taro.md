@@ -1,11 +1,14 @@
 ---
+quickLink:
+  label: See the four-screen redesign and MVP trade-off
+  heading: Retrospective redesign
 evidenceSummary:
   contribution: "Conducted discovery, developed pricing assumptions, and prototyped customer and vendor journeys."
   observed: "Marketplace concept, Figma flows, and MVP plan. Smith College reported the team’s 2021 Grinspoon Concept Award."
 order: 2
 name: Taro Food Delivery
 title: Designing a marketplace for informal food vendors
-description: Using customer interviews, market research, and prototyping to shape a food delivery concept for Phnom Penh.
+description: A two-sided marketplace concept for Phnom Penh, with a retrospective prototype that shows how order requests become vendor commitments.
 category: Zero-to-one product
 role: Product strategy and prototyping
 stage: Marketplace concept and MVP development
@@ -32,43 +35,60 @@ I used Figma to prototype the marketplace from both sides. The flows showed how 
 
 I coordinated product and technical work and presented strategy, forecasts, and implementation plans to judges. Smith College recognized Taro’s team with a 2021 Grinspoon Concept Award. The outputs of this work included a marketplace concept, prototype flows, and an MVP plan.
 
-## What I would test next
+## Retrospective redesign
 
-I would run a small pilot focused on whether vendors can list food and handle incoming orders during normal operations. Order completion, vendor effort, and repeat use would help determine which parts of the service to invest in next.
+**The decision:** Require vendor confirmation before a customer treats pickup as booked. This adds a step but gives vendors time to check stock and avoids sending customers to pick up an order the kitchen cannot fulfill.
 
-## Retrospective redesign: a request before a commitment
+The original customer mockup included onboarding, a cart, and checkout. The redesign explores an alternative within that ordering flow. It shows a pickup request as pending and keeps payment out of the prototype. The vendor, menu, prices, pickup times, and food imagery are illustrative.
 
-The original customer mockup included onboarding, a cart, and checkout. The redesign keeps the core ordering flow and asks a sharper product question: how can a customer tell whether a small vendor has actually accepted an order?
-
-The proposed prototype lets someone browse a kitchen, preview the menu, review a pickup request, and see its pending state. Vendor confirmation is a distinct step. The kitchen, menu, prices, and timing are fictional examples. This redesign is a new design exercise based on the original Taro concept.
-
-<figure class="taro-flow">
-  <div class="taro-flow-grid">
-    <img src="/media/taro-redesign-1.webp" width="390" height="820" loading="lazy" alt="Discover screen showing a fictional Phnom Penh kitchen that is taking orders." />
-    <img src="/media/taro-redesign-2.webp" width="390" height="820" loading="lazy" alt="Kitchen menu with dishes, prices in Cambodian riel, and a link to review the order." />
-    <img src="/media/taro-redesign-3.webp" width="390" height="820" loading="lazy" alt="Review screen with an itemized estimated total and a pickup window subject to confirmation." />
-    <img src="/media/taro-redesign-4.webp" width="390" height="820" loading="lazy" alt="Request sent screen marked pending confirmation, with no payment taken." />
-  </div>
-  <figcaption>Retrospective Figma prototype. Vendor, menu, prices, pickup times, and food imagery are illustrative.</figcaption>
-</figure>
+<div class="taro-flow taro-flow-grid">
+  <figure>
+    <img src="/media/taro-redesign-1.webp" width="390" height="820" loading="lazy" alt="A kitchen taking requests today." />
+    <figcaption><strong>Discover</strong><br />Show availability before a customer spends time browsing.</figcaption>
+  </figure>
+  <figure>
+    <img src="/media/taro-redesign-2.webp" width="390" height="820" loading="lazy" alt="A fictional menu and estimated prices in Cambodian riel." />
+    <figcaption><strong>Vendor menu</strong><br />Make the offered items and their prices clear before review.</figcaption>
+  </figure>
+  <figure>
+    <img src="/media/taro-redesign-3.webp" width="390" height="820" loading="lazy" alt="An itemized total and pickup window awaiting confirmation." />
+    <figcaption><strong>Review request</strong><br />Show the estimated total and pickup window before the customer submits.</figcaption>
+  </figure>
+  <figure>
+    <img src="/media/taro-redesign-4.webp" width="390" height="820" loading="lazy" alt="A request marked pending. No payment has been taken." />
+    <figcaption><strong>Pending confirmation</strong><br />Use a separate status so sending a request cannot be mistaken for booking pickup.</figcaption>
+  </figure>
+</div>
 
 ### Customer and vendor journey
 
 | Stage | Customer experience | Vendor operation |
 | --- | --- | --- |
-| Browse | See whether the kitchen is taking requests today. | Set an availability window and pause requests when busy. |
-| Review | Check items, estimated total, and pickup expectations. | Maintain a small editable menu for the current window. |
+| Discover | Find a nearby kitchen taking requests today. | Set an availability window or pause requests when busy. |
+| Check menu | Check available items, estimated total, and pickup expectations. | Maintain a small editable menu for the current window. |
 | Request | Send the request and see that it is pending. | Check stock and accept, decline, or propose a change. |
-| Confirm | See the confirmed items and pickup time, or decide whether to accept a change. | Publish the commitment the kitchen can fulfill. |
+| Confirm | See the confirmed items and pickup time, or decide whether to accept a change. | Commit to a specific order and pickup window. |
+| Pick up | Arrive within the confirmed window. | Hand off the order and record completion. |
 
 The trade-off is an extra confirmation step for customers and vendors. In a pilot, I’d check whether it prevents more wasted trips than it causes abandoned requests.
 
-### MVP options
+### MVP options to compare
 
-| Option | What it would teach | Operational cost |
+| Option | What it would teach | Vendor effort | Operating cost |
+| --- | --- | --- | --- |
+| Vendor directory | Whether customers search for nearby independent kitchens. | Update listings. | Low. No order coordination. |
+| Manually coordinated pickup requests | Whether customers will request an order and vendors can confirm it during service. | Check stock and respond to each request. | Manual coordination and missed-request follow-up. |
+| Marketplace with payments and delivery | Whether customers value integrated delivery and will pay for it. | Manage orders under delivery deadlines. | Payments, dispatch, refunds, and ongoing support. |
+
+**Proposed first test:** Run a small pickup pilot. A directory is enough if customers mainly want to discover vendors and can arrange pickup independently. If customers repeatedly abandon pickup because they need delivery, test that demand separately after vendors can reliably fulfill requests.
+
+### Proposed pilot measures
+
+| Measure | Definition | Decision it informs |
 | --- | --- | --- |
-| Vendor directory | Whether customers search for nearby independent kitchens. | Keep listings accurate. Limited evidence about order completion. |
-| Manually coordinated pickup requests | Whether customers will request an order and vendors can confirm it during service. | Vendor or coordinator time per request. |
-| Marketplace with payments and delivery | Whether customers value integrated delivery and will pay for it. | Payments, dispatch, refunds, and support before supply reliability is established. |
+| Confirmation rate | Confirmed requests ÷ submitted requests, including declined and expired requests in the denominator. | Whether to improve availability information or how requests reach vendors. |
+| Pickup completion | Completed pickups ÷ confirmed requests. | Whether customers have enough clarity about timing and handoff. |
+| Response time | Median time from request to first vendor response, with unanswered requests tracked separately. | Whether manual coordination fits the service window. |
+| Vendor effort | Median active handling minutes per reviewed request, including requests that are declined. | Whether the workflow is manageable during service and which step to simplify. |
 
-**Proposed first test:** Start with manually coordinated pickup requests. Compare the share of submitted requests that are confirmed, the share of confirmed orders picked up, and the median time and vendor effort to respond. Ask vendors why requests were declined or missed. A pilot would establish useful thresholds and inform whether delivery or integrated payments deserve investment.
+These measures would be collected in a pilot. The retrospective prototype has no observed results for them.

@@ -6,6 +6,7 @@ const work = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/work' }),
   schema: z.object({
     order: z.number().int(),
+    quickLink: z.object({ label: z.string(), heading: z.string() }).optional(),
     evidenceSummary: z.object({
       contribution: z.string(),
       observed: z.string(),

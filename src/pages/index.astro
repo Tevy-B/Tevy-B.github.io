@@ -2,7 +2,11 @@
 import Site from '../layouts/Site.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { getWork, linkedIn } from '../site';
-const work = await getWork();
+const [work, archive] = await Promise.all([getWork(), getWork(true)]);
+const evidence = [
+  { entry: work.find(({ id }) => id === 'financial-complaints'), path: '/work/', detail: 'A public Tableau workbook covering 75,513 complaints.' },
+  { entry: archive.find(({ id }) => id === 'nist'), path: '/archive/', detail: 'MATLAB tools and a surface visualization from measurement research.' },
+];
 ---
 <Site title="Product Strategy & Technology" description="Explore Tevy Bong’s work across investment platforms, early-stage products, customer analytics, and applied AI research.">
   <section class="hero">
@@ -10,7 +14,7 @@ const work = await getWork();
       <div class="hero-copy">
         <p class="eyebrow hero-kicker"><span aria-hidden="true"></span> Product Strategy &amp; Technology</p>
         <h1>Engineering depth.<br /><em>Product judgment.</em></h1>
-        <p class="hero-lead">I’m Tevy Bong, a Full Stack Software Engineer at Fidelity Investments. I turn business needs and technical constraints into product decisions teams can act on.</p>
+        <p class="hero-lead">I’m Tevy Bong, a Full Stack Software Engineer at Fidelity Investments. I work with product owners and operations teams to define platform requirements, weigh delivery trade-offs, and validate releases.</p>
         <div class="actions">
           <a class="button primary" href="#selected-work">Explore my work <span aria-hidden="true">↓</span></a>
           <a class="button secondary" href={linkedIn}>LinkedIn <span aria-hidden="true">→</span></a>
@@ -37,9 +41,13 @@ const work = await getWork();
     <div class="section-heading"><div><p class="eyebrow">Case studies</p><h2>Selected work</h2></div><a class="text-link" href="/work/">View all work <span aria-hidden="true">→</span></a></div>
     <div class="work-grid">{work.slice(0, 3).map((entry) => <WorkCard entry={entry} />)}</div>
     <div class="more-work">
-      {work.slice(3, 5).map(({ id, data }) => <a href={`/work/${id}/`}><span><span class="eyebrow">{data.category}</span><strong>{data.name}</strong></span><span aria-hidden="true">→</span></a>)}
+      {evidence.map(({ entry, path, detail }) => entry && (
+        <a href={`${path}${entry.id}/`}>
+          <span><span class="eyebrow">{entry.data.category}</span><strong>{entry.data.name}</strong><span class="card-summary">{detail}</span></span><span aria-hidden="true">→</span>
+        </a>
+      ))}
     </div>
-    <p class="archive-link"><a class="text-link" href="/lab/anchor-ai/">Explore Anchor AI, a product discovery experiment →</a></p>
+    <p class="archive-link"><a class="text-link" href="/lab/">Explore the Product Lab →</a><br /><span class="card-summary">AI evaluation, consumer onboarding, and FinTech information design.</span></p>
   </section>
   <section class="approach">
     <div class="wrap section approach-grid">
