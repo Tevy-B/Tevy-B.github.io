@@ -1,4 +1,7 @@
 ---
+evidenceSummary:
+  contribution: "Designed operator-facing workflows and contributed to enterprise data integration."
+  observed: "Workflow tools supporting approximately 2,500 manufacturing components."
 order: 6
 name: Vertex Pharmaceuticals
 title: Designing workflow tools for manufacturing operators

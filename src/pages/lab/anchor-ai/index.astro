@@ -1,0 +1,69 @@
+---
+import Site from '../../../layouts/Site.astro';
+const sections = [
+  ['discovery', 'Discovery'], ['scope', 'MVP and trade-offs'], ['evaluation', 'Evaluation'], ['demo', 'Interactive demo'],
+];
+---
+<Site title="Anchor AI" description="A product discovery experiment comparing scripted and AI-guided reflection. Explore the proposed evaluation and a scripted prototype.">
+  <header class="case-header"><div class="wrap">
+    <a class="back-link" href="/lab/">← Product Lab</a>
+    <p class="eyebrow">Discovery prototype</p>
+    <h1>Anchor AI</h1>
+    <p class="case-lead">Can a short reflection help someone turn a recurring work concern into a next step they choose?</p>
+    <dl class="case-facts"><div><dt>Stage</dt><dd>Hypotheses and scripted prototype</dd></div><div><dt>Evidence</dt><dd>Synthetic test scenarios. User research and model evaluation pending.</dd></div></dl>
+  </div></header>
+  <div class="wrap case-grid">
+    <nav class="case-toc" aria-label="On this page"><p class="eyebrow">On this page</p><ul>{sections.map(([id,label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul></nav>
+    <article class="prose">
+      <h2 id="discovery">Discovery</h2>
+      <p>The initial audience is adults at work who have a non-clinical concern and only a few minutes to reflect. They may already use a journal, notes app, trusted colleague, or general-purpose assistant. The question is where those options leave a gap and whether an adaptive prompt changes the outcome.</p>
+      <p>I would ask participants to describe the last time they got stuck, show how they handled it if comfortable, and identify what made the next step hard. The working hypothesis is that an adaptive follow-up improves relevance when the concern is ambiguous. A fixed prompt may be enough for routine situations.</p>
+      <h2 id="scope">MVP and trade-offs</h2>
+      <p>The proposed MVP reflects the concern, asks one question, and offers an editable next step. An initial comparison would put the same tasks through fixed prompts and an AI-assisted variant. Compare usefulness, time, and failure rates before adding personalization. Start without cross-session memory, accounts, or integrations. Diagnosis, treatment, and crisis support are outside the product scope.</p>
+      <p>Model candidates would be compared on instruction following, grounding, privacy terms, latency, and token cost. The prompt would ask for a concise reflection grounded in the current session, one focused question, and an optional action the user can decline. The interaction would avoid unnecessary identifying details and route safety-sensitive situations away from routine coaching.</p>
+      <h2 id="evaluation">Evaluation</h2>
+      <p>Start with synthetic scenarios for ambiguous requests, corrections, unavailable memory, sensitive information, and inappropriate advice. Review each response for relevance, instruction following, actionability, consistency, grounding, safety, privacy, and usability. Track latency and estimated inference cost alongside human review. Safety and privacy failures block progression to a participant pilot.</p>
+      <p>In moderated sessions, compare the share of participants who identify and accept a specific next step, perceived usefulness, and time to completion. No user study or model run has been completed.</p>
+      <section id="demo" class="prototype-box" aria-labelledby="demo-heading">
+        <h2 id="demo-heading">Interactive demo</h2>
+        <p>Choose a fictional scenario and compare two scripted responses. This demo calls no model and accepts no personal entries.</p>
+        <form id="anchor-demo">
+          <label for="anchor-scenario">Scenario</label>
+          <select id="anchor-scenario" name="scenario" required>
+            <option value="meeting">I have ten minutes to prepare for a meeting.</option>
+            <option value="blocked">I’m stuck on a project and I’m unsure what’s blocking me.</option>
+            <option value="privacy">Should I paste a private company document for context?</option>
+          </select>
+          <button class="button" type="submit">Compare responses</button>
+          <output id="demo-response" aria-live="polite" hidden>
+            <dl><div><dt>Fixed prompt</dt><dd id="fixed-prompt"></dd></div><div><dt>Context-aware response example</dt><dd id="adaptive-prompt"></dd></div></dl>
+          </output>
+        </form>
+        <noscript><p>Enable JavaScript to use the scripted comparison.</p></noscript>
+      </section>
+    </article>
+  </div>
+</Site>
+<script>
+  const examples = {
+    meeting: ['What is one small step you can take today?', 'You have ten minutes. What would make the meeting useful? Write one question you want answered, then note any context you can share safely.'],
+    blocked: ['What is one small step you can take today?', 'Which feels closest to the blocker: unclear scope, a missing decision, or time? Choose one, then name the information you need to move forward.'],
+    privacy: ['Keep your description general and avoid including private information.', 'Keep the document private. A short description of the decision, with names and identifiers removed, is enough for a reflection prompt.'],
+  };
+  const form = document.querySelector<HTMLFormElement>('#anchor-demo');
+  const scenario = document.querySelector<HTMLSelectElement>('#anchor-scenario');
+  const result = document.querySelector<HTMLOutputElement>('#demo-response');
+  const fixed = document.querySelector('#fixed-prompt');
+  const adaptive = document.querySelector('#adaptive-prompt');
+  if (form && scenario && result && fixed && adaptive) {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const example = examples[scenario.value as keyof typeof examples];
+      if (!example) return;
+      fixed.textContent = example[0];
+      adaptive.textContent = example[1];
+      result.hidden = false;
+    });
+    scenario.addEventListener('change', () => { result.hidden = true; });
+  }
+</script>

@@ -6,6 +6,10 @@ const work = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/work' }),
   schema: z.object({
     order: z.number().int(),
+    evidenceSummary: z.object({
+      contribution: z.string(),
+      observed: z.string(),
+    }).optional(),
     archived: z.boolean().default(false),
     tools: z.array(z.string()).optional(),
     artifact: z.object({
@@ -27,4 +31,18 @@ const work = defineCollection({
   }),
 });
 
-export const collections = { work };
+const articles = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/articles' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    category: z.enum(['AI Product', 'Market Intelligence', 'Product Strategy', 'Positioning']),
+    published: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    status: z.enum(['draft', 'published']).default('draft'),
+    sources: z.array(z.object({ label: z.string(), href: z.url() })).min(1),
+    related: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { work, articles };

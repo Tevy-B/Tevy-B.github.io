@@ -30,6 +30,12 @@ const { Content, headings } = await render(entry);
       {data.evidence && <a class="text-link" href={data.evidence.href}>{data.evidence.label} →</a>}
     </nav>
     <article class="prose">
+      {data.evidenceSummary && (
+        <dl class="evidence-summary">
+          <div><dt>My contribution</dt><dd>{data.evidenceSummary.contribution}</dd></div>
+          <div><dt>Documented result</dt><dd>{data.evidenceSummary.observed}</dd></div>
+        </dl>
+      )}
       <Content />
       {data.artifact && (
         <figure class="case-artifact">

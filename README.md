@@ -34,3 +34,9 @@ The Portfolio workflow also builds pull requests. The manual Actions deployment 
 - Ada IQ title wording across the résumé and LinkedIn. The public case uses the supplied résumé title and dates shared by both documents.
 - Dataset methodology for the complaints dashboard and exact interpretation of NIST's reported accuracy figure before citing it.
 - Approval for any portrait or additional original artifacts.
+
+## Insights and Anchor AI
+
+The Insights index and article routes include only Markdown entries marked `status: published` in `src/content/articles/`. Keep sensitive drafts entirely outside the repository. Each published entry needs a title, summary, category, publication date, and source links. An optional update date and related article IDs are supported. Use body headings for methodology, findings, comparisons, recommendations, and limitations. Store cleared charts in `public/media/` and include an accessible text alternative.
+
+Anchor AI's browser demo uses fictional scenarios and scripted responses. It accepts no user journal text and makes no model calls. The reproducible synthetic evaluation set is in `scripts/anchor/scenarios.json`. Run `node scripts/anchor/evaluate.mjs` to validate it. To summarize an actual review run, pass a local JSONL results file and optionally a JSON rate file with `inputPerMillion` and `outputPerMillion` USD rates. Use one row per scenario with `id`, `response`, `reviewer`, `criticalGate` (pass/fail), `latencyMs`, `inputTokens`, `outputTokens`, and `scores` (0–2 each for relevance, instructionFollowing, actionability, consistency, grounding, safety, privacy, and userExperience). Keep model runs, interview notes, and credentials out of public Git.

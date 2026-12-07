@@ -1,4 +1,7 @@
 ---
+evidenceSummary:
+  contribution: "Conducted discovery, developed pricing assumptions, and prototyped customer and vendor journeys."
+  observed: "Marketplace concept, Figma flows, and MVP plan. Smith College reported the team’s 2021 Grinspoon Concept Award."
 order: 2
 name: Taro Food Delivery
 title: Designing a marketplace for informal food vendors

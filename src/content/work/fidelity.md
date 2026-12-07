@@ -1,4 +1,7 @@
 ---
+evidenceSummary:
+  contribution: "Wrote requirements and acceptance criteria, surfaced dependencies, and supported release validation."
+  observed: "Requirements and release checks across enterprise workflows. Case-specific outcomes are confidential or unverified for publication."
 order: 1
 name: Fidelity Investments
 title: Delivering change on investment platforms
@@ -12,7 +15,7 @@ motif: platform
 
 ## The operating context
 
-Money Market trading and cash management workflows bring together business stakeholders, operations teams, product owners, and engineers. A change can touch several workflows or depend on work owned by another team, so requirements need to make both the operational need and the delivery dependencies clear.
+Money Market trading and cash management workflows bring together business stakeholders, operations teams, product owners, and engineers. Operations staff and product owners need clarity on which workflow conditions must hold after a change. Engineering partners need to know which data and downstream handoffs a release depends on.
 
 ## My contribution
 
@@ -24,7 +27,7 @@ I trace business workflows through system and data dependencies to identify wher
 
 ## From requirements to release
 
-I help make upcoming work ready for development by clarifying acceptance criteria and identifying cross-team dependencies. During delivery, I support user acceptance testing, issue triage, production releases, and post-release validation. That work connects the behavior stakeholders asked for with the behavior the team checks after release.
+I help make upcoming work ready for development by clarifying acceptance criteria and identifying cross-team dependencies. During delivery, I support user acceptance testing, issue triage, production releases, and post-release validation. The acceptance criteria define the behavior to check. Dependency mapping helps determine which scenarios and partner teams need to be included in validation.
 
 ## What I would measure
 

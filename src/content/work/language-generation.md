@@ -1,4 +1,7 @@
 ---
+evidenceSummary:
+  contribution: "Tested scripted story generation and documented debugging and implementation findings."
+  observed: "Research findings, documentation, and tutorials for collaborators."
 order: 5
 name: Language Generation Research
 title: Evaluating an automated story-generation system

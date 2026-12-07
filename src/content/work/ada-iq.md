@@ -1,4 +1,7 @@
 ---
+evidenceSummary:
+  contribution: "Designed and implemented parts of the initial architecture and integrated user workflows."
+  observed: "Working alpha using pre-trained models, iterated with stakeholder and client feedback."
 order: 3
 name: Ada IQ
 title: Building an alpha to test a SaaS concept
