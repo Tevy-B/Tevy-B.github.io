@@ -1,0 +1,32 @@
+---
+import Site from '../../layouts/Site.astro';
+import { linkedIn } from '../../site';
+const experience = [
+  ['July 2022–present', 'Fidelity Investments', 'Full Stack Software Engineer', 'Money Market trading and cash management technology, requirements, prioritization, and release validation.'],
+  ['June 2022–January 2023', 'Ada IQ / Northeastern University', 'Technology Consultant (Contract)', 'Early-stage SaaS validation with a multidisciplinary startup team.'],
+  ['September 2021–May 2022', 'Toyota Research Institute-sponsored project', 'Student Researcher', 'Academic NLP research on automated story generation.'],
+  ['June–August 2021', 'Vertex Pharmaceuticals', 'Process Excellence Intern', 'Operator-facing manufacturing workflows and enterprise integration.'],
+  ['January–August 2020', 'National Institute of Standards and Technology', 'Research Intern', 'Statistical analysis and measurement quality in additive manufacturing research.'],
+  ['August 2019–January 2020', 'Library of Congress', 'Research Intern', 'Research on election infrastructure across U.S. jurisdictions.'],
+];
+---
+<Site title="About & Experience" description="Tevy Bong’s experience in enterprise engineering, early-stage product development, entrepreneurship, and applied research.">
+  <section class="wrap section">
+    <header class="page-heading"><h1>About Tevy</h1><p>I work across product strategy, business analysis, and engineering. I’m interested in problems where understanding the workflow is as important as building the solution.</p></header>
+    <div class="editorial-grid">
+      <div class="prose">
+        <h2>How I got here</h2>
+        <p>At Fidelity Investments, I work with product owners, business stakeholders, and engineers to turn investment operations needs into clear requirements and testable platform changes. My experience spans discovery and design for a two-sided marketplace, early-stage SaaS validation, and applied research in language generation and measurement science.</p>
+        <h2>Education &amp; leadership</h2>
+        <p>I earned a B.A. in Computer Science with a minor in Statistical &amp; Data Sciences at Smith College in 2022. I served as president of the Society of Women Engineers chapter and helped develop Taro, whose team received a Grinspoon Concept Award.</p>
+        <p><a href={linkedIn} class="text-link">Connect on LinkedIn →</a></p>
+      </div>
+      <section aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading" class="timeline-heading">Experience</h2>
+        <ol class="timeline">
+          {experience.map(([period, organization, role, detail]) => <li><p class="eyebrow">{period}</p><h3>{organization}</h3><p><strong>{role}</strong></p><p>{detail}</p></li>)}
+        </ol>
+      </section>
+    </div>
+  </section>
+</Site>

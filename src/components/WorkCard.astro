@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+const { entry, heading = 'h3' } = Astro.props as { entry: CollectionEntry<'work'>; heading?: 'h2' | 'h3' };
+const Heading = heading;
+const { data } = entry;
+---
+<article class="work-card">
+  <a href={`/work/${entry.id}/`} class="work-link">
+    <div class:list={['card-visual', data.motif]} aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="card-copy">
+      <p class="eyebrow">{data.category}</p>
+      <Heading class="card-title">{data.name} <span class="arrow" aria-hidden="true">→</span></Heading>
+      <p class="card-deck">{data.title}</p>
+      <p class="card-summary">{data.description}</p>
+    </div>
+  </a>
+</article>

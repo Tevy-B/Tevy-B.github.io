@@ -1,0 +1,53 @@
+---
+import Site from '../layouts/Site.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { getWork, linkedIn } from '../site';
+const work = await getWork();
+---
+<Site title="Product Strategy & Technology" description="Explore Tevy Bong’s work across investment platforms, early-stage products, customer analytics, and applied AI research.">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow hero-kicker"><span aria-hidden="true"></span> Product Strategy &amp; Technology</p>
+        <h1>Engineering depth.<br /><em>Product judgment.</em></h1>
+        <p class="hero-lead">I’m Tevy Bong, a Full Stack Software Engineer at Fidelity Investments. I turn business needs and technical constraints into product decisions teams can act on.</p>
+        <div class="actions">
+          <a class="button primary" href="#selected-work">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href={linkedIn}>LinkedIn <span aria-hidden="true">→</span></a>
+          <a class="button resume-link" href="/contact/#resume">Résumé <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-figure" aria-hidden="true">
+        <div class="figure-grid"></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="axis horizontal"></div><div class="axis vertical"></div>
+        <div class="figure-center"><i></i><i></i><i></i></div>
+        <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span>
+        <span class="figure-label fl1">Discovery</span><span class="figure-label fl2">Prioritization</span><span class="figure-label fl3">Delivery</span>
+      </div>
+    </div>
+  </section>
+  <div class="experience-strip">
+    <div class="wrap experience-inner">
+      <span class="eyebrow">Experience across</span>
+      <ul aria-label="Organizations"><li>Fidelity Investments</li><li>Northeastern University</li><li>Vertex Pharmaceuticals</li><li>NIST</li></ul>
+    </div>
+  </div>
+  <section class="wrap section" id="selected-work">
+    <div class="section-heading"><div><p class="eyebrow">Case studies</p><h2>Selected work</h2></div><a class="text-link" href="/work/">View all work <span aria-hidden="true">→</span></a></div>
+    <div class="work-grid">{work.slice(0, 3).map((entry) => <WorkCard entry={entry} />)}</div>
+    <div class="more-work">
+      {work.slice(3, 5).map(({ id, data }) => <a href={`/work/${id}/`}><span><span class="eyebrow">{data.category}</span><strong>{data.name}</strong></span><span aria-hidden="true">→</span></a>)}
+    </div>
+  </section>
+  <section class="approach">
+    <div class="wrap section approach-grid">
+      <div><p class="eyebrow">How I work</p><h2>From discovery<br />to delivery.</h2><a class="text-link" href="/about/">About me <span aria-hidden="true">→</span></a></div>
+      <dl>
+        <div><dt>Understand the workflow</dt><dd>Interview users and stakeholders to understand where a workflow breaks and what they need from it.</dd></div>
+        <div><dt>Make trade-offs explicit</dt><dd>Weigh customer value, implementation risk, and dependencies to clarify what should ship first.</dd></div>
+        <div><dt>Validate what ships</dt><dd>Write acceptance criteria, test with users, and check the release against the behavior the team agreed on.</dd></div>
+      </dl>
+    </div>
+  </section>
+</Site>

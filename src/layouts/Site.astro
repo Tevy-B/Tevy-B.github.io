@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import { name, email, linkedIn, github } from '../site';
+const { title, description, canonicalPath = Astro.url.pathname, rob = 'index,follow' } = Astro.props;
+const canonical = new URL(canonicalPath, Astro.site);
+const fullTitle = `${title} | ${name}`;
+const links = [
+  ['Work', '/work/'], ['About', '/about/'], ['Insights', '/insights/'], ['Lab', '/lab/'],
+];
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name,
+  url: Astro.site?.href,
+  jobTitle: 'Full Stack Software Engineer',
+  worksFor: { '@type': 'Organization', name: 'Fidelity Investments' },
+  sameAs: [linkedIn, github],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={rob} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/media/favicon.png" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/media/social.png', Astro.site)} />
+    <meta property="og:image:alt" content="Tevy Bong, Product Strategy & Technology" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/"><span class="monogram" aria-hidden="true">TB</span><span>{name}</span></a>
+        <nav aria-label="Primary">
+          {links.map(([label, href]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : Astro.url.pathname.startsWith(href) ? 'location' : undefined}>{label}</a>)}
+          <a class="nav-contact" href="/contact/" aria-current={Astro.url.pathname === '/contact/' ? 'page' : undefined}>Contact <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div><a class="brand" href="/">{name}</a><p>Product strategy &amp; technology</p></div>
+        <nav aria-label="Footer">
+          <a href={`mailto:${email}`}>Email</a><a href={linkedIn}>LinkedIn →</a><a href={github}>GitHub →</a><a href="/archive/">Archive</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

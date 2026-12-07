@@ -1,0 +1,44 @@
+---
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import { getWork } from '../../site';
+
+export async function getStaticPaths() {
+  const work = await getWork();
+  return work.map((entry, index) => ({
+    params: { slug: entry.id },
+    props: { entry, next: work[index + 1] },
+  }));
+}
+const { entry, next } = Astro.props as { entry: CollectionEntry<'work'>; next?: CollectionEntry<'work'> };
+const { data } = entry;
+const { Content, headings } = await render(entry);
+---
+<Site title={data.name} description={data.description}>
+  <header class="case-header">
+    <div class="wrap">
+      <a class="back-link" href="/work/">← All work</a>
+      <p class="eyebrow">{data.category} / {data.name}</p>
+      <h1>{data.title}</h1>
+      <p class="case-lead">{data.description}</p>
+      <dl class="case-facts">
+        <div><dt>Role</dt><dd>{data.role}</dd></div>
+        <div><dt>Context</dt><dd>{data.stage}</dd></div>
+        {data.period && <div><dt>Period</dt><dd>{data.period}</dd></div>}
+      </dl>
+    </div>
+  </header>
+  <div class="wrap case-grid">
+    <nav class="case-toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ul>{headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
+      {data.evidence && <a class="text-link" href={data.evidence.href}>{data.evidence.label} →</a>}
+    </nav>
+    <article class="prose"><Content /></article>
+  </div>
+  <div class="wrap case-next">
+    <a class="text-link" href="/work/">← All work</a>
+    {next && <a class="text-link" href={`/work/${next.id}/`}>Next: {next.data.name} →</a>}
+  </div>
+</Site>
