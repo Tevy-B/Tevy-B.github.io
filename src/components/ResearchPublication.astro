@@ -1,11 +1,14 @@
 ---
 import { render } from 'astro:content';
+import { renderFigure } from '../research/render.mjs';
 import Site from '../layouts/Site.astro';
 import '../styles/research.css';
 const { entry, publication } = Astro.props;
-const { metadata, sources } = publication;
+const { metadata, sources, figures } = publication;
 const published = metadata.status === 'published';
-const dateLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(metadata.date));
+const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const dateLabel = dateFormat.format(new Date(metadata.date));
+const openingFigure = metadata.editorial?.openingFigure;
 const { Content } = await render(entry);
 ---
 <Site title={metadata.title} description={metadata.description} type="article" rob={published ? 'index,follow' : 'noindex,nofollow'}>
@@ -16,17 +19,19 @@ const { Content } = await render(entry);
       <h1>{metadata.title}</h1>
       <p class="research-subtitle">{metadata.subtitle}</p>
       <p>{metadata.author} · <time datetime={metadata.date}>{dateLabel}</time>{!published && ' · Review preview'}</p>
-      <ul class="research-tags" aria-label="Topics">{metadata.tags.map(tag => <li>{tag}</li>)}</ul>
     </header>
     <div class="prose">
       {metadata.editorial && <>
-        <section class="research-brief" aria-labelledby="research-brief">
-          <p class="eyebrow">30-second scan</p>
-          <h2 id="research-brief">{metadata.editorial.question}</h2>
+        <section class="research-brief" aria-label="Research highlights">
           <p class="research-thesis">{metadata.editorial.thesis}</p>
-          <ul>{metadata.editorial.findings.map(finding => <li>{finding}</li>)}</ul>
-          <p><strong>Recommendation</strong> {metadata.editorial.recommendation}</p>
+          <ul class="research-highlights">
+            {metadata.editorial.findings.map(({ value, label, detail, target }) => <li>
+              <a href={`#${target}`}><strong>{value}</strong> <span>{label}</span></a>
+              <small>{detail}</small>
+            </li>)}
+          </ul>
         </section>
+        {openingFigure && <Fragment set:html={renderFigure(openingFigure, figures[openingFigure], new Set(sources.map(source => source.id)), true)} />}
         <nav class="research-toc" aria-label="In this report">
           {metadata.editorial.paths.map(([label, links]) => <div>
             <p><strong>{label}</strong></p>
@@ -35,6 +40,7 @@ const { Content } = await render(entry);
         </nav>
       </>}
       <Content />
+      {metadata.researchCutoff && <p class="research-unit">Research cutoff <time datetime={metadata.researchCutoff}>{dateFormat.format(new Date(metadata.researchCutoff))}</time></p>}
       <h2 id="sources">Sources</h2>
       <ol class="research-sources">
         {sources.map(source => <li id={`source-${source.id}`} value={source.id}>

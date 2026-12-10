@@ -14,14 +14,27 @@
   "status": "published",
   "description": "Independent research on memory differentiation, agentic workload segmentation and conditional Frontier-first platform economics.",
   "editorial": {
-    "question": "How should accelerator product teams turn HBM capabilities into customer value across different AI workloads?",
-    "thesis": "Memory capacity and bandwidth shape accelerator differentiation. Their commercial value depends on what customers can run reliably and economically.",
+    "thesis": "HBM shapes what AI workloads can run economically. Start with Frontier only when demand, financing, modularity and qualified supply can support expansion.",
     "findings": [
-      "Advertised memory capacity varies materially across accelerators. Software choices can change which workloads fit.",
-      "Essential, Scale, and Frontier are proposed workload segments with different priorities.",
-      "A reusable platform pays off only when downstream savings exceed modularity and delayed-entry costs."
+      {
+        "value": "60%",
+        "label": "More advertised memory",
+        "detail": "MI355X (288 GB) vs. B200 (up to 180 GB). Capacity comparison only.",
+        "target": "figure-capacity"
+      },
+      {
+        "value": "3",
+        "label": "Proposed workload tiers",
+        "detail": "Frontier, Scale and Essential are hypotheses about workload needs.",
+        "target": "figure-roadmap"
+      },
+      {
+        "value": "25%",
+        "label": "Illustrative reuse break-even",
+        "detail": "Share of downstream cost avoided in the modeled scenario.",
+        "target": "figure-breakeven"
+      }
     ],
-    "recommendation": "Start with Frontier only when anchor demand, modularity, financing, and supply readiness support it. Gate expansion on demonstrated reuse and viable economics.",
     "paths": [
       [
         "3-minute read",
@@ -69,6 +82,8 @@
           ]
         ]
       ]
-    ]
-  }
+    ],
+    "openingFigure": "memory-flow"
+  },
+  "researchCutoff": "2026-12-10"
 }

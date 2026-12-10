@@ -36,10 +36,26 @@ function matrix(figure) {
   ), 'Relative priority by workload segment', figure.rows.map(row => row.values));
 }
 
-function roadmap(figure) {
-  return `<p><strong>Shared foundation</strong></p><ul class="research-foundation">${figure.foundation.map(label => `<li>${escape(label)}</li>`).join('')}</ul><ol class="research-roadmap">${figure.stages.map(stage =>
-    `<li><strong>${escape(stage.name)}</strong><span>Decision gate · ${escape(stage.gate)}</span></li>`
+const flowIcons = {
+  memory: '<path d="M5 19h30v5H5zM5 29h30v5H5zM5 9h30v5H5z"/>',
+  transfer: '<path d="M4 20h30m-8-8 8 8-8 8"/>',
+  compute: '<rect x="7" y="7" width="26" height="26" rx="2"/><path d="M16 7v26m8-26v26M7 16h26M7 24h26"/>',
+};
+
+function flow({ stages, vertical = false }) {
+  return `<ol class="research-flow${vertical ? ' research-flow-vertical' : ''}" role="list">${stages.map(({ name, icon, purpose, detail, gate }) =>
+    `<li>${flowIcons[icon] ? `<svg viewBox="0 0 40 40" aria-hidden="true">${flowIcons[icon]}</svg>` : ''}<strong>${escape(name)}</strong>${purpose ? `<span>${escape(purpose)}</span>` : ''}${gate ? `<small>Gate: ${escape(gate)}</small>` : `<small>${escape(detail)}</small>`}</li>`
   ).join('')}</ol>`;
+}
+
+function roadmap(figure) {
+  return `${flow(figure)}<p class="research-foundation"><strong>Shared foundation</strong> ${figure.foundation.map(escape).join(' · ')}</p>`;
+}
+
+function fraction({ numerator, denominator, guardrails }) {
+  return `<div class="research-fraction">
+    <div>${escape(numerator)}</div><span class="visually-hidden">divided by</span><div>${escape(denominator)}</div>
+  </div><p class="research-guardrails"><strong>Guardrails</strong> ${guardrails.map(escape).join(' · ')}</p>`;
 }
 
 function line(figure) {
@@ -64,11 +80,12 @@ function line(figure) {
     ${dataTable([figure.xUnit, figure.yUnit], figure.points.map(p => [`${p.x}%`, p.y]), 'Net platform benefit by downstream cost avoided')}`;
 }
 
-const visual = { bar: bars, matrix, 'stage-gated': roadmap, line };
+const visual = { bar: bars, matrix, 'stage-gated': roadmap, line, flow, fraction };
 
-export function renderFigure(key, figure, available) {
+export function renderFigure(key, figure, available, opening = false) {
   if (!figure || !visual[figure.type]) throw new Error(`Unknown research figure ${key}`);
-  return `<figure class="research-figure" id="figure-${escape(key)}"><p class="eyebrow">${escape(figure.classification ?? 'Figure')}</p><h3>${escape(figure.title ?? key)}</h3>${visual[figure.type](figure)}
+  const heading = opening ? 'h2' : 'h3';
+  return `<figure class="research-figure" id="figure-${escape(key)}"><p class="eyebrow">${escape(figure.classification ?? 'Figure')}</p><${heading}>${escape(figure.title ?? key)}</${heading}>${visual[figure.type](figure)}
     <figcaption>${escape(figure.caption)}${figure.sources?.length ? ` ${citation(figure.sources, available)}` : ''}</figcaption></figure>`;
 }
 

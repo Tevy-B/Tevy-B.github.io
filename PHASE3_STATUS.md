@@ -57,3 +57,10 @@ The existing Astro Insights collection and article layout support metadata, an e
 - The release candidate renders the report, Insights link and sitemap entry in a standard build with a canonical URL and indexable article metadata. The article adds a rapid brief, linked reading paths, and clearer figure and simulator annotations.
 - Standard build, six simulator tests and Chromium checks passed at 375, 768 and 1440 pixels. All ten supplied source URLs returned HTTP 200 at audit time. The package records December 10, 2026 as the article date and source access date. A separate research cutoff was not supplied.
 - Release approved December 10, 2026. Compiled article, Insights listing, and sitemap are included for the existing GitHub Pages branch release.
+
+## Research Publication 001 editorial refinement
+
+- Review candidate adds an executive highlights strip, a conceptual HBM diagram, a connected stage-gated roadmap, a proposed supplier framework, and a customer-value formula. The publication date remains December 10, 2026, with the same date recorded separately as the research cutoff.
+- Default-visible article text fell from 2,417 to 1,575 words (34.8%), measured from rendered article text with disclosures closed. The four original figures, citations, simulator, and supporting qualifications remain available.
+- Standard build, six simulator tests, and Chromium acceptance passed at 375, 768, and 1440 pixels. Screenshots are in `review/research-001-editorial/`.
+- Production remains on the original publication release. The editorial revision awaits release approval.

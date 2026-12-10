@@ -138,18 +138,21 @@
     "stages": [
       {
         "name": "Frontier",
-        "gate": "Customer acceptance, qualified supply, viable economics"
+        "gate": "Customer acceptance, qualified supply, viable economics",
+        "purpose": "Validate capability"
       },
       {
         "name": "Scale",
-        "gate": "Demonstrated reuse, competitive cost, credible demand"
+        "gate": "Demonstrated reuse, competitive cost, credible demand",
+        "purpose": "Expand adoption"
       },
       {
         "name": "Essential",
-        "gate": "Sustainable margins, validated pricing, onboarding readiness"
+        "gate": "Sustainable margins, validated pricing, onboarding readiness",
+        "purpose": "Broaden access"
       }
     ],
-    "caption": "Proposed conditional roadmap, not a company announcement.",
+    "caption": "Proposed roadmap. Each decision gate determines whether expansion proceeds.",
     "title": "Validate Frontier before funding derivative configurations",
     "classification": "Strategic proposal"
   },
@@ -256,5 +259,66 @@
     "caption": "Illustrative: downstream cost 100, modularity 10, delay 15.",
     "title": "Reuse breaks even at 25% downstream cost avoided in this scenario",
     "classification": "Illustrative scenario"
+  },
+  "memory-flow": {
+    "type": "flow",
+    "title": "How memory feeds compute",
+    "classification": "Conceptual diagram",
+    "caption": "Simplified data flow. Physical chip layout varies by implementation.",
+    "stages": [
+      {
+        "name": "HBM",
+        "purpose": "Capacity",
+        "detail": "How much data fits",
+        "icon": "memory"
+      },
+      {
+        "name": "Data transfer",
+        "purpose": "Bandwidth",
+        "detail": "How quickly data moves",
+        "icon": "transfer"
+      },
+      {
+        "name": "Compute",
+        "purpose": "Processing",
+        "detail": "Work performed",
+        "icon": "compute"
+      }
+    ]
+  },
+  "supplier-flow": {
+    "type": "flow",
+    "vertical": true,
+    "title": "From supplier evaluation to launch readiness",
+    "classification": "Proposed evaluation framework",
+    "caption": "Examples of potential suppliers. Commercial relationships and interchangeability are unconfirmed in this framework.",
+    "stages": [
+      {
+        "name": "Potential supplier ecosystem",
+        "detail": "SK hynix · Micron · Samsung"
+      },
+      {
+        "name": "Qualification and co-development",
+        "detail": "Compatibility, reliability, capacity and joint engineering"
+      },
+      {
+        "name": "Accelerator product roadmap",
+        "detail": "Architecture, validation and launch readiness"
+      }
+    ]
+  },
+  "task-value": {
+    "type": "fraction",
+    "title": "Cost per successful AI task",
+    "classification": "Proposed customer-value metric",
+    "numerator": "Infrastructure + orchestration + retries + tool execution costs",
+    "denominator": "Tasks meeting defined quality and latency requirements",
+    "guardrails": [
+      "Security",
+      "Reliability",
+      "Energy efficiency",
+      "Latency"
+    ],
+    "caption": "If no tasks succeed, the metric is undefined. Report the failure explicitly."
   }
 }

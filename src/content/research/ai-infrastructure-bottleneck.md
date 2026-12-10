@@ -5,21 +5,27 @@ Tevy Bong | Technology & Product Intelligence | December 2026
 
 ### Research scope
 
-This report compares public accelerator specifications, supplier announcements, and engineering research to frame a product portfolio decision. It asks where memory makes a measurable difference for customers and under what conditions a premium platform can support more accessible configurations.
+Public accelerator specifications, supplier disclosures and engineering research inform a conditional product portfolio strategy. The decision is where memory creates customer value and when premium capabilities can be reused in more accessible configurations.
 
 ### Memory is a system constraint
 
-AI accelerator competition is frequently described through computational performance. However, theoretical processing capability represents only one dimension of system performance. Accelerators must access model weights, intermediate data and runtime state. When data cannot reach processing units efficiently, additional computational resources may deliver diminishing benefits.
+When weights, intermediate data and runtime state cannot reach compute fast enough, more compute can yield diminishing returns. HBM stacks memory close to the accelerator. Capacity and bandwidth solve different constraints. A larger memory footprint may require more capacity even when transfer rates are adequate. Conversely, fitting the model in memory does not guarantee that data arrives fast enough for the workload.
 
-High-bandwidth memory addresses this challenge through vertically stacked memory positioned close to accelerator compute components. Two characteristics are particularly important for product strategy: capacity and bandwidth. Capacity determines how much information can reside in accelerator memory. Bandwidth influences how quickly that information can be transferred. Increasing one does not automatically resolve constraints associated with the other.
+<details class="research-detail">
+<summary>Why agentic workloads change the requirements</summary>
 
-For inference workloads, memory requirements also depend on model precision, context length, concurrent requests and runtime implementation. Consequently, advertised specifications cannot independently establish suitability for a particular application.
+Model precision, context length, concurrency and runtime implementation determine inference memory needs. Agents can repeatedly invoke models, retrieve information, execute tools and maintain context. Their performance depends on how infrastructure components work together, so specifications alone cannot establish workload suitability.
 
-The transition toward agentic AI makes this distinction increasingly relevant. Agents may repeatedly invoke models, retrieve information, execute tools and maintain evolving context. Their performance depends on the interaction between multiple infrastructure components rather than a single accelerator operation. The product challenge is determining which combination of capabilities produces the most valuable customer outcome.
+</details>
 
 ### Memory specs show different hardware trade-offs
 
-Public accelerator specifications illustrate different memory configurations [1–3].
+Public accelerator specifications illustrate different memory configurations [1–3]. MI355X capacity can help workloads that need more model weights or runtime state in memory. Application performance also depends on software, interconnects, precision, scheduling and system configuration. The relevant product question is which workload becomes feasible at an acceptable operating cost. A larger capacity figure alone cannot answer that question.
+
+{{figure:capacity}}
+
+<details class="research-detail">
+<summary>Compare peak bandwidth and see a model-fit example</summary>
 
 | Accelerator | Memory capacity | Peak memory bandwidth |
 |---|---:|---:|
@@ -28,90 +34,77 @@ Public accelerator specifications illustrate different memory configurations [1�
 | AMD MI350P | 144 GB | 4 TB/s |
 | AMD MI355X | 288 GB | 8 TB/s |
 
-{{figure:capacity}}
+For a dense 100-billion-parameter model, weights need about 200 GB at 16-bit precision or 100 GB at eight-bit precision. With an illustrative 20 GB runtime allowance, footprints are about 220 GB and 120 GB. Only the latter could theoretically fit on a 180 GB accelerator.
 
-AMD's MI355X offers 60% more advertised memory capacity than the maximum documented for NVIDIA's B200. This creates a potential advantage for workloads that benefit from keeping larger models or additional runtime state within accelerator memory. However, capacity alone cannot establish superior application performance. Software optimization, interconnect efficiency, numerical precision, scheduling and system configuration influence the outcome.
+This is a decimal-GB calculation, not a deployment benchmark. It excludes detailed cache requirements, quantization metadata and other runtime complexities. Software optimization can change the value customers get from physical memory.
 
-A dense model containing 100 billion parameters requires approximately 200 GB to store weights at 16-bit precision. At eight-bit precision, the theoretical weight requirement falls to approximately 100 GB. Assuming an illustrative additional 20 GB runtime allowance, the estimated footprint changes from 220 GB to 120 GB. The higher-precision configuration exceeds a 180 GB accelerator's capacity, whereas the lower-precision configuration could theoretically fit.
-
-This calculation uses decimal GB and excludes detailed cache requirements, quantization metadata and other runtime complexities. It is not a deployment benchmark. Nevertheless, it reveals an important product implication: software capabilities can materially change the customer value of physical memory. Manufacturers should evaluate hardware differentiation alongside the software capabilities that enable customers to use it effectively.
+</details>
 
 ### Segment by workload
 
-Traditional segmentation often emphasizes company size, industry or purchasing capacity. For AI infrastructure, workload characteristics may provide a more useful starting point. A single organization can operate routine classification models, high-volume customer-facing agents and advanced reasoning systems simultaneously.
-
-Microsoft's Foundry model router illustrates this heterogeneity through request-dependent model selection and configurable cost-quality trade-offs [4]. Anthropic's historical engineering account emphasizes testing whether added agent complexity improves outcomes [5]. Neither establishes demand for a specific accelerator configuration, but both motivate workload-level investigation.
-
-I propose three conceptual infrastructure segments: Essential for routine automation and compact models; Scale for mixed-model applications and concurrent agents; and Frontier for demanding reasoning and long-context workloads.
+One buyer may need all three proposed tiers. **Essential** serves routine automation and compact models. **Scale** serves mixed-model and concurrent agent workloads. **Frontier** targets demanding reasoning and long contexts.
 
 {{figure:requirements}}
 
-Essential would prioritize deployment simplicity, acquisition costs and manageable power requirements. Scale would emphasize concurrency, software compatibility and predictable service performance. Frontier would prioritize demanding memory footprints, high-bandwidth data movement and multi-accelerator execution.
+A cloud provider could deploy all three tiers for different services. Essential balances simplicity, acquisition cost and power. Scale needs concurrency, compatibility and predictable service. Frontier needs larger memory footprints, higher bandwidth and multi-accelerator execution. A broader portfolio is viable only if customers value differentiation enough to cover additional development and support.
 
-These are not mutually exclusive customer groups. A cloud provider could purchase infrastructure across all three configurations to support different services. Segmentation creates a potential opportunity to expand the addressable customer base without assuming every customer requires premium hardware. Commercial viability depends on whether customers value the differentiation sufficiently to justify additional development and support costs. These proposed segments are hypotheses, not empirically established market categories.
+Microsoft’s Foundry model router selects models per request and supports configurable cost-quality trade-offs [4]. Anthropic’s engineering account emphasizes testing whether additional agent complexity improves outcomes [5]. These examples motivate workload-level segmentation beyond company size, industry or purchasing capacity. They do not establish demand for specific accelerator configurations.
 
 ### When Frontier-first makes sense
 
-A segmented portfolio raises a prioritization question: which product should be developed first? One approach is to begin with an accessible configuration, reducing initial complexity and expanding toward demanding applications. An alternative is to develop the premium platform first, using its technological foundation to enable subsequent configurations.
-
-I favor the second approach when architectural modularity, credible anchor customer demand and sufficient financial capacity are established. Developing advanced capabilities first may establish reusable engineering assets, software infrastructure and customer knowledge. These assets could reduce incremental derivative-product development effort.
-
-AMD's CDNA4 family illustrates differentiation within a common technology generation. MI350P and MI355X differ in memory capacity, bandwidth and rated board power while sharing the architecture [3]. This supports the feasibility of differentiated offerings from a common foundation. It does not establish that developing the premium configuration first caused lower costs.
-
-Anchor customers are equally important. In October 2025, AMD and OpenAI announced a multi-generation agreement involving six gigawatts of planned accelerator deployment [6]. This illustrates how infrastructure manufacturers and demanding customers can align development with anticipated demand. The announcement is not evidence that all installations have been completed.
-
-For a hypothetical Frontier-first platform, early customer collaboration could provide representative workloads, acceptance criteria and deployment feedback before broader commercialization. However, a premium architecture may introduce packaging, cooling or power requirements that are difficult to adapt to lower-cost environments. Delaying accessible products may also allow competitors to establish stronger positions.
+Choose Frontier first when credible anchor demand, architectural modularity, financing and qualified supply support it. Early deployments can establish representative workloads, acceptance criteria and reuse opportunities before derivative products are funded.
 
 {{figure:roadmap}}
 
-Frontier-first is therefore a conditional platform strategy, not an assumption that advanced technology naturally produces successful mass-market products. Expansion should depend on evidence at each stage rather than a predetermined launch calendar.
+AMD’s CDNA4 family shows how one architecture can support offerings with different capacity, bandwidth and rated board power [3]. This does not show that a premium-first launch reduces cost. AMD and OpenAI’s October 2025 agreement described six gigawatts of planned accelerator deployment across generations [6]. It illustrates demand alignment, not completed installations.
+
+<details class="research-detail">
+<summary>What could reverse the launch sequence</summary>
+
+A premium-first program can yield reusable engineering assets, software and customer knowledge, but packaging, cooling and power may be difficult to adapt. Delaying accessible configurations can give competitors room. Starting with Scale or a more accessible product can reduce initial complexity when premium demand or reuse is insufficient.
+
+</details>
 
 ### When reuse pays
 
-The financial logic of platform development depends on whether downstream engineering savings exceed the additional cost of modularity and delayed market entry.
-
-**Net platform benefit = downstream development cost avoided − modularity investment − delayed-entry opportunity cost.**
-
-Consider a normalized scenario in which independent downstream development costs equal 100 cost units. Additional modularity investment equals 10 units, and delayed-entry opportunity cost equals 15 units. Under these assumptions, the shared platform must avoid more than 25% of downstream development costs to generate a positive modeled benefit. If reuse avoids 40%, the modeled net benefit is 15 units. If reuse avoids only 20%, the benefit is negative five units.
+**Net platform benefit = downstream development cost avoided − modularity investment − delayed-entry opportunity cost.** In the illustrative 100 / 10 / 15 cost-unit scenario, 25% breaks even. At 40% avoided cost, benefit is 15 units. At 20%, it is negative five.
 
 {{figure:breakeven}}
 
 {{interactive:platform-economics}}
 
-These figures are illustrative assumptions, not estimates of semiconductor industry costs. The model identifies a measurable decision threshold. Product leaders should establish reuse targets, assess actual engineering effort avoided and evaluate the commercial consequences of delayed entry.
-
-A shared platform may be economically attractive without proving Frontier-first is the best development sequence. Comparing launch sequences requires information about customer demand, contribution margins, investment timing and alternative development plans. A Scale-first platform could also be modular; it should remain an explicit alternative if the premium market cannot support the initial investment.
+Set reuse targets and measure engineering effort avoided and the cost of delay. Compare launch sequences using demand, contribution margins, investment timing and alternative development plans. A Scale-first platform can also be modular.
 
 ### Memory qualification belongs on the roadmap
 
-HBM availability and technical compatibility influence more than procurement. They can affect architecture, packaging, validation and launch readiness.
+HBM compatibility and availability can affect packaging, validation and launch readiness. Make supplier qualification a roadmap milestone alongside architecture.
 
-SK hynix discussed HBM4 performance and customer requirements in its second-quarter 2026 results [7]. Micron reported high-volume production of HBM4 developed for NVIDIA Vera Rubin in March 2026 [8]. Samsung reported commercial HBM4 shipments in February 2026 [9]. These company disclosures illustrate active development across the supplier ecosystem. They do not establish equivalent qualification status, available capacity or interchangeable memory configurations.
+{{figure:supplier-flow}}
 
-Supplier evaluation should incorporate technical compatibility, manufacturing reliability, capacity commitments, joint engineering capabilities and commercial terms. A qualified secondary supply path may reduce dependency risks, but establishing one requires engineering investment. Electrical, thermal, packaging and reliability requirements can prevent immediate substitution. Memory qualification and supplier readiness should be explicit roadmap milestones rather than activities deferred until architecture is complete.
+SK hynix discussed HBM4 performance and customer requirements in its second-quarter 2026 results [7]. Micron reported high-volume HBM4 production for NVIDIA Vera Rubin in March 2026 [8]. Samsung reported commercial HBM4 shipments in February 2026 [9]. The disclosures do not establish equivalent qualification or available capacity.
+
+A qualified secondary path may reduce dependency, but electrical, thermal, packaging and reliability requirements make substitution engineering work. Evaluate capacity commitments and commercial terms alongside technical readiness.
 
 ### Measure cost per successful task
 
-Tokens per second remains useful, but does not fully capture the value of an agentic workflow. An agent may generate substantial output without completing its intended task successfully. Alternatively, a smaller model may perform a routine operation effectively at lower execution cost.
+Throughput remains useful. Task completion measures whether the workflow delivered the required outcome. A smaller model can be the better product choice when it completes a routine task at lower cost within the same acceptance criteria.
 
-I propose cost per successful agentic task as a customer-value metric: total attributable execution cost divided by tasks meeting defined acceptance criteria. The numerator should include infrastructure consumption, orchestration, retries and tool execution. The denominator should reflect successful outcomes under agreed quality and latency requirements. If no tasks succeed, the metric is undefined and failure must be reported explicitly.
+{{figure:task-value}}
 
-This metric should be accompanied by reliability, security, energy and service-performance guardrails. In September 2026, MLCommons introduced end-to-end retrieval-augmented generation and edge agentic inference tests [10]. These developments do not establish a universal commercial metric, but motivate evaluating infrastructure in the context of application behavior.
+MLCommons introduced end-to-end retrieval-augmented generation and edge agentic inference tests in September 2026 [10]. These tests motivate application-level evaluation and do not establish a universal commercial metric.
 
 ### Three product decisions
 
-**First, develop a modular Frontier platform with explicit expansion gates.** Establish demanding customer requirements through anchor partnerships, prioritize reusable architecture and software, and validate downstream development economics before committing to additional configurations. Reconsider the sequence if customer commitments or reuse potential prove insufficient.
-
-**Second, differentiate through workload economics.** Evaluate representative agentic applications against task success, latency, energy and execution cost. Develop reference architectures demonstrating where additional memory produces customer value and where software optimization offers a more economical alternative.
-
-**Third, integrate memory supplier strategy into the roadmap.** Coordinate technical qualification, packaging readiness, capacity planning and alternative supply paths with customer-facing milestones. Evaluate suppliers through product-specific requirements rather than market position alone.
+1. **Develop a modular Frontier platform with explicit gates.** Validate anchor commitments and downstream economics before funding derivatives.
+2. **Differentiate through workload economics.** Use reference architectures to show when more memory or software optimization improves task success and execution cost under quality, latency and energy guardrails.
+3. **Integrate supplier strategy into product milestones.** Coordinate qualification, packaging, capacity commitments and alternatives with customer-facing readiness.
 
 ### Methodology and limitations
 
-The analysis compares advertised specifications, uses company disclosures and engineering research to motivate workload hypotheses, and tests the reuse decision with a normalized cost scenario. It does not include independent customer interviews, confidential supplier agreements, verified willingness-to-pay data or original accelerator performance experiments. Manufacturer specifications describe advertised capabilities rather than independently measured application performance. Customer segments, development scenarios and roadmap are analytical frameworks requiring validation. The research does not establish that Frontier-first produces superior financial returns compared with alternative launch strategies.
+This analysis uses advertised specifications, company disclosures, engineering research and a normalized cost scenario. It includes no independent interviews, confidential supplier agreements, verified willingness-to-pay data or original performance tests. Segments and the roadmap require validation. The evidence does not establish superior financial returns for Frontier-first.
 
 ### Conclusion
 
-Increasing memory capacity and bandwidth can enable new capabilities, but their commercial value depends on how effectively they address customer workloads. A differentiated portfolio supported by reusable technology offers a potential path toward serving heterogeneous agentic applications. Frontier-first can establish that foundation when customer demand, architectural modularity and supply readiness justify the investment. Competitive advantage may belong not simply to companies delivering the most memory, but to those converting memory resources into reliable, economically useful AI outcomes.
+Memory capacity and bandwidth create commercial value when they deliver reliable, economically useful AI outcomes. A reusable platform can serve different agentic workloads. Frontier-first is credible when customer demand, modularity and supply readiness justify the investment.
 
 *Independent professional research developed with AI-assisted research and editorial support. The analysis does not represent my employer's views. Analytical models are illustrative, not company forecasts or investment recommendations.*
