@@ -1,7 +1,7 @@
 # Phase III status
 
 **Deadline:** December 13, 2026
-**Current milestone:** Research Publication 001 — approved for production release
+**Current milestone:** Research Publication 001 — editorial revision released
 **Release:** Research Publication 001 on `master` · December 10, 2026
 
 ## Completed
@@ -63,4 +63,4 @@ The existing Astro Insights collection and article layout support metadata, an e
 - Review candidate adds an executive highlights strip, a conceptual HBM diagram, a connected stage-gated roadmap, a proposed supplier framework, and a customer-value formula. The publication date remains December 10, 2026, with the same date recorded separately as the research cutoff.
 - Default-visible article text fell from 2,417 to 1,575 words (34.8%), measured from rendered article text with disclosures closed. The four original figures, citations, simulator, and supporting qualifications remain available.
 - Standard build, six simulator tests, and Chromium acceptance passed at 375, 768, and 1440 pixels. Screenshots are in `review/research-001-editorial/`.
-- Production remains on the original publication release. The editorial revision awaits release approval.
+- Editorial revision approved December 10, 2026. The compiled article and stylesheet are included in the GitHub Pages release.
