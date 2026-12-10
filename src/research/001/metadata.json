@@ -11,6 +11,64 @@
     "Product Strategy",
     "Competitive Intelligence"
   ],
-  "status": "preview-only",
-  "description": "Independent research on memory differentiation, agentic workload segmentation and conditional Frontier-first platform economics."
+  "status": "published",
+  "description": "Independent research on memory differentiation, agentic workload segmentation and conditional Frontier-first platform economics.",
+  "editorial": {
+    "question": "How should accelerator product teams turn HBM capabilities into customer value across different AI workloads?",
+    "thesis": "Memory capacity and bandwidth shape accelerator differentiation. Their commercial value depends on what customers can run reliably and economically.",
+    "findings": [
+      "Advertised memory capacity varies materially across accelerators. Software choices can change which workloads fit.",
+      "Essential, Scale, and Frontier are proposed workload segments with different priorities.",
+      "A reusable platform pays off only when downstream savings exceed modularity and delayed-entry costs."
+    ],
+    "recommendation": "Start with Frontier only when anchor demand, modularity, financing, and supply readiness support it. Gate expansion on demonstrated reuse and viable economics.",
+    "paths": [
+      [
+        "3-minute read",
+        [
+          [
+            "Accelerator comparison",
+            "memory-specs-show-different-hardware-trade-offs"
+          ],
+          [
+            "Customer segmentation",
+            "segment-by-workload"
+          ],
+          [
+            "Product roadmap",
+            "when-frontier-first-makes-sense"
+          ],
+          [
+            "Strategic recommendations",
+            "three-product-decisions"
+          ]
+        ]
+      ],
+      [
+        "10-minute deep dive",
+        [
+          [
+            "Reuse economics and simulator",
+            "when-reuse-pays"
+          ],
+          [
+            "Supply and qualification",
+            "memory-qualification-belongs-on-the-roadmap"
+          ],
+          [
+            "Customer value metrics",
+            "measure-cost-per-successful-task"
+          ],
+          [
+            "Methodology and limitations",
+            "methodology-and-limitations"
+          ],
+          [
+            "Sources",
+            "sources"
+          ]
+        ]
+      ]
+    ]
+  }
 }

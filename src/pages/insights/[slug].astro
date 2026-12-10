@@ -1,16 +1,16 @@
 ---
 import InsightArticle from '../../components/InsightArticle.astro';
 import ResearchPublication from '../../components/ResearchPublication.astro';
-import { getPublishedArticles, getResearchPreviews } from '../../site';
+import { getPublishedArticles, getVisibleResearch } from '../../site';
 
 export async function getStaticPaths() {
-  const [entries, previews] = await Promise.all([getPublishedArticles(), getResearchPreviews()]);
+  const [entries, research] = await Promise.all([getPublishedArticles(), getVisibleResearch()]);
   return [
     ...entries.map(entry => ({
       params: { slug: entry.id },
       props: { kind: 'article' as const, entry, related: entries.filter(candidate => candidate.id !== entry.id && entry.data.related.includes(candidate.id)) },
     })),
-    ...previews.map(({ entry, publication }) => ({
+    ...research.map(({ entry, publication }) => ({
       params: { slug: entry.id },
       props: { kind: 'research' as const, entry, publication },
     })),

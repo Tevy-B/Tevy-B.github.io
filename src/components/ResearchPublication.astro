@@ -4,24 +4,43 @@ import Site from '../layouts/Site.astro';
 import '../styles/research.css';
 const { entry, publication } = Astro.props;
 const { metadata, sources } = publication;
+const published = metadata.status === 'published';
+const dateLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(metadata.date));
 const { Content } = await render(entry);
 ---
-<Site title={metadata.title} description={metadata.description} type="article" rob="noindex,nofollow">
+<Site title={metadata.title} description={metadata.description} type="article" rob={published ? 'index,follow' : 'noindex,nofollow'}>
   <article class="wrap section research-publication">
     <header class="page-heading">
       <a class="back-link" href="/insights/">← Insights</a>
       <p class="eyebrow">Research {metadata.id} · {metadata.category}</p>
       <h1>{metadata.title}</h1>
       <p class="research-subtitle">{metadata.subtitle}</p>
-      <p>{metadata.author} · <time datetime={metadata.date}>{metadata.date}</time> · Review preview</p>
+      <p>{metadata.author} · <time datetime={metadata.date}>{dateLabel}</time>{!published && ' · Review preview'}</p>
       <ul class="research-tags" aria-label="Topics">{metadata.tags.map(tag => <li>{tag}</li>)}</ul>
     </header>
     <div class="prose">
+      {metadata.editorial && <>
+        <section class="research-brief" aria-labelledby="research-brief">
+          <p class="eyebrow">30-second scan</p>
+          <h2 id="research-brief">{metadata.editorial.question}</h2>
+          <p class="research-thesis">{metadata.editorial.thesis}</p>
+          <ul>{metadata.editorial.findings.map(finding => <li>{finding}</li>)}</ul>
+          <p><strong>Recommendation</strong> {metadata.editorial.recommendation}</p>
+        </section>
+        <nav class="research-toc" aria-label="In this report">
+          {metadata.editorial.paths.map(([label, links]) => <div>
+            <p><strong>{label}</strong></p>
+            <ul>{links.map(([title, id]) => <li><a href={`#${id}`}>{title}</a></li>)}</ul>
+          </div>)}
+        </nav>
+      </>}
       <Content />
       <h2 id="sources">Sources</h2>
       <ol class="research-sources">
         {sources.map(source => <li id={`source-${source.id}`} value={source.id}>
-          <a href={source.url}>{source.title}</a><p>{source.classification} · {source.claim}</p>
+          <a href={source.url}>{source.title}</a>
+          <p>{source.classification} · {source.claim}</p>
+          <small>{source.published && <>Published {source.published} · </>}Accessed <time datetime={source.accessed}>{source.accessed}</time></small>
         </li>)}
       </ol>
     </div>

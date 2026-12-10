@@ -33,7 +33,9 @@
       2,
       3
     ],
-    "caption": "Manufacturer specifications; not application performance."
+    "caption": "Manufacturer specifications; not application performance.",
+    "title": "Advertised memory capacity reaches 288 GB per accelerator",
+    "classification": "Manufacturer specifications"
   },
   "requirements": {
     "type": "matrix",
@@ -121,7 +123,9 @@
       "2": "Medium",
       "3": "High"
     },
-    "caption": "Proposed relative priorities, not measured customer preferences."
+    "caption": "Proposed relative priorities, not measured customer preferences.",
+    "title": "Memory matters most for Frontier, while efficiency matters across segments",
+    "classification": "Workload hypothesis"
   },
   "roadmap": {
     "type": "stage-gated",
@@ -145,7 +149,9 @@
         "gate": "Sustainable margins, validated pricing, onboarding readiness"
       }
     ],
-    "caption": "Proposed conditional roadmap, not a company announcement."
+    "caption": "Proposed conditional roadmap, not a company announcement.",
+    "title": "Validate Frontier before funding derivative configurations",
+    "classification": "Strategic proposal"
   },
   "breakeven": {
     "type": "line",
@@ -247,6 +253,8 @@
         "y": 15
       }
     ],
-    "caption": "Illustrative: downstream cost 100, modularity 10, delay 15."
+    "caption": "Illustrative: downstream cost 100, modularity 10, delay 15.",
+    "title": "Reuse breaks even at 25% downstream cost avoided in this scenario",
+    "classification": "Illustrative scenario"
   }
 }

@@ -5,3 +5,5 @@ import simulator from './001/simulator.json' with { type: 'json' };
 
 export const publications = { [metadata.id]: { metadata, sources, figures, simulator } };
 export const previewEnabled = () => process.env.RESEARCH_PREVIEW === '1';
+
+export const isPublished = ({ status }) => status === 'published';

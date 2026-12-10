@@ -28,3 +28,33 @@
 .research-simulator output { margin: 0; }
 .research-sources li { margin-block: .75rem; scroll-margin-top: 1rem; }
 .research-sources li:target { outline: 2px solid var(--accent); outline-offset: .15rem; }
+
+.research-publication .prose { max-width: 68ch; line-height: 1.7; }
+.research-publication .prose > h2 { margin-block-start: 2.5rem; }
+.research-publication .prose :is(h2, figure, nav) { scroll-margin-top: 5rem; }
+.research-brief { padding: 1rem 0 1rem 1rem; border-inline-start: 3px solid var(--accent); }
+.research-brief h2 { margin-block: .3rem .75rem; }
+.research-thesis { font-size: 1.15rem; line-height: 1.5; }
+.research-toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; border-block: 1px solid var(--line); padding-block: .8rem; margin-block: 1.5rem; }
+.research-toc p, .research-toc ul { margin-block: 0 .35rem; }
+.research-toc ul { list-style: none; padding: 0; }
+.research-toc a { text-underline-offset: .18em; }
+.research-figure { border-width: 1px 0 0; border-radius: 0; padding-inline: 0; }
+.research-figure .eyebrow { margin-block: 0 .35rem; }
+.research-figure td[data-level="3"] { background: var(--line); font-weight: 700; }
+.research-figure td[data-level="1"] { color: var(--muted); }
+.research-figure table { width: 100%; table-layout: fixed; font-size: clamp(.8rem, 2.4vw, .95rem); }
+#figure-requirements th:first-child { width: 34%; }
+#figure-requirements :is(th, td) { padding-inline: .3rem; }
+.research-roadmap li::marker { font-weight: 700; color: var(--accent); }
+.research-guide { stroke: var(--muted); stroke-dasharray: 3 3; }
+.research-metrics { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); padding-block-start: .75rem; border-top: 1px solid var(--line); }
+.research-metrics dd { margin-inline-start: 0; font-weight: 700; }
+.research-metrics div:first-child dd { font-size: 1.2rem; }
+
+.research-publication.section { padding-block-start: clamp(2rem, 5vw, 4rem); }
+.research-publication .page-heading { margin-block-end: 1.6rem; }
+.research-publication .page-heading h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); }
+.research-publication .page-heading p { margin-block-start: .7rem; }
+.research-publication .page-heading .eyebrow { font-size: .78rem; }
+.research-publication .research-subtitle { line-height: 1.4; }

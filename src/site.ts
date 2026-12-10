@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { publications, previewEnabled } from './research/catalog.mjs';
+import { isPublished, publications, previewEnabled } from './research/catalog.mjs';
 
 export const name = 'Tevy Bong';
 export const email = 'sethatevy98@gmail.com';
@@ -18,11 +18,10 @@ export const getLabWork = async () =>
   (await getCollection('work', ({ data }) => data.lab))
     .sort((a, b) => a.data.order - b.data.order);
 
-export async function getResearchPreviews() {
-  if (!previewEnabled()) return [];
+export async function getVisibleResearch() {
   return (await getCollection('research')).map(entry => {
     const publication = publications[entry.data.publication];
     if (!publication || publication.metadata.slug !== entry.id) throw new Error(`Invalid research package: ${entry.id}`);
     return { entry, publication };
-  });
+  }).filter(({ publication }) => isPublished(publication.metadata) || previewEnabled());
 }

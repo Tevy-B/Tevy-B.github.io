@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { publications } from './src/research/catalog.mjs';
+import { isPublished, publications } from './src/research/catalog.mjs';
 
-const previewPaths = new Set(Object.values(publications).map(({ metadata }) => `/insights/${metadata.slug}/`));
+const previewPaths = new Set(Object.values(publications).filter(({ metadata }) => !isPublished(metadata)).map(({ metadata }) => `/insights/${metadata.slug}/`));
 
 export default defineConfig({
   site: 'https://tevy-b.github.io',

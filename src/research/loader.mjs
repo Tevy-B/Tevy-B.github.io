@@ -12,7 +12,9 @@ export function researchLoader() {
         const id = metadata.slug;
         const fileURL = new URL(`src/content/research/${id}.md`, config.root);
         const original = await readFile(fileURL, 'utf8');
-        const body = original.slice(original.indexOf('### Executive summary'));
+        const start = original.search(/^### (?:Executive summary|Research scope)$/m);
+        if (start < 0) throw new Error(`Missing research opening section in ${id}`);
+        const body = original.slice(start);
         const available = new Set(sources.map(source => source.id));
         const rendered = await renderMarkdown(body
           .replace(/^### /gm, '## ')
