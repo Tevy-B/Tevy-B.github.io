@@ -1,8 +1,8 @@
 # Phase III status
 
 **Deadline:** December 13, 2026
-**Current milestone:** Research Publication 001 — production candidate ready for review
-**Deployed:** `master` at `04c93f3`
+**Current milestone:** Research Publication 001 — approved for production release
+**Release:** Research Publication 001 on `master` · December 10, 2026
 
 ## Completed
 
@@ -56,4 +56,4 @@ The existing Astro Insights collection and article layout support metadata, an e
 - GitHub Pages serves `master` at `04c93f3`. The homepage, Insights and sitemap returned 200. The research route returned 404 because the implementation was on a review branch and its preview flag also excluded it from a standard build.
 - The release candidate renders the report, Insights link and sitemap entry in a standard build with a canonical URL and indexable article metadata. The article adds a rapid brief, linked reading paths, and clearer figure and simulator annotations.
 - Standard build, six simulator tests and Chromium checks passed at 375, 768 and 1440 pixels. All ten supplied source URLs returned HTTP 200 at audit time. The package records December 10, 2026 as the article date and source access date. A separate research cutoff was not supplied.
-- Next action is to approve release, then use the existing GitHub Pages release workflow and verify the live listing, article and sitemap.
+- Release approved December 10, 2026. Compiled article, Insights listing, and sitemap are included for the existing GitHub Pages branch release.
