@@ -1,0 +1,101 @@
+{
+  "inputs": {
+    "downstream": {
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "default": 100
+    },
+    "modularity": {
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 10
+    },
+    "delay": {
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 15
+    },
+    "reusePercent": {
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "formulas": {
+    "avoided": "downstream * reusePercent / 100",
+    "net": "avoided - modularity - delay",
+    "threshold": "100 * (modularity + delay) / downstream"
+  },
+  "tests": [
+    {
+      "inputs": [
+        100,
+        10,
+        15,
+        40
+      ],
+      "expected": {
+        "avoided": 40.0,
+        "net": 15.0,
+        "threshold": 25.0
+      }
+    },
+    {
+      "inputs": [
+        100,
+        10,
+        15,
+        25
+      ],
+      "expected": {
+        "avoided": 25.0,
+        "net": 0.0,
+        "threshold": 25.0
+      }
+    },
+    {
+      "inputs": [
+        100,
+        10,
+        15,
+        20
+      ],
+      "expected": {
+        "avoided": 20.0,
+        "net": -5.0,
+        "threshold": 25.0
+      }
+    },
+    {
+      "inputs": [
+        50,
+        50,
+        100,
+        100
+      ],
+      "expected": {
+        "avoided": 50.0,
+        "net": -100.0,
+        "threshold": 300.0
+      }
+    },
+    {
+      "inputs": [
+        100,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "avoided": 0.0,
+        "net": 0.0,
+        "threshold": 0.0
+      }
+    }
+  ],
+  "caption": "Illustrative normalized costs, not forecasts. Excludes revenue, discounting, production and support; does not compare launch sequences."
+}

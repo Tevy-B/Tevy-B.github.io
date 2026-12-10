@@ -1,0 +1,30 @@
+.research-publication .prose { max-width: 76ch; min-width: 0; overflow-wrap: anywhere; }
+.research-tags, .research-foundation { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: .5rem; }
+.research-tags li, .research-foundation li { padding: .2rem .65rem; border: 1px solid var(--line); border-radius: .4rem; }
+.research-figure, .research-simulator { margin: 1.75rem 0; padding: clamp(.75rem, 3vw, 1.25rem); border: 1px solid var(--line); border-radius: .55rem; }
+.research-figure h3, .research-simulator h3 { margin: 0 0 .6rem; }
+.research-figure figcaption, .research-unit { font-size: .9rem; color: var(--muted); }
+.research-figure figcaption { margin-top: .9rem; }
+.research-figure caption { text-align: start; }
+.research-figure summary { cursor: pointer; margin-block: .75rem; }
+.research-bars { list-style: none; padding: 0; }
+.research-bars li { margin-block: .75rem; }
+.research-bars li > div:first-child { display: flex; justify-content: space-between; gap: .6rem; }
+.research-bar-track { border-radius: .25rem; background: var(--line); height: .55rem; }
+.research-bar-track span { display: block; height: 100%; width: var(--bar); background: var(--green); border-radius: inherit; }
+.research-roadmap { padding-left: 1.4rem; }
+.research-roadmap li { padding: .5rem 0 .5rem .3rem; border-bottom: 1px solid var(--line); }
+.research-roadmap span { display: block; }
+.research-line { display: block; width: min(100%, 34rem); height: auto; }
+.research-line text { font: 11px var(--sans); fill: currentColor; }
+.research-line circle { fill: var(--green); }
+.research-line path, .research-line polyline { fill: none; }
+.research-axis { stroke: var(--muted); }
+.research-trend { stroke: var(--green); stroke-width: 2; }
+.research-simulator fieldset { min-width: 0; border: 0; padding: .75rem 0; margin: 0; }
+.research-simulator label { display: block; }
+.research-simulator input { width: min(100%, 10rem); padding: .4rem; margin: .25rem 0 .7rem; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--accent); }
+.research-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.research-simulator output { margin: 0; }
+.research-sources li { margin-block: .75rem; scroll-margin-top: 1rem; }
+.research-sources li:target { outline: 2px solid var(--accent); outline-offset: .15rem; }

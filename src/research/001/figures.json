@@ -1,0 +1,252 @@
+{
+  "capacity": {
+    "type": "bar",
+    "unit": "GB per accelerator",
+    "data": [
+      {
+        "name": "NVIDIA H200",
+        "value": 141,
+        "vendor": "NVIDIA",
+        "qualifier": ""
+      },
+      {
+        "name": "NVIDIA B200",
+        "value": 180,
+        "vendor": "NVIDIA",
+        "qualifier": "Up to"
+      },
+      {
+        "name": "AMD MI350P",
+        "value": 144,
+        "vendor": "AMD",
+        "qualifier": ""
+      },
+      {
+        "name": "AMD MI355X",
+        "value": 288,
+        "vendor": "AMD",
+        "qualifier": ""
+      }
+    ],
+    "sources": [
+      1,
+      2,
+      3
+    ],
+    "caption": "Manufacturer specifications; not application performance."
+  },
+  "requirements": {
+    "type": "matrix",
+    "columns": [
+      "Essential",
+      "Scale",
+      "Frontier"
+    ],
+    "rows": [
+      {
+        "name": "Memory capacity",
+        "values": [
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "name": "Memory bandwidth",
+        "values": [
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "Acquisition affordability",
+        "values": [
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "name": "Energy efficiency",
+        "values": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "Deployment simplicity",
+        "values": [
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "name": "Concurrency",
+        "values": [
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "Software compatibility",
+        "values": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "Rack-scale connectivity",
+        "values": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "name": "Long-context support",
+        "values": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "legend": {
+      "1": "Low",
+      "2": "Medium",
+      "3": "High"
+    },
+    "caption": "Proposed relative priorities, not measured customer preferences."
+  },
+  "roadmap": {
+    "type": "stage-gated",
+    "foundation": [
+      "Compute architecture",
+      "Compiler and runtime",
+      "Memory interfaces",
+      "Validation framework"
+    ],
+    "stages": [
+      {
+        "name": "Frontier",
+        "gate": "Customer acceptance, qualified supply, viable economics"
+      },
+      {
+        "name": "Scale",
+        "gate": "Demonstrated reuse, competitive cost, credible demand"
+      },
+      {
+        "name": "Essential",
+        "gate": "Sustainable margins, validated pricing, onboarding readiness"
+      }
+    ],
+    "caption": "Proposed conditional roadmap, not a company announcement."
+  },
+  "breakeven": {
+    "type": "line",
+    "xUnit": "percent downstream cost avoided",
+    "yUnit": "normalized cost units",
+    "points": [
+      {
+        "x": 0,
+        "y": -25
+      },
+      {
+        "x": 5,
+        "y": -20
+      },
+      {
+        "x": 10,
+        "y": -15
+      },
+      {
+        "x": 15,
+        "y": -10
+      },
+      {
+        "x": 20,
+        "y": -5
+      },
+      {
+        "x": 25,
+        "y": 0
+      },
+      {
+        "x": 30,
+        "y": 5
+      },
+      {
+        "x": 35,
+        "y": 10
+      },
+      {
+        "x": 40,
+        "y": 15
+      },
+      {
+        "x": 45,
+        "y": 20
+      },
+      {
+        "x": 50,
+        "y": 25
+      },
+      {
+        "x": 55,
+        "y": 30
+      },
+      {
+        "x": 60,
+        "y": 35
+      },
+      {
+        "x": 65,
+        "y": 40
+      },
+      {
+        "x": 70,
+        "y": 45
+      },
+      {
+        "x": 75,
+        "y": 50
+      },
+      {
+        "x": 80,
+        "y": 55
+      },
+      {
+        "x": 85,
+        "y": 60
+      },
+      {
+        "x": 90,
+        "y": 65
+      },
+      {
+        "x": 95,
+        "y": 70
+      },
+      {
+        "x": 100,
+        "y": 75
+      }
+    ],
+    "highlight": [
+      {
+        "x": 25,
+        "y": 0
+      },
+      {
+        "x": 40,
+        "y": 15
+      }
+    ],
+    "caption": "Illustrative: downstream cost 100, modularity 10, delay 15."
+  }
+}

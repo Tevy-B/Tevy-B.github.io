@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "title": "NVIDIA HGX reference architecture",
+    "url": "https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components",
+    "claim": "H200 141 GB, 4.8 TB/s; B200 180 GB, up to 8 TB/s",
+    "classification": "Manufacturer specification",
+    "published": null,
+    "accessed": "2026-12-10",
+    "status": "approved for stated claim only"
+  },
+  {
+    "id": 2,
+    "title": "NVIDIA Blackwell tuning guide",
+    "url": "https://docs.nvidia.com/cuda/blackwell-tuning-guide/",
+    "claim": "B200 up to 180 GB",
+    "classification": "Manufacturer specification",
+    "published": null,
+    "accessed": "2026-12-10",
+    "status": "approved for stated claim only"
+  },
+  {
+    "id": 3,
+    "title": "AMD accelerator specifications",
+    "url": "https://www.amd.com/en/products/specifications/accelerators.html",
+    "claim": "MI350P 144 GB, 4 TB/s; MI355X 288 GB, 8 TB/s; shared CDNA4",
+    "classification": "Manufacturer specification",
+    "published": null,
+    "accessed": "2026-12-10",
+    "status": "approved for stated claim only"
+  },
+  {
+    "id": 4,
+    "title": "Microsoft Foundry model router",
+    "url": "https://learn.microsoft.com/azure/foundry/openai/concepts/model-router-how-it-works",
+    "claim": "Request-dependent routing",
+    "classification": "Product documentation",
+    "published": null,
+    "accessed": "2026-12-10",
+    "status": "approved for stated claim only"
+  },
+  {
+    "id": 5,
+    "title": "Anthropic building effective agents",
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "claim": "Evaluate complexity against outcomes; historical engineering experience",
+    "classification": "First-party experience",
+    "published": "2024-12-19",
+    "accessed": "2026-12-10",
+    "status": "approved for stated claim only"
+  },
+  {
+    "id": 6,
+    "title": "AMD and OpenAI agreement",
+    "url": "https://newsroom.amd.com/news/amd-and-openai-announce-strategic-partnership-to-d/",
+    "claim": "Six GW planned deployment, not completed installations",
+    "classification": "Company announcement",
+    "published": "2025-10-06",
+    "accessed": "2026-12-10",
+    "status": "approved for stated claim only"
+  },
+  {
+    "id": 7,
+    "title": "SK hynix Q2 2026 results",
+    "url": "https://news.skhynix.com/en/q2-2026-business-results/?trk=article-ssr-frontend-pulse_little-text-block",
+    "claim": "HBM4 customer requirements and performance discussion",
+    "classification": "Company disclosure",
+    "published": "2026-07-29",
+    "accessed": "2026-12-10",
+    "status": "approved for stated claim only"
+  },
+  {
+    "id": 8,
+    "title": "Micron HBM4 production",
+    "url": "https://micron.gcs-web.com/news-releases/news-release-details/micron-high-volume-production-hbm4-designed-nvidia-vera-rubin",
+    "claim": "Reported high-volume production for Rubin",
+    "classification": "Company disclosure",
+    "published": "2026-03-16",
+    "accessed": "2026-12-10",
+    "status": "approved for stated claim only"
+  },
+  {
+    "id": 9,
+    "title": "Samsung commercial HBM4",
+    "url": "https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing",
+    "claim": "Reported commercial shipments",
+    "classification": "Company disclosure",
+    "published": "2026-02-12",
+    "accessed": "2026-12-10",
+    "status": "approved for stated claim only"
+  },
+  {
+    "id": 10,
+    "title": "MLCommons inference v6.1",
+    "url": "https://mlcommons.org/2026/09/mlperf-inference-v6-1-results/",
+    "claim": "New end-to-end RAG and edge agentic tests",
+    "classification": "Benchmark organization announcement",
+    "published": "2026-09-16",
+    "accessed": "2026-12-10",
+    "status": "approved for stated claim only"
+  }
+]

@@ -1,0 +1,47 @@
+---
+import { render } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import '../styles/research.css';
+const { entry, publication } = Astro.props;
+const { metadata, sources } = publication;
+const { Content } = await render(entry);
+---
+<Site title={metadata.title} description={metadata.description} type="article" rob="noindex,nofollow">
+  <article class="wrap section research-publication">
+    <header class="page-heading">
+      <a class="back-link" href="/insights/">← Insights</a>
+      <p class="eyebrow">Research {metadata.id} · {metadata.category}</p>
+      <h1>{metadata.title}</h1>
+      <p class="research-subtitle">{metadata.subtitle}</p>
+      <p>{metadata.author} · <time datetime={metadata.date}>{metadata.date}</time> · Review preview</p>
+      <ul class="research-tags" aria-label="Topics">{metadata.tags.map(tag => <li>{tag}</li>)}</ul>
+    </header>
+    <div class="prose">
+      <Content />
+      <h2 id="sources">Sources</h2>
+      <ol class="research-sources">
+        {sources.map(source => <li id={`source-${source.id}`} value={source.id}>
+          <a href={source.url}>{source.title}</a><p>{source.classification} · {source.claim}</p>
+        </li>)}
+      </ol>
+    </div>
+  </article>
+</Site>
+<script>
+  import { calculateEconomics, formatValue, thresholdLabel } from '../research/economics.mjs';
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-economics]')) {
+    const fields = ['downstream', 'modularity', 'delay', 'reusePercent'] as const;
+    const show = () => {
+      if (!form.checkValidity()) return;
+      const [downstream, modularity, delay, reuse] = fields.map(key => Number((form.elements.namedItem(key) as HTMLInputElement).value));
+      const result = calculateEconomics(downstream, modularity, delay, reuse);
+      for (const [key, value] of Object.entries(result)) {
+        const output = form.querySelector<HTMLOutputElement>(`[data-metric="${key}"]`);
+        if (output) output.value = key === 'threshold' ? thresholdLabel(value) : `${formatValue(value)} cost units`;
+      }
+    };
+    form.addEventListener('submit', (event) => { event.preventDefault(); show(); });
+    form.addEventListener('input', show);
+    form.addEventListener('reset', () => { queueMicrotask(show); });
+  }
+</script>

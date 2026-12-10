@@ -1,8 +1,8 @@
 # Phase III status
 
 **Deadline:** December 13, 2026
-**Current milestone:** 2B — professional wording and privacy cleanup ready for review
-**Production baseline:** `master` at `a7dc9a7`
+**Current milestone:** Research Publication 001 — local preview ready for review
+**Deployed:** `master` at `04c93f3`
 
 ## Completed
 
@@ -10,7 +10,7 @@ Removed the seven legacy résumé PDFs from the review branch’s GitHub Pages r
 
 ## Retired paths
 
-These paths should return HTTP 404 after the cleanup reaches production. Spaces are URL-encoded below.
+All seven paths return HTTP 404 on production. Spaces are URL-encoded below.
 
 - `/docs/SB%20Resume%20Summer%202021%20.pdf`
 - `/docs/SB%20Software%20Engineering%20Resume.pdf`
@@ -22,15 +22,31 @@ These paths should return HTTP 404 after the cleanup reaches production. Spaces 
 
 ## Remaining privacy risks
 
-Production still serves the legacy PDFs until the branch cleanup is released. After approval and deployment, verify seven 404 responses and that Let’s Connect still links to a working current PDF. Git history, older branches, and cached or downloaded copies may retain the retired files. No history rewrite was performed.
+Git history, older branches, and cached or downloaded copies may retain the retired files. No history rewrite was performed.
 
 ## Milestone 2B
 
 - The homepage Résumé CTA opens the current PDF directly. Let’s Connect still lists the same PDF after the contact links.
 - The résumé uses approved wording that places the $1.7T+ figure at Fidelity’s business level. The Fidelity case cites Crane Data’s July 2026 rankings for $1.724 trillion in money fund assets.
 - The Ada IQ case, About page, and résumé use **Technology Consultant (Product Development)**. The supplied résumé documents **Technology Consultant (Contract)**, so the new wording uses the documented title stem and a functional qualifier. Dates and project claims are unchanged.
-- The seven legacy PDFs remain removed from the release candidate. No Git history changes.
+- The seven legacy PDFs were removed from the deployed site. No Git history changes.
 
 ## Checks and next action
 
-The Astro build passed. Targeted checks covered direct résumé access, the Contact path, source and title consistency, a one-page extractable PDF with no phone number, and the seven legacy 404s in the candidate. Production remains pending approval. Approve deployment before checking the seven live legacy URLs again. Research publication and Anchor AI work are outside this milestone.
+The Astro build passed. Targeted checks covered direct résumé access, the Contact path, source and title consistency, a one-page extractable PDF with no phone number, and the seven legacy 404s in the candidate. Production verification confirmed the homepage CTA and Contact link, the current PDF (HTTP 200), all seven retired URLs (HTTP 404), and the Ada IQ and Fidelity wording. These are the recorded Milestone 2B results. Deployment verification was not repeated for Milestone 3A.
+
+## Milestone 3A
+
+The existing Astro Insights collection and article layout support metadata, an executive summary, Markdown research sections and comparison tables, image or chart assets, and a Sources list. Draft entries are excluded from public routes and listings. A valid publication date and at least one verified source are required for an entry to pass schema validation, including drafts. No implementation change, build, or deployment was needed.
+
+- Planned article: **The AI Infrastructure Bottleneck: How High-Bandwidth Memory Is Shaping AI Product Strategy**
+- Category: **Market Intelligence**
+- Suggested file: `src/content/articles/ai-infrastructure-bottleneck-hbm.md`
+- Next action: Supply the approved research, verified sources, and any cleared charts. Keep the working draft outside the public repository until ready for review.
+
+## Research Publication 001
+
+- Implemented the supplied article, ten sources, four figures, and breakeven simulator using the existing Insights layout and a reusable research collection.
+- Enable `RESEARCH_PREVIEW=1` for local review at `/insights/ai-infrastructure-bottleneck/`. The standard build excludes the article and listing, and both builds exclude the article from the sitemap.
+- Both builds passed. Six simulator tests and Chromium acceptance checks passed, with zero axe violations at 375, 768, and 1440 pixels. External source URLs were checked against the package.
+- Next action is to review the local preview and approve publication.
