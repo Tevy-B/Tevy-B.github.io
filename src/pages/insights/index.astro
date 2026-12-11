@@ -29,6 +29,8 @@ const categories = [...new Set(articles.map(({data}) => data.category))];
       <p class="eyebrow">Product analytics</p>
       <h2><a href="/insights/mobile-brokerage-reviews/">Where Mobile Brokerage Customers Get Stuck</a></h2>
       <p>An interactive analysis of 138,666 written Robinhood reviews. Explore where reviewers reported friction and whether trading concerns persisted after the January 2021 review surge.</p>
+      <p><strong>Built with Python, DuckDB SQL, and JavaScript.</strong> I used multi-label review coding, manual validation across star ratings, and a sensitivity check that excluded the four-day January surge.</p>
+      <a class="text-link" href="/insights/mobile-brokerage-reviews/#method">See the methods and SQL <span aria-hidden="true">→</span></a>
     </section>
     {articles.length ? categories.map((category) => (
       <section>

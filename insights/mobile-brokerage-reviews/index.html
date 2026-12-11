@@ -50,7 +50,12 @@
 </section>
 <section id="method" class="method">
 <h2>How I analyzed it</h2>
-<p>Python cleaned a documented U.S. English Google Play archive. DuckDB counted unique review IDs by month, rating and journey. A review can mention multiple journeys, so theme shares can sum above 100%. Ratings define each cohort. Wording within a review drives the theme labels.</p>
+<dl class="method-steps">
+<div><dt>Python · Data preparation</dt><dd>Ingested the U.S. Google Play archive, removed blank text, checked missing fields, and deduplicated by review ID.</dd></div>
+<div><dt>DuckDB SQL · Rating cohorts</dt><dd>Counted distinct reviews by date and journey. Friction uses the 1–2-star cohort, and praise uses the 4–5-star cohort.</dd></div>
+<div><dt>Review coding · Manual validation</dt><dd>Used text rules to assign multiple journeys per review and checked the labels on rating-stratified samples, including a separate holdout. Journey shares can sum above 100%.</dd></div>
+<div><dt>JavaScript · Interactive visualization</dt><dd>Recalculates chart counts and shares from exported aggregates as the date filter changes. Compared the trading signal with and without the January 28–31 review surge.</dd></div>
+</dl>
 <p>These are historical, self-selected written reviews. Customer-wide satisfaction, failure rates and causes require additional data.</p>
 <nav aria-label="Methodology files"><a href="analysis.sql">DuckDB SQL</a><a href="codebook.md">Codebook &amp; metrics</a><a href="validation.md">Label validation</a><a href="sources.md">Sources &amp; cleaning</a><a href="contexts.csv" download>Context counts CSV</a><a href="january_daily.csv" download>Daily January counts CSV</a></nav>
 
