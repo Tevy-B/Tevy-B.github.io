@@ -9,6 +9,13 @@ const categories = [...new Set(articles.map(({data}) => data.category))];
 <Site title="Insights" description="Research and analysis on AI products, technology markets, positioning, and people analytics by Tevy Bong.">
   <section class="wrap section">
     <header class="page-heading"><h1>Insights</h1><p>Product strategy, market intelligence, technology positioning, and people analytics.</p></header>
+    <section class="editorial-note" id="mobile-brokerage-reviews">
+      <p class="eyebrow">Product analytics</p>
+      <h2><a href="/insights/mobile-brokerage-reviews/">Where Mobile Brokerage Customers Get Stuck</a></h2>
+      <p>An interactive analysis of 138,666 written Robinhood reviews. Explore where reviewers reported friction and whether trading concerns persisted after the January 2021 review surge.</p>
+      <p><strong>Built with Python, DuckDB SQL, and JavaScript.</strong> I used multi-label review coding, manual validation across star ratings, and a sensitivity check that excluded the four-day January surge.</p>
+      <a class="text-link" href="/insights/mobile-brokerage-reviews/#method">See the methods and SQL <span aria-hidden="true">→</span></a>
+    </section>
     {research.map(({ publication: { metadata } }) => (
       <section class="editorial-note">
         <p class="eyebrow">Research {metadata.id} · {metadata.category} {metadata.status !== 'published' && ' · Preview'}</p>
@@ -25,13 +32,6 @@ const categories = [...new Set(articles.map(({data}) => data.category))];
         <p>{hybridPilot.data.description}</p>
       </section>
     )}
-    <section class="editorial-note">
-      <p class="eyebrow">Product analytics</p>
-      <h2><a href="/insights/mobile-brokerage-reviews/">Where Mobile Brokerage Customers Get Stuck</a></h2>
-      <p>An interactive analysis of 138,666 written Robinhood reviews. Explore where reviewers reported friction and whether trading concerns persisted after the January 2021 review surge.</p>
-      <p><strong>Built with Python, DuckDB SQL, and JavaScript.</strong> I used multi-label review coding, manual validation across star ratings, and a sensitivity check that excluded the four-day January surge.</p>
-      <a class="text-link" href="/insights/mobile-brokerage-reviews/#method">See the methods and SQL <span aria-hidden="true">→</span></a>
-    </section>
     {articles.length ? categories.map((category) => (
       <section>
         <h2>{category}</h2>
