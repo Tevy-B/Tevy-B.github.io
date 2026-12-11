@@ -25,6 +25,11 @@ const categories = [...new Set(articles.map(({data}) => data.category))];
         <p>{hybridPilot.data.description}</p>
       </section>
     )}
+    <section class="editorial-note">
+      <p class="eyebrow">Product analytics</p>
+      <h2><a href="/insights/mobile-brokerage-reviews/">Where Mobile Brokerage Customers Get Stuck</a></h2>
+      <p>An interactive analysis of 138,666 written Robinhood reviews. Explore where reviewers reported friction and whether trading concerns persisted after the January 2021 review surge.</p>
+    </section>
     {articles.length ? categories.map((category) => (
       <section>
         <h2>{category}</h2>

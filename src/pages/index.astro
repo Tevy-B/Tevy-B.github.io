@@ -4,7 +4,6 @@ import WorkCard from '../components/WorkCard.astro';
 import { getWork, linkedIn, resume } from '../site';
 const [work, archive] = await Promise.all([getWork(), getWork(true)]);
 const evidence = [
-  { entry: work.find(({ id }) => id === 'mobile-brokerage-reviews'), path: '/work/', detail: 'An interactive analysis of 138,666 written brokerage app reviews.' },
   { entry: work.find(({ id }) => id === 'trip-com-hybrid-pilot'), path: '/work/', detail: 'Six data visualizations on retention and employee experience in a randomized hybrid work pilot.' },
   { entry: work.find(({ id }) => id === 'financial-complaints'), path: '/work/', detail: 'A public Tableau workbook covering 75,513 complaints.' },
   { entry: archive.find(({ id }) => id === 'nist'), path: '/archive/', detail: 'MATLAB tools and a surface visualization from measurement research.' },

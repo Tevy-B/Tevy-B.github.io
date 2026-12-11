@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An analysis of Robinhood's written U.S. Google Play reviews, January–April 2021.">
+<title>Where Mobile Brokerage Customers Get Stuck</title>
+<link rel="stylesheet" href="style.css">
+<script src="dashboard.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to analysis</a>
+<header class="mast"><div class="wrap mast-inner"><span>PRODUCT ANALYTICS</span><nav aria-label="Report links"><a href="/insights/">Portfolio Insights</a><a href="#method">Methodology ↓</a></nav></div></header>
+<main class="wrap" id="main">
+<header class="intro">
+<p class="overline">ROBINHOOD · U.S. GOOGLE PLAY · HISTORICAL SAMPLE</p>
+<h1>Where Mobile Brokerage<br class="wide"> Customers Get Stuck</h1>
+<p class="dek">What written reviews reveal about the trading, funding, and account journeys.</p>
+</header>
+<section class="filters" aria-label="Review filters">
+<label>Start month <select id="from"></select></label>
+<label>End month <select id="to"></select></label>
+<button id="reset" type="button">Reset</button>
+<button id="export" class="primary" type="button" disabled>Download aggregate CSV <span aria-hidden="true">↓</span></button>
+</section>
+<p id="status" role="status">Loading review aggregates…</p>
+<section class="kpis" aria-label="Review summary">
+<div><span>Review window</span><strong id="window">—</strong></div>
+<div><span>Written reviews analyzed</span><strong id="total">—</strong></div>
+<div><span>1–2-star share</span><strong id="low">—</strong></div>
+</section>
+<div id="views">
+<section class="card rating"><h2>Rating distribution</h2><p class="subtitle">Share of written reviews, by star rating</p><div id="rating"></div><p class="take" id="rating-take"></p></section>
+<div class="grid">
+<section class="card friction"><h2>Where people get stuck</h2><p class="subtitle">Share of 1–2-star reviews with each friction theme</p><div id="friction"></div><p class="take" id="friction-take"></p></section>
+<section class="card praise"><h2>What works well</h2><p class="subtitle">Share of 4–5-star reviews with each praise theme</p><div id="praise"></div><p class="take" id="praise-take"></p></section>
+</div>
+<section class="card overview"><h2>What the reviews point to</h2><p id="summary-take"></p><p>Use the review mix to see which periods drive the result, then look at the daily January counts and the journey patterns by month. Review volume measures how much was written in this archive. It gives us no count of active customers or attempted trades.</p></section>
+<section class="card trend"><h2>How the review mix changed</h2><p class="subtitle">Monthly 1–2-star share and written review volume</p><div id="trend"></div><p class="take" id="trend-take"></p></section>
+<section class="card mix-card"><h2>How ratings were distributed each month</h2><p class="subtitle">100% stacked bars · all written reviews in each month</p><div id="mix"></div><p id="mix-take" class="take"></p></section>
+<section class="card january-card" id="january-card"><h2>Four days dominated January</h2><p class="subtitle">Daily written review volume · January 2021 · linear scale</p><div id="january"></div><p id="january-take" class="take"></p></section>
+<section class="card"><h2>Which themes persisted?</h2><p class="subtitle">Monthly share of 1–2-star written reviews coded for each friction theme</p><div id="heatmap"></div><p id="heatmap-take" class="take"></p></section>
+<section class="card"><h2>What kind of trading friction was described?</h2><p class="subtitle">Wording cues among low-rated reviews coded for trading friction</p><div id="context-chart"></div><p id="context-take" class="take"></p></section>
+</div>
+<section class="card hypotheses" aria-labelledby="hypotheses-title">
+<h2 id="hypotheses-title">Hypotheses to test</h2>
+<article><h3>1. An event drew unusually negative feedback</h3><p>The late-January spike suggests a concentrated response. One hypothesis is that trade restrictions drove the jump. Another is that public attention prompted more people to write reviews. Compare mobile order rejection rates by reason, symbol and day against the preceding weeks. A rise in restriction-coded rejections would support the first hypothesis. Stable rates alongside a review-volume spike would make the second more plausible.</p></article>
+<article><h3>2. Trading friction continued after the surge</h3><p>Trading still leads coded friction in March–April, when written-review volume was much lower. Compare the share of distinct mobile orders rejected by reason and week, then measure abandonment after an order ticket opens. This would help distinguish execution or policy problems from confusion before submission.</p></article>
+<article><h3>3. Support may be a second step after a failed trade</h3><p>Support becomes more prominent in some later months. Check the share of customers who contact support within 24 hours of an order rejection and compare it by rejection reason. A concentration in one reason would identify where a clearer explanation or an escalation path might help.</p></article>
+</section>
+<section id="method" class="method">
+<h2>How I analyzed it</h2>
+<p>Python cleaned a documented U.S. English Google Play archive. DuckDB counted unique review IDs by month, rating and journey. A review can mention multiple journeys, so theme shares can sum above 100%. Ratings define each cohort. Wording within a review drives the theme labels.</p>
+<p>These are historical, self-selected written reviews. Customer-wide satisfaction, failure rates and causes require additional data.</p>
+<nav aria-label="Methodology files"><a href="analysis.sql">DuckDB SQL</a><a href="codebook.md">Codebook &amp; metrics</a><a href="validation.md">Label validation</a><a href="sources.md">Sources &amp; cleaning</a><a href="contexts.csv" download>Context counts CSV</a><a href="january_daily.csv" download>Daily January counts CSV</a></nav>
+
+</section>
+</main>
+<footer class="wrap">Robinhood written review analysis</footer>
+</body>
+</html>
