@@ -37,7 +37,7 @@ function table(rows, caption) {
     <caption>${caption}</caption><thead><tr><th scope="col">Category</th><th scope="col">Count</th>
     <th scope="col">Reviews</th><th scope="col">Share</th></tr></thead>
     <tbody>${rows.map(r => `<tr><th scope="row">${r.label}</th><td>${display(r.n)}</td>
-    <td>${display(r.denominator)}</td><td>${r.sparse ? 'Suppressed' : pct(r.share)}</td></tr>`).join('')}</tbody>
+    <td>${r.denominator === null ? "—" : display(r.denominator)}</td><td>${r.sparse ? 'Suppressed' : pct(r.share)}</td></tr>`).join('')}</tbody>
     </table></div></details>`;
 }
 
@@ -48,6 +48,129 @@ function journeyScale() {
     return rate(theme.n, base) ?? 0;
   }));
   return Math.max(20, Math.ceil(peak / 20) * 20);
+}
+
+function compareMonths(active, ratings, themes) {
+  return active.map(month => {
+    const stars = [1, 2, 3, 4, 5].map(score =>
+      sum(ratings.filter(r => r.month === month && r.rating === score)));
+    const total = stars.reduce((a, b) => a + b, 0);
+    const low = stars[0] + stars[1];
+    const friction = data.journeys.map(label => ({
+      label, n: sum(themes.filter(r => r.month === month && r.journey === label && r.sentiment === 'friction')),
+    }));
+    return {month, stars, total, low, friction};
+  });
+}
+
+function renderMix(comparison) {
+  const mixRows = comparison.flatMap(({month, stars, total}) => rowsFor(stars.map((n, i) =>
+    ({label: monthLabel(month) + ' · ' + (i + 1) + ' stars', n})), total));
+  const legend = [1, 2, 3, 4, 5].map((score, i) =>
+    '<span><i class="swatch mix-' + i + '"></i>' + score + '★</span>').join('');
+  const stack = comparison.map(({month, stars, total}) =>
+    '<div class="mix-row"><span>' + monthLabel(month).split(' ')[0] +
+    '</span><div class="mix-track">' + stars.map((n, i) => {
+      const share = rate(n, total) ?? 0;
+      return '<span class="mix-' + i + '" style="width:' + share + '%" title="' +
+        (i + 1) + ' stars · ' + pct(share) + '"></span>';
+    }).join('') + '</div></div>').join('');
+  byId('mix').innerHTML = '<div class="mix-key">' + legend + '</div><div aria-hidden="true">' +
+    stack + '</div>' + table(mixRows, 'Rating mix by month');
+  const first = comparison[0], last = comparison.at(-1);
+  const topShare = month => rate(month.stars[3] + month.stars[4], month.total);
+  byId('mix-take').textContent = comparison.length > 1
+    ? 'The 4–5-star share moved from ' + pct(topShare(first)) + ' in ' + monthLabel(first.month) +
+      ' to ' + pct(topShare(last)) + ' in ' + monthLabel(last.month) +
+      '. The makeup of the people leaving reviews may have shifted as volume changed.'
+    : pct(topShare(first)) + ' of written reviews were 4–5 stars in ' + monthLabel(first.month) + '.';
+  return mixRows;
+}
+
+function renderJanuary(active, total, low, trading) {
+  const source = data.january_daily ?? [];
+  const visible = active.includes('2021-01') && source.length;
+  byId('january-card').hidden = !visible;
+  if (!visible) return [];
+
+  const days = Array.from({length: 31}, (_, index) => {
+    const day = '2021-01-' + String(index + 1).padStart(2, '0');
+    return source.find(row => row.day === day) ?? {day, volume: 0, low: 0, trading: 0};
+  });
+  const maximum = Math.max(4000, Math.ceil(Math.max(...days.map(d => d.volume)) / 4000) * 4000);
+  const ticks = [1,.75,.5,.25,0].map(tick => '<span>' + display(maximum * tick) + '</span>').join('');
+  const columns = days.map(row => '<i class="' + (row.day >= '2021-01-28' ? 'surge' : '') +
+    '" title="' + row.day + ' · ' + display(row.volume) + ' reviews" style="height:' +
+    (row.volume / maximum * 100) + '%"></i>').join('');
+  const dailyRows = days.flatMap(row => [
+    {label: row.day + ' · Written reviews', n: row.volume, denominator: null, share: null},
+    ...rowsFor([{label: row.day + ' · 1–2 stars', n: row.low, sparse: row.volume < 30}], row.volume),
+    ...rowsFor([{label: row.day + ' · Trading friction', n: row.trading, sparse: row.low < 30}], row.low),
+  ]);
+  byId('january').innerHTML = '<div class="daily-grid" aria-hidden="true"><div class="daily-axis">' +
+    ticks + '</div><div class="daily-plot">' + columns +
+    '</div><div class="daily-ticks"><span>Jan 1</span><span>Jan 10</span><span>Jan 20</span><span>Jan 31</span></div></div>' +
+    table(dailyRows, 'Daily January volume, rating mix and coded trading friction');
+  const burst = days.filter(d => d.day >= '2021-01-28');
+  const before = days.filter(d => d.day < '2021-01-28');
+  const count = rows => rows.reduce((value, row) => value + row.volume, 0);
+  const lowShare = rows => rate(rows.reduce((value, row) => value + row.low, 0), count(rows));
+  const outsideLow = low - burst.reduce((value, row) => value + row.low, 0);
+  const outsideTrading = trading - burst.reduce((value, row) => value + row.trading, 0);
+  byId('january-take').textContent = 'January 28–31 contributed ' + display(count(burst)) +
+    ' written reviews, or ' + pct(rate(count(burst), total)) + ' of this selection. ' +
+    pct(lowShare(burst)) + ' were 1–2 stars, compared with ' + pct(lowShare(before)) +
+    ' on January 1–27. Excluding the four-day surge, ' +
+    pct(rate(outsideTrading, outsideLow)) + ' of the remaining low-rated reviews in this selection still matched trading friction (' +
+    display(outsideTrading) + ' of ' + display(outsideLow) + ').';
+  return dailyRows;
+}
+
+function renderHeatmap(comparison, scale) {
+  const heatRows = comparison.flatMap(({month, low, friction}) =>
+    rowsFor(friction.map(row => ({...row, label: monthLabel(month) + ' · ' + row.label, sparse: low < 30})), low));
+  const headers = comparison.map(({month}) => '<th scope="col">' + monthLabel(month).split(' ')[0] + '</th>').join('');
+  const grid = data.journeys.map((label, index) => {
+    const cells = comparison.map(({low, friction}) => {
+      const n = friction[index].n;
+      const value = low >= 30 ? rate(n, low) : null;
+      const intensity = (value ?? 0) / scale;
+      const shade = 97 - 53 * intensity;
+      return '<td style="background-color:hsl(270 42% ' + shade + '%);color:' +
+        (intensity > .65 ? '#fff' : '#221832') + '" title="' + display(n) + ' / ' + display(low) + '">' +
+        pct(value) + '</td>';
+    }).join('');
+    return '<tr><th scope="row">' + label + '</th>' + cells + '</tr>';
+  }).join('');
+  byId('heatmap').innerHTML = '<table class="heat-table"><caption>Darker cells show a higher share. A dash means fewer than 30 low-rated reviews.</caption><thead><tr><th scope="col">Journey</th>' +
+    headers + '</tr></thead><tbody>' + grid + '</tbody></table>' +
+    table(heatRows, 'Monthly friction counts and low-rating denominators');
+  const eligible = comparison.filter(row => row.low >= 30);
+  const leads = eligible.filter(({friction}) => {
+    const trading = friction.find(row => row.label === 'Trading').n;
+    return trading > Math.max(...friction.filter(row => row.label !== 'Trading').map(row => row.n));
+  }).length;
+  byId('heatmap-take').textContent = eligible.length
+    ? 'Trading was the sole leading coded friction theme in ' + leads + ' of ' + eligible.length +
+      ' eligible months in this selection. The lower-volume months help test whether the ranking depends on the review surge.'
+    : 'The selected months have too few low-rated reviews for a journey comparison.';
+  return heatRows;
+}
+
+function renderTradingContext(friction) {
+  const trading = friction.find(row => row.label === 'Trading');
+  const contexts = data.contexts.filter(r => selected(r) && r.journey === 'Trading' && r.sentiment === 'friction');
+  const rows = rowsFor([
+    {label: 'App usability cues', context: 'app usability', className: 'context-ui'},
+    {label: 'Policy or service cues', context: 'policy or service', className: 'context-policy'},
+    {label: 'Unclear context', context: 'unclear', className: 'context-unclear'},
+  ].map(row => ({...row, n: sum(contexts.filter(r => r.context === row.context))})), trading.n);
+  byId('context-chart').innerHTML = bars(rows, 100) + table(rows, 'Trading friction context counts');
+  byId('context-take').textContent = trading.n
+    ? 'Policy or service cues appeared in ' + pct(rows[1].share) + ' of the selected trading-friction reviews. App usability cues appeared in ' +
+      pct(rows[0].share) + '. A review can contribute to multiple bars. These terms help frame follow-up questions about where the problem occurred.'
+    : 'No written reviews in this selection matched the trading friction rules.';
+  return rows;
 }
 
 function render() {
@@ -103,7 +226,21 @@ function render() {
   byId('trend-take').textContent = peak
     ? `${peak.label} had ${valid.length > 1 ? 'the largest 1–2-star share in this selection' : 'a 1–2-star share'} at ${pct(peak.share)}. Rates are suppressed below 30 reviews.`
     : 'Rates are suppressed below 30 written reviews per month.';
-  downloadRows = [['rating', ratingRows], ['friction', friction], ['praise', praise], ['monthly_1_2_star', trend]]
+  const active = months.filter(month => selected({month}));
+  const comparison = compareMonths(active, ratings, themes);
+  const mix = renderMix(comparison);
+  const january = renderJanuary(active, total, low, friction.find(row => row.label === 'Trading').n);
+  const heatmap = renderHeatmap(comparison, scale);
+  const context = renderTradingContext(friction);
+  byId('summary-take').textContent = friction[0].n
+    ? friction[0].label + ' was the most frequently coded journey on the friction side in this selection at ' +
+      pct(friction[0].share) + ' of low-rated reviews. ' +
+      (praise[0].n ? praise[0].label + ' led coded praise at ' + pct(praise[0].share) +
+        ' of high-rated reviews.' +
+        (friction[0].label === praise[0].label ? ' The same journey can work well for some reviewers and surface problems for others.' : '') : '')
+    : 'No low-rated review in this selection matched the journey and friction rules. The rating distribution still includes all written reviews.';
+  downloadRows = [['rating', ratingRows], ['friction', friction], ['praise', praise], ['monthly_1_2_star', trend],
+    ['monthly_rating_mix', mix], ['january_daily', january], ['monthly_friction', heatmap], ['trading_context', context]]
     .flatMap(([metric, rows]) => rows.map(r => ['Robinhood', start, end, metric, r.label, r.n, r.denominator, r.sparse ? '' : r.share?.toFixed(4) ?? '']));
 }
 

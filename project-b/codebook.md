@@ -22,3 +22,5 @@ Context tags distinguish wording about the app or interface from wording about a
 | Monthly volume | Distinct IDs in a calendar month | — |
 
 Multi-label shares can sum above 100%. Rates use summed counts divided by summed denominators across selected months. Three-star reviews count toward ratings and volume. Monthly rates with fewer than 30 written reviews are suppressed. A zero denominator yields an undefined share. The dashboard rounds shares for display after calculation.
+
+The January drill-down uses daily distinct written review counts, daily 1–2-star counts, and daily counts of those reviews coded for trading friction. January 28–31 is an exploratory window identified after inspecting daily volume. Rating mix uses all written reviews in each month. The friction heatmap uses monthly 1–2-star denominators and suppresses cells below 30 reviews. Trading context shares use low-rated reviews coded for trading friction as the denominator. Context labels can overlap within a review.

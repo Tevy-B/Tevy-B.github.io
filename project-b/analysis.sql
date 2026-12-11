@@ -20,3 +20,17 @@ JOIN labels AS l USING (app, review_id)
 WHERE (r.rating <= 2 AND l.sentiment = 'friction')
    OR (r.rating >= 4 AND l.sentiment = 'praise')
 GROUP BY r.app, month, l.journey, l.sentiment, l.context;
+
+-- The January drill-down measures concentration by review date.
+CREATE VIEW january_daily AS
+WITH trading_friction AS (
+  SELECT DISTINCT app, review_id FROM labels
+  WHERE journey = 'Trading' AND sentiment = 'friction'
+)
+SELECT r.app, strftime(r.day, '%Y-%m-%d') AS day, COUNT(*) AS volume,
+       COUNT(*) FILTER (WHERE r.rating <= 2) AS low,
+       COUNT(*) FILTER (WHERE r.rating <= 2 AND t.review_id IS NOT NULL) AS trading
+FROM reviews AS r
+LEFT JOIN trading_friction AS t USING (app, review_id)
+WHERE r.day >= DATE '2021-01-01' AND r.day < DATE '2021-02-01'
+GROUP BY r.app, r.day;
