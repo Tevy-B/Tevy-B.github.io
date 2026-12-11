@@ -26,10 +26,13 @@ const categories = [...new Set(articles.map(({data}) => data.category))];
       </section>
     ))}
     {hybridPilot?.data.evidence && (
-      <section class="editorial-note">
+      <section class="editorial-note" id="trip-com-hybrid-pilot">
         <p class="eyebrow">{hybridPilot.data.category} · Data visualization</p>
         <h2><a href={hybridPilot.data.evidence.href}>{hybridPilot.data.name}</a></h2>
         <p>{hybridPilot.data.description}</p>
+        <p><strong>Built with Python, DuckDB SQL, and JavaScript.</strong> I used Python to verify the replication files and rerun the analysis, then used SQL to calculate quit rates, survey score distributions, and response coverage by original assignment. I checked the headline estimates against the published study before turning the aggregates into six charts.</p>
+        <p><strong>Analysis strategy.</strong> I compared employees by the group they were assigned to, regardless of how often they worked from home. For surveys, I used valid responses for each question and showed how much of each group responded. I reported confidence intervals and treated differences by role, gender, and commute as exploratory.</p>
+        <a class="text-link" href={`${hybridPilot.data.evidence.href}#methods`}>See the methodology and data tables <span aria-hidden="true">→</span></a>
       </section>
     )}
     {articles.length ? categories.map((category) => (
