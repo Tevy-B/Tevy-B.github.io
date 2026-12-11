@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An independent business analyst case study on Trip.com’s randomized hybrid work pilot.">
+<title>Associate Experience Analytics: Evaluating Trip.com’s Hybrid Work Pilot</title>
+<link rel="canonical" href="https://tevy-b.github.io/work/trip-com-hybrid-pilot/report/">
+<link rel="stylesheet" href="style.css">
+<script src="report.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to report</a>
+<header class="top"><div class="wrap top-inner">
+  <a class="wordmark" href="#main"><span aria-hidden="true">◈</span> Associate Experience Analytics</a>
+  <nav aria-label="Report"><a href="../">Back to case study</a><a href="#survey">Figures</a><a href="#case-study">Decision</a><a href="#methods">Data & methods</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="hero" id="results"><div class="wrap">
+  <p class="eyebrow">People analytics / Randomized field experiment</p>
+  <h1>Evaluating Trip.com’s<br class="wide"> Hybrid Work Pilot</h1>
+  <p class="intro">1,612 employees across Shanghai’s Airfare and IT divisions.</p>
+  <p id="chart-error" role="status" hidden></p>
+  <noscript><p>Enable JavaScript to view the figures, or <a href="aggregates.json">download the aggregates</a>.</p></noscript>
+  <figure class="hero-chart">
+    <figcaption class="figure-head"><div><p class="eyebrow">Retention</p><h2>Quit rates were lower in the hybrid group</h2>
+      <p>Quit follow-up ran from August 2021 through January 23, 2022. Non-volunteers joined in September.</p></div>
+      <div class="hero-stat"><strong id="headline"></strong><span>percentage points<br>hybrid minus office</span></div>
+    </figcaption>
+    <div id="quit-chart"></div>
+  </figure>
+</div></section>
+<section class="band survey" id="survey"><div class="wrap">
+  <figure><figcaption><p class="eyebrow">Employee experience</p><h2>Survey scores were higher on all four items</h2>
+  <p class="lede">Work–life balance showed the largest mean gap among respondents.</p></figcaption>
+  <div class="legend"><span class="key hybrid">Hybrid eligible</span><span class="key office">Office control</span></div>
+  <div id="survey-chart" class="pane"></div></figure>
+</div></section>
+<section class="band distributions" id="distributions"><div class="wrap">
+  <figure><figcaption><p class="eyebrow">Response distributions</p><h2>More hybrid respondents chose a 9 or 10</h2>
+  <p class="lede">The top two scores were more common for hybrid respondents on both job satisfaction and work–life balance.</p></figcaption>
+  <div class="legend"><span class="key hybrid">Hybrid eligible <span id="hybrid-distribution-n"></span></span><span class="key office">Office control <span id="office-distribution-n"></span></span></div>
+  <div id="distribution-chart" class="layout two"></div>
+  <p class="fine"><a href="#figure-data">See counts for each score in the figure data.</a></p></figure>
+</div></section>
+<section class="band uncertainty" id="uncertainty"><div class="wrap">
+  <figure><figcaption><p class="eyebrow">Estimated effects</p><h2>The quit-rate interval comes close to zero</h2>
+  <p class="lede">The published 95% interval allows for a reduction of about 0.07 to 4.72 percentage points.</p></figcaption>
+  <div id="interval-chart" class="layout effect-grid"></div></figure>
+</div></section>
+<section class="band coverage" id="coverage"><div class="wrap">
+  <figure><figcaption><p class="eyebrow">Outcome coverage</p><h2>Quit records covered everyone assigned</h2>
+  <p class="lede">Survey scores covered 85.9% of the hybrid group and 81.1% of the office group, so respondent differences may affect those comparisons.</p></figcaption>
+  <div class="legend"><span class="key hybrid">Hybrid eligible</span><span class="key office">Office control</span></div>
+  <div id="coverage-chart" class="layout two"></div></figure>
+</div></section>
+<section class="band segments" id="subgroups"><div class="wrap">
+  <figure><figcaption><p class="eyebrow">Exploratory subgroups</p><h2>The quit-rate gap varied across subgroups</h2>
+  <p class="lede">Women had the largest observed gap in these splits. These comparisons do not establish who benefits most.</p></figcaption>
+  <div id="subgroup-chart" class="layout subgroup-grid"></div>
+  <p class="fine">Commute splits cover 1,259 people with a reported two-way commute. The 353 without a commute answer are excluded from those two panels.</p></figure>
+</div></section>
+<section class="case" id="case-study"><div class="wrap section">
+  <p class="eyebrow">Decision memo</p><h2>Expand in stages</h2>
+  <div class="memo">
+    <div><h3>Stakeholder requirements</h3><p>People Operations needs a decision on whether to expand a two-day hybrid option. HR Analytics needs an auditable quit rate and comparable survey scores. Division leaders need to see whether service delivery, performance and onboarding hold up.</p></div>
+    <div><h3>Recommendation</h3><p>Run a controlled expansion in comparable roles. Offer two fixed remote days with shared office days. Keep a concurrent, randomly assigned comparison wherever practical. The paper reports a quit-rate p-value of 0.043. The retention result supports testing a measured expansion, and the survey results support tracking employee experience alongside quits. Review take-up separately from assignment.</p></div>
+    <div><h3>Next-phase success criteria</h3><p>Before launch, agree on funding and sample size with HR Analytics. As proposed decision thresholds, target at least 1 percentage point fewer quits at six months and at least 0.25 points higher on each survey item. Aim for at least 80% survey response per arm and no more than a 5 percentage-point gap. Review confidence intervals and missingness before calling the rollout a success.</p></div>
+    <div><h3>Operational guardrails</h3><p>Division leads review delivery monthly using the share of commitments delivered on time. Agree the allowable decline before launch. HR Analytics checks performance ratings and promotions at the next review cycle. If delivery breaches its guardrail or the quit interval allows material harm, pause wider rollout and investigate.</p></div>
+    <div><h3>Where the evidence stops</h3><p>The trial covered engineering, marketing and finance staff in two Shanghai divisions. Interns and probationary staff were excluded. Test onboarding, mentoring and collaboration directly before applying the policy to new hires, other locations, or different work patterns.</p></div>
+  </div>
+</div></section>
+<section class="wrap section methods" id="methods">
+  <p class="eyebrow">Reproducibility</p><h2>How the comparison was built</h2>
+  <dl>
+  <div><dt>Assignment</dt><dd>Odd day-of-month birthdays were assigned eligibility to work from home Wednesdays and Fridays. Even birthdays were assigned office work. Volunteers started in August 2021 and the remaining employees were enrolled in September. The experiment ended on January 21, 2022.</dd></div>
+  <div><dt>Quit rate</dt><dd>Recorded quits during the experiment divided by all employees assigned to that arm. Figure 2 codes an employee quit as 100 and no quit as 0.</dd></div>
+  <div><dt>Survey scores</dt><dd>January 21, 2022 end-line responses. The four items shown use the same 0–10 scale. Quit intention uses a different scale and is excluded from the score charts. Each item has 680 valid hybrid responses and 665 valid office responses. The survey export includes one hybrid row with all four items blank. Blanks and absent responses are excluded per item without imputation. Differences in who responded can affect the comparison.</dd></div>
+  <div><dt>Published cross-check</dt><dd>Quit rates match Figure 2 and the article text at their reported precision. All four survey means and differences match Extended Data Table 2 at three decimals. The article narrative gives office job satisfaction as 7.84, consistent with rounding the published table’s 7.835; rounding the unrounded release mean directly gives 7.83.</dd></div>
+  <div><dt>Uncertainty</dt><dd>Quit interval from Nature Figure 2, reversed to hybrid minus office. Survey intervals are unadjusted, large-sample 95% intervals from the difference in respondent means and the independent groups’ sample variances. They do not adjust for survey nonresponse or multiple comparisons.</dd></div>
+  <div><dt>Sources</dt><dd>Bloom, Han &amp; Liang (2024), <a href="https://www.nature.com/articles/s41586-024-07500-2">Nature, Figure 2 and Extended Data Table 2</a>. <a href="https://doi.org/10.7910/DVN/6X4ZZL">Harvard Dataverse replication release v1.1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Independent analysis in Python and DuckDB.</dd></div>
+  </dl>
+  <h3 id="figure-data">Figure data</h3><p><a href="aggregates.json" download>Download chart-ready aggregates</a></p>
+  <div id="data-tables"></div>
+</section>
+</main>
+<footer><div class="wrap">Associate Experience Analytics <span>Independent portfolio project</span></div></footer>
+</body>
+</html>
