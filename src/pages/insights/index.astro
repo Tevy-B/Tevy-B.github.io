@@ -1,13 +1,14 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { getPublishedArticles, getVisibleResearch } from '../../site';
+import { getPublishedArticles, getVisibleResearch, getWork } from '../../site';
 const articles = await getPublishedArticles();
 const research = await getVisibleResearch();
+const hybridPilot = (await getWork()).find(({ id }) => id === 'trip-com-hybrid-pilot');
 const categories = [...new Set(articles.map(({data}) => data.category))];
 ---
-<Site title="Insights" description="Research and analysis on AI products, technology markets, and positioning by Tevy Bong.">
+<Site title="Insights" description="Research and analysis on AI products, technology markets, positioning, and people analytics by Tevy Bong.">
   <section class="wrap section">
-    <header class="page-heading"><h1>Insights</h1><p>Product strategy, market intelligence, and technology positioning.</p></header>
+    <header class="page-heading"><h1>Insights</h1><p>Product strategy, market intelligence, technology positioning, and people analytics.</p></header>
     {research.map(({ publication: { metadata } }) => (
       <section class="editorial-note">
         <p class="eyebrow">Research {metadata.id} · {metadata.category} {metadata.status !== 'published' && ' · Preview'}</p>
@@ -17,6 +18,13 @@ const categories = [...new Set(articles.map(({data}) => data.category))];
         <time datetime={metadata.date}>{metadata.date}</time>
       </section>
     ))}
+    {hybridPilot?.data.evidence && (
+      <section class="editorial-note">
+        <p class="eyebrow">{hybridPilot.data.category} · Data visualization</p>
+        <h2><a href={hybridPilot.data.evidence.href}>{hybridPilot.data.name}</a></h2>
+        <p>{hybridPilot.data.description}</p>
+      </section>
+    )}
     {articles.length ? categories.map((category) => (
       <section>
         <h2>{category}</h2>
