@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An analysis of Robinhood's written U.S. Google Play reviews, January–April 2021.">
+<title>Where Mobile Brokerage Customers Get Stuck</title>
+<link rel="stylesheet" href="style.css">
+<script src="dashboard.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to analysis</a>
+<header class="mast"><div class="wrap mast-inner"><span>PROJECT B <span class="slash">/</span> PRODUCT ANALYTICS</span><a href="#method">Methodology ↓</a></div></header>
+<main class="wrap" id="main">
+<header class="intro">
+<p class="overline">ROBINHOOD · U.S. GOOGLE PLAY · HISTORICAL SAMPLE</p>
+<h1>Where Mobile Brokerage<br class="wide"> Customers Get Stuck</h1>
+<p class="dek">What written reviews reveal about the trading, funding, and account journeys.</p>
+</header>
+<section class="filters" aria-label="Review filters">
+<label>Start month <select id="from"></select></label>
+<label>End month <select id="to"></select></label>
+<button id="reset" type="button">Reset</button>
+<button id="export" class="primary" type="button" disabled>Download aggregate CSV <span aria-hidden="true">↓</span></button>
+</section>
+<p id="status" role="status">Loading review aggregates…</p>
+<section class="kpis" aria-label="Review summary">
+<div><span>Review window</span><strong id="window">—</strong></div>
+<div><span>Written reviews analyzed</span><strong id="total">—</strong></div>
+<div><span>1–2-star share</span><strong id="low">—</strong></div>
+</section>
+<div id="views">
+<section class="card rating"><h2>Rating distribution</h2><p class="subtitle">Share of written reviews, by star rating</p><div id="rating"></div><p class="take" id="rating-take"></p></section>
+<div class="grid">
+<section class="card friction"><h2>Where people get stuck</h2><p class="subtitle">Share of 1–2-star reviews with each friction theme</p><div id="friction"></div><p class="take" id="friction-take"></p></section>
+<section class="card praise"><h2>What works well</h2><p class="subtitle">Share of 4–5-star reviews with each praise theme</p><div id="praise"></div><p class="take" id="praise-take"></p></section>
+</div>
+<section class="card trend"><h2>How the review mix changed</h2><p class="subtitle">Monthly 1–2-star share and written review volume</p><div id="trend"></div><p class="take" id="trend-take"></p></section>
+</div>
+<section id="method" class="method">
+<h2>How I analyzed it</h2>
+<p>Python cleaned a documented U.S. English Google Play archive. DuckDB counted unique review IDs by month, rating and journey. A review can mention multiple journeys, so theme shares can sum above 100%. Ratings define each cohort. Wording within a review drives the theme labels.</p>
+<p>These are historical, self-selected written reviews. Customer-wide satisfaction, failure rates and causes require additional data.</p>
+<nav aria-label="Methodology files"><a href="analysis.sql">DuckDB SQL</a><a href="codebook.md">Codebook &amp; metrics</a><a href="validation.md">Label validation</a><a href="sources.md">Sources &amp; cleaning</a><a href="contexts.csv" download>Context counts CSV</a></nav>
+<h3>Next investigation</h3><p>Investigate order submission. Track the share of distinct submitted mobile orders rejected, by rejection reason and week, to distinguish brokerage restrictions from technical failures.</p>
+</section>
+</main>
+<footer class="wrap">Project B · Review analysis</footer>
+</body>
+</html>

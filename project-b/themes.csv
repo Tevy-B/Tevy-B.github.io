@@ -1,0 +1,41 @@
+app,month,journey,sentiment,n
+Robinhood,2021-01,Money movement,friction,689
+Robinhood,2021-01,Money movement,praise,15
+Robinhood,2021-01,Portfolio visibility,friction,340
+Robinhood,2021-01,Portfolio visibility,praise,2
+Robinhood,2021-01,Sign-in,friction,251
+Robinhood,2021-01,Sign-in,praise,1
+Robinhood,2021-01,Support,friction,885
+Robinhood,2021-01,Support,praise,8
+Robinhood,2021-01,Trading,friction,13490
+Robinhood,2021-01,Trading,praise,133
+Robinhood,2021-02,Money movement,friction,607
+Robinhood,2021-02,Money movement,praise,11
+Robinhood,2021-02,Portfolio visibility,friction,155
+Robinhood,2021-02,Portfolio visibility,praise,5
+Robinhood,2021-02,Sign-in,friction,112
+Robinhood,2021-02,Sign-in,praise,1
+Robinhood,2021-02,Support,friction,577
+Robinhood,2021-02,Support,praise,6
+Robinhood,2021-02,Trading,friction,3890
+Robinhood,2021-02,Trading,praise,125
+Robinhood,2021-03,Money movement,friction,101
+Robinhood,2021-03,Money movement,praise,19
+Robinhood,2021-03,Portfolio visibility,friction,22
+Robinhood,2021-03,Portfolio visibility,praise,18
+Robinhood,2021-03,Sign-in,friction,31
+Robinhood,2021-03,Sign-in,praise,1
+Robinhood,2021-03,Support,friction,152
+Robinhood,2021-03,Support,praise,18
+Robinhood,2021-03,Trading,friction,339
+Robinhood,2021-03,Trading,praise,192
+Robinhood,2021-04,Money movement,friction,112
+Robinhood,2021-04,Money movement,praise,23
+Robinhood,2021-04,Portfolio visibility,friction,26
+Robinhood,2021-04,Portfolio visibility,praise,12
+Robinhood,2021-04,Sign-in,friction,38
+Robinhood,2021-04,Sign-in,praise,1
+Robinhood,2021-04,Support,friction,129
+Robinhood,2021-04,Support,praise,6
+Robinhood,2021-04,Trading,friction,601
+Robinhood,2021-04,Trading,praise,184

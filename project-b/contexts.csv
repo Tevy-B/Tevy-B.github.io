@@ -1,0 +1,104 @@
+app,month,journey,sentiment,context,n
+Robinhood,2021-01,Money movement,friction,app usability,131
+Robinhood,2021-01,Money movement,friction,policy or service,92
+Robinhood,2021-01,Money movement,friction,unclear,482
+Robinhood,2021-01,Money movement,praise,app usability,4
+Robinhood,2021-01,Money movement,praise,unclear,11
+Robinhood,2021-01,Portfolio visibility,friction,app usability,67
+Robinhood,2021-01,Portfolio visibility,friction,policy or service,89
+Robinhood,2021-01,Portfolio visibility,friction,unclear,195
+Robinhood,2021-01,Portfolio visibility,praise,unclear,2
+Robinhood,2021-01,Sign-in,friction,app usability,68
+Robinhood,2021-01,Sign-in,friction,policy or service,12
+Robinhood,2021-01,Sign-in,friction,unclear,176
+Robinhood,2021-01,Sign-in,praise,unclear,1
+Robinhood,2021-01,Support,friction,app usability,144
+Robinhood,2021-01,Support,friction,policy or service,871
+Robinhood,2021-01,Support,friction,unclear,12
+Robinhood,2021-01,Support,praise,app usability,1
+Robinhood,2021-01,Support,praise,policy or service,8
+Robinhood,2021-01,Trading,friction,app usability,2405
+Robinhood,2021-01,Trading,friction,policy or service,3871
+Robinhood,2021-01,Trading,friction,unclear,8035
+Robinhood,2021-01,Trading,praise,app usability,47
+Robinhood,2021-01,Trading,praise,policy or service,6
+Robinhood,2021-01,Trading,praise,unclear,83
+Robinhood,2021-02,Money movement,friction,app usability,72
+Robinhood,2021-02,Money movement,friction,policy or service,100
+Robinhood,2021-02,Money movement,friction,unclear,450
+Robinhood,2021-02,Money movement,praise,app usability,1
+Robinhood,2021-02,Money movement,praise,policy or service,3
+Robinhood,2021-02,Money movement,praise,unclear,7
+Robinhood,2021-02,Portfolio visibility,friction,app usability,29
+Robinhood,2021-02,Portfolio visibility,friction,policy or service,49
+Robinhood,2021-02,Portfolio visibility,friction,unclear,85
+Robinhood,2021-02,Portfolio visibility,praise,app usability,1
+Robinhood,2021-02,Portfolio visibility,praise,unclear,4
+Robinhood,2021-02,Sign-in,friction,app usability,15
+Robinhood,2021-02,Sign-in,friction,policy or service,7
+Robinhood,2021-02,Sign-in,friction,unclear,92
+Robinhood,2021-02,Sign-in,praise,app usability,1
+Robinhood,2021-02,Support,friction,app usability,77
+Robinhood,2021-02,Support,friction,policy or service,558
+Robinhood,2021-02,Support,friction,unclear,16
+Robinhood,2021-02,Support,praise,policy or service,5
+Robinhood,2021-02,Support,praise,unclear,1
+Robinhood,2021-02,Trading,friction,app usability,691
+Robinhood,2021-02,Trading,friction,policy or service,1320
+Robinhood,2021-02,Trading,friction,unclear,2158
+Robinhood,2021-02,Trading,praise,app usability,54
+Robinhood,2021-02,Trading,praise,policy or service,8
+Robinhood,2021-02,Trading,praise,unclear,69
+Robinhood,2021-03,Money movement,friction,app usability,15
+Robinhood,2021-03,Money movement,friction,policy or service,27
+Robinhood,2021-03,Money movement,friction,unclear,68
+Robinhood,2021-03,Money movement,praise,app usability,3
+Robinhood,2021-03,Money movement,praise,policy or service,1
+Robinhood,2021-03,Money movement,praise,unclear,15
+Robinhood,2021-03,Portfolio visibility,friction,app usability,4
+Robinhood,2021-03,Portfolio visibility,friction,policy or service,3
+Robinhood,2021-03,Portfolio visibility,friction,unclear,15
+Robinhood,2021-03,Portfolio visibility,praise,app usability,6
+Robinhood,2021-03,Portfolio visibility,praise,unclear,12
+Robinhood,2021-03,Sign-in,friction,app usability,7
+Robinhood,2021-03,Sign-in,friction,policy or service,1
+Robinhood,2021-03,Sign-in,friction,unclear,24
+Robinhood,2021-03,Sign-in,praise,app usability,1
+Robinhood,2021-03,Support,friction,app usability,23
+Robinhood,2021-03,Support,friction,policy or service,138
+Robinhood,2021-03,Support,friction,unclear,13
+Robinhood,2021-03,Support,praise,app usability,4
+Robinhood,2021-03,Support,praise,policy or service,17
+Robinhood,2021-03,Support,praise,unclear,1
+Robinhood,2021-03,Trading,friction,app usability,51
+Robinhood,2021-03,Trading,friction,policy or service,106
+Robinhood,2021-03,Trading,friction,unclear,205
+Robinhood,2021-03,Trading,praise,app usability,67
+Robinhood,2021-03,Trading,praise,policy or service,6
+Robinhood,2021-03,Trading,praise,unclear,121
+Robinhood,2021-04,Money movement,friction,app usability,13
+Robinhood,2021-04,Money movement,friction,policy or service,11
+Robinhood,2021-04,Money movement,friction,unclear,90
+Robinhood,2021-04,Money movement,praise,app usability,6
+Robinhood,2021-04,Money movement,praise,policy or service,2
+Robinhood,2021-04,Money movement,praise,unclear,15
+Robinhood,2021-04,Portfolio visibility,friction,app usability,5
+Robinhood,2021-04,Portfolio visibility,friction,policy or service,3
+Robinhood,2021-04,Portfolio visibility,friction,unclear,20
+Robinhood,2021-04,Portfolio visibility,praise,app usability,4
+Robinhood,2021-04,Portfolio visibility,praise,unclear,8
+Robinhood,2021-04,Sign-in,friction,app usability,6
+Robinhood,2021-04,Sign-in,friction,policy or service,5
+Robinhood,2021-04,Sign-in,friction,unclear,27
+Robinhood,2021-04,Sign-in,praise,app usability,1
+Robinhood,2021-04,Support,friction,app usability,18
+Robinhood,2021-04,Support,friction,policy or service,120
+Robinhood,2021-04,Support,friction,unclear,9
+Robinhood,2021-04,Support,praise,app usability,3
+Robinhood,2021-04,Support,praise,policy or service,6
+Robinhood,2021-04,Trading,friction,app usability,112
+Robinhood,2021-04,Trading,friction,policy or service,107
+Robinhood,2021-04,Trading,friction,unclear,416
+Robinhood,2021-04,Trading,praise,app usability,55
+Robinhood,2021-04,Trading,praise,policy or service,8
+Robinhood,2021-04,Trading,praise,unclear,126
