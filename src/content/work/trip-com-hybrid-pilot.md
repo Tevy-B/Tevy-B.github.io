@@ -7,7 +7,7 @@ category: People analytics
 role: Independent analyst and dashboard designer
 stage: Published case study and data visualization
 period: August 2021 to January 2022 study window
-tools: [Python, DuckDB SQL, Data visualization]
+tools: [Python, DuckDB SQL, JavaScript, Tableau Public]
 motif: analytics
 evidence:
   label: Explore the dashboard
@@ -19,7 +19,7 @@ evidenceSummary:
 
 <a class="button primary" href="/work/trip-com-hybrid-pilot/report/">Explore the dashboard</a>
 
-[Open the Tableau Public companion](https://public.tableau.com/app/profile/sethatevy.bong4414/viz/Trip_comHybridWorkPilotAssociateExperienceAnalytics/Quitratesbyassignment)
+[Explore the Tableau Overview](https://public.tableau.com/app/profile/sethatevy.bong4414/viz/Trip_comHybridWorkPilotAssociateExperienceAnalytics/Overview)
 
 <figure>
   <img src="/media/trip-com-dashboard-preview.webp" alt="Dashboard preview showing 4.80% quit rate among hybrid-eligible employees and 7.20% among office controls." loading="lazy">
