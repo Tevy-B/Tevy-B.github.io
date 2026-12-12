@@ -39,20 +39,19 @@ function surveyChart(metrics) {
   }).join("") + axis([0, 2, 4, 6, 8, 10], 0, 10);
 }
 
-function distributionsChart(data, metrics) {
-  return ["satisfaction", "balance"].map(key => {
-    const [office, hybrid] = data[key];
-    const [officeGroup, hybridGroup] = metrics[key].groups;
-    const columns = hybrid.map((count, score) =>
-      `<div class="bin"><div class="bin-bars"><i class="hybrid" style="height:${count / 2.5}%"></i>
-      <i class="office" style="height:${office[score] / 2.5}%"></i></div><span>${score}</span></div>`).join("");
-    const topShare = (counts, n) => (100 * (counts[9] + counts[10]) / n).toFixed(1) + "%";
-    return `<article class="pane"><h3>${labels[key]}</h3><p class="chart-unit">Responses per score · count</p>
-      <div class="hist" aria-hidden="true"><div class="hist-axis"><span>250</span><span>125</span><span>0</span></div>
-      <div class="bins">${columns}</div></div><p class="axis-title">Score (0–10)</p>
-      <p class="share"><strong>Scored 9 or 10</strong> <span class="hybrid">Hybrid ${topShare(hybrid, hybridGroup.n)}</span>
-      <span class="office">Office ${topShare(office, officeGroup.n)}</span></p></article>`;
-  }).join("");
+function distributionsChart(key, data, metrics, max) {
+  const [office, hybrid] = data[key];
+  const [officeGroup, hybridGroup] = metrics[key].groups;
+  const share = (count, n) => 100 * count / n;
+  const columns = hybrid.map((count, score) =>
+    `<div class="bin"><div class="bin-bars"><i class="hybrid" style="height:${100 * share(count, hybridGroup.n) / max}%"></i>
+    <i class="office" style="height:${100 * share(office[score], officeGroup.n) / max}%"></i></div><span>${score}</span></div>`).join("");
+  const topShare = (counts, group) => share(counts[9] + counts[10], group.n).toFixed(1) + "%";
+  return `<article class="pane"><h3>${labels[key]}</h3><p class="chart-unit">Share of valid responses · %</p>
+    <div class="hist" aria-hidden="true"><div class="hist-axis"><span>${max}%</span><span>${max / 2}%</span><span>0%</span></div>
+    <div class="bins">${columns}</div></div><p class="axis-title">Score (0–10)</p>
+    <p class="share" role="status"><strong>${labels[key]} · scored 9 or 10</strong> <span class="hybrid">Hybrid ${topShare(hybrid, hybridGroup)}</span>
+    <span class="office">Office ${topShare(office, officeGroup)}</span></p></article>`;
 }
 
 function effectPanel(metrics, keys, title, unit, ticks, digits) {
@@ -85,22 +84,35 @@ function render(data) {
   byId("quit-chart").innerHTML = bars(quit.groups, 10, quitCount, rate)
     + axis([0, 2, 4, 6, 8, 10], 0, 10, "%");
   byId("survey-chart").innerHTML = surveyChart(metrics);
-  for (const group of metrics.satisfaction.groups) {
-    byId(group.group + "-distribution-n").textContent = "· n = " + group.n;
-  }
-  byId("distribution-chart").innerHTML = distributionsChart(distributions, metrics);
+  const selector = byId("survey-item");
+  selector.replaceChildren(...surveyKeys.map(key => new Option(labels[key], key)));
+  const maxShare = Math.max(...surveyKeys.flatMap(key => distributions[key].flatMap((bins, index) =>
+    bins.map(count => 100 * count / metrics[key].groups[index].n))));
+  const distributionMax = Math.ceil(maxShare / 10) * 10;
+  const showDistribution = () => {
+    const key = selector.value;
+    for (const group of metrics[key].groups) {
+      byId(group.group + "-distribution-n").textContent = "· n = " + group.n;
+    }
+    byId("distribution-chart").innerHTML = distributionsChart(key, distributions, metrics, distributionMax);
+  };
+  selector.addEventListener("change", showDistribution);
+  selector.disabled = false;
+  showDistribution();
   byId("interval-chart").innerHTML =
     effectPanel(metrics, ["quit"], "Quit-rate difference", "Percentage points", [-5, -4, -3, -2, -1, 0, 1], 2)
     + effectPanel(metrics, surveyKeys, "Survey score differences", "Score points", [-.25, 0, .25, .5, .75, 1], 3);
 
-  const coverage = keys => keys.map(key => `<div class="coverage-row"><h4>${labels[key]}</h4>`
-    + bars(metrics[key].groups.map((g, i) => ({...g, assigned: quit.groups[i].n,
-      value: 100 * g.n / quit.groups[i].n})), 100,
-    g => `${g.n} / ${g.assigned} · ${g.assigned - g.n} missing`, v => v.toFixed(1) + "%") + "</div>").join("");
-  byId("coverage-chart").innerHTML = `<article class="pane"><h3>Administrative records</h3>${coverage(["quit"])}
-    <p class="fine">Both arms have complete quit records.</p></article>
-    <article class="pane"><h3>End-line survey</h3>${coverage(surveyKeys)}
-    <p class="fine">One hybrid export row has all four scores blank. Missing also includes assigned employees without a valid recorded score.</p></article>`;
+  const coverage = key => bars(metrics[key].groups.map((g, i) => ({...g,
+    assigned: quit.groups[i].n, value: 100 * g.n / quit.groups[i].n})), 100,
+    g => `${g.n} / ${g.assigned} · ${g.assigned - g.n} missing`, v => v.toFixed(1) + "%");
+  const sameCoverage = surveyKeys.every(key => metrics[key].groups.every((group, i) =>
+    group.n === metrics.satisfaction.groups[i].n));
+  const surveyCoverage = sameCoverage ? coverage("satisfaction") :
+    surveyKeys.map(key => `<h4>${labels[key]}</h4>` + coverage(key)).join("");
+  byId("coverage-chart").innerHTML = `<article class="pane"><h3>Quit records</h3>${coverage("quit")}</article>
+    <article class="pane"><h3>${sameCoverage ? "Each of the four survey items" : "End-line survey"}</h3>${surveyCoverage}
+    <p class="fine">Missing includes assigned employees without a valid recorded score.</p></article>`;
 
   const segments = ["Non-managers", "Managers", "Women", "Men", "Commute up to 90 min", "Commute over 90 min"];
   byId("subgroup-chart").innerHTML = segments.map(segment => `<article class="pane"><h3>${segment}</h3>

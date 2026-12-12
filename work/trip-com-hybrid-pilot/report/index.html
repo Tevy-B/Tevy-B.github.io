@@ -12,13 +12,13 @@
 <body>
 <a class="skip" href="#main">Skip to report</a>
 <header class="top"><div class="wrap top-inner">
-  <a class="wordmark" href="#main"><span aria-hidden="true">◈</span> Associate Experience Analytics</a>
+  <a class="wordmark" href="/"><span aria-hidden="true">TB</span> Tevy Bong</a>
   <nav aria-label="Report"><a href="../">Back to case study</a><a href="#survey">Figures</a><a href="#case-study">Decision</a><a href="#methods">Data & methods</a><a href="https://public.tableau.com/app/profile/sethatevy.bong4414/viz/Trip_comHybridWorkPilotAssociateExperienceAnalytics/Quitratesbyassignment#1">Tableau workbook</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
 <section class="hero" id="results"><div class="wrap">
   <p class="eyebrow">People analytics / Randomized field experiment</p>
-  <h1>Evaluating Trip.com’s<br class="wide"> Hybrid Work Pilot</h1>
+  <h1>Evaluating Trip.com’s <em>Hybrid Work Pilot</em></h1>
   <p class="intro">1,612 employees across Shanghai’s Airfare and IT divisions.</p>
   <p id="chart-error" role="status" hidden></p>
   <noscript><p>Enable JavaScript to view the figures, or <a href="aggregates.json">download the aggregates</a>.</p></noscript>
@@ -37,10 +37,11 @@
   <div id="survey-chart" class="pane"></div></figure>
 </div></section>
 <section class="band distributions" id="distributions"><div class="wrap">
-  <figure><figcaption><p class="eyebrow">Response distributions</p><h2>More hybrid respondents chose a 9 or 10</h2>
-  <p class="lede">The top two scores were more common for hybrid respondents on both job satisfaction and work–life balance.</p></figcaption>
+  <figure><figcaption><p class="eyebrow">Response distributions</p><h2>How employees rated their experience</h2>
+  <p class="lede">Compare the share of each group’s respondents at every score.</p></figcaption>
   <div class="legend"><span class="key hybrid">Hybrid eligible <span id="hybrid-distribution-n"></span></span><span class="key office">Office control <span id="office-distribution-n"></span></span></div>
-  <div id="distribution-chart" class="layout two"></div>
+  <div class="distribution-picker"><label for="survey-item">Survey item</label><select id="survey-item" disabled></select></div>
+  <div id="distribution-chart" class="layout"></div>
   <p class="fine"><a href="#figure-data">See counts for each score in the figure data.</a></p></figure>
 </div></section>
 <section class="band uncertainty" id="uncertainty"><div class="wrap">

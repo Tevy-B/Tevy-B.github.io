@@ -10,12 +10,21 @@ period: August 2021 to January 2022 study window
 tools: [Python, DuckDB SQL, Data visualization]
 motif: analytics
 evidence:
-  label: Open the full report
+  label: Explore the dashboard
   href: /work/trip-com-hybrid-pilot/report/
 evidenceSummary:
   contribution: Reproduced the published outcomes from replication data and designed six figures to explain the findings and their limits.
   observed: Quit rates were 4.80% for hybrid-eligible employees and 7.20% for the office control group.
 ---
+
+<a class="button primary" href="/work/trip-com-hybrid-pilot/report/">Explore the dashboard</a>
+
+[Open the Tableau Public companion](https://public.tableau.com/app/profile/sethatevy.bong4414/viz/Trip_comHybridWorkPilotAssociateExperienceAnalytics/Quitratesbyassignment)
+
+<figure>
+  <img src="/media/trip-com-dashboard-preview.webp" alt="Dashboard preview showing 4.80% quit rate among hybrid-eligible employees and 7.20% among office controls." loading="lazy">
+  <figcaption>The retention comparison opens the six-figure dashboard.</figcaption>
+</figure>
 
 ## The decision
 
@@ -28,5 +37,3 @@ During the study, 38 of 792 hybrid-eligible employees quit, compared with 59 of 
 ## What I’d test next
 
 I’d expand in stages across comparable roles, keep a concurrent comparison group, and track retention, survey coverage, delivery, and onboarding before extending eligibility to other teams.
-
-[Explore the full report and all six figures](/work/trip-com-hybrid-pilot/report/).
