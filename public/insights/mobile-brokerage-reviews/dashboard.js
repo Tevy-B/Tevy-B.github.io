@@ -87,11 +87,25 @@ function renderMix(comparison) {
   return mixRows;
 }
 
-function renderJanuary(active, total, low, trading) {
+function renderFixedAnalysis() {
   const source = data.january_daily ?? [];
-  const visible = active.includes('2021-01') && source.length;
-  byId('january-card').hidden = !visible;
-  if (!visible) return [];
+  if (!source.length) return;
+  const total = sum(data.ratings);
+  const low = sum(data.ratings.filter(row => row.rating <= 2));
+  const trading = sum(data.themes.filter(row => row.journey === 'Trading' && row.sentiment === 'friction'));
+  const burst = source.filter(row => row.day >= '2021-01-28' && row.day <= '2021-01-31');
+  const count = field => burst.reduce((n, row) => n + row[field], 0);
+  const rows = [
+    ...rowsFor([{label: 'Full Jan–Apr sample', n: trading}], low),
+    ...rowsFor([{label: 'Excluding Jan 28–31', n: trading - count('trading'), className: 'exclusion'}], low - count('low')),
+  ];
+  byId('sensitivity-chart').innerHTML = bars(rows, 20, 'share', 'Share, from 0 to 20 percent') +
+    table(rows, 'Trading-friction rule matches in the full study and after excluding the January surge');
+  byId('sensitivity-take').textContent = 'Trading was the most frequently coded friction theme. Its match rate changed by ' +
+    Math.abs(rows[1].share - rows[0].share).toFixed(1) + ' percentage points after removing the four days.';
+  byId('january-take').innerHTML = '<strong>' + pct(rate(count('volume'), total)) +
+    ' of all written reviews in the full Jan–Apr sample</strong> came from Jan 28–31 (' +
+    display(count('volume')) + ' of ' + display(total) + '). The lime bars mark those four days.';
 
   const days = Array.from({length: 31}, (_, index) => {
     const day = '2021-01-' + String(index + 1).padStart(2, '0');
@@ -111,19 +125,7 @@ function renderJanuary(active, total, low, trading) {
     ticks + '</div><div class="daily-plot">' + columns +
     '</div><div class="daily-ticks"><span>Jan 1</span><span>Jan 10</span><span>Jan 20</span><span>Jan 31</span></div></div>' +
     table(dailyRows, 'Daily January volume, rating mix and coded trading friction');
-  const burst = days.filter(d => d.day >= '2021-01-28');
-  const before = days.filter(d => d.day < '2021-01-28');
-  const count = rows => rows.reduce((value, row) => value + row.volume, 0);
-  const lowShare = rows => rate(rows.reduce((value, row) => value + row.low, 0), count(rows));
-  const outsideLow = low - burst.reduce((value, row) => value + row.low, 0);
-  const outsideTrading = trading - burst.reduce((value, row) => value + row.trading, 0);
-  byId('january-take').textContent = 'January 28–31 contributed ' + display(count(burst)) +
-    ' written reviews, or ' + pct(rate(count(burst), total)) + ' of this selection. ' +
-    pct(lowShare(burst)) + ' were 1–2 stars, compared with ' + pct(lowShare(before)) +
-    ' on January 1–27. Excluding the four-day surge, ' +
-    pct(rate(outsideTrading, outsideLow)) + ' of the remaining low-rated reviews in this selection still matched trading friction (' +
-    display(outsideTrading) + ' of ' + display(outsideLow) + ').';
-  return dailyRows;
+
 }
 
 function renderHeatmap(comparison, scale) {
@@ -151,7 +153,7 @@ function renderHeatmap(comparison, scale) {
     return trading > Math.max(...friction.filter(row => row.label !== 'Trading').map(row => row.n));
   }).length;
   byId('heatmap-take').textContent = eligible.length
-    ? 'Trading was the sole leading coded friction theme in ' + leads + ' of ' + eligible.length +
+    ? 'Trading was the most frequently coded friction theme in ' + leads + ' of ' + eligible.length +
       ' eligible months in this selection. The lower-volume months help test whether the ranking depends on the review surge.'
     : 'The selected months have too few low-rated reviews for a journey comparison.';
   return heatRows;
@@ -208,7 +210,7 @@ function render() {
     const leader = rows[0], runnerUp = rows[1];
     byId(id).innerHTML = bars(rows, scale) + table(rows, `Robinhood ${id} by journey`);
     byId(id + '-take').textContent = leader.n
-      ? `${leader.label} ${leader.n === runnerUp.n ? 'tied for the lead' : 'led'} at ${pct(leader.share)}${leader.n > runnerUp.n ? `, ${(leader.share - runnerUp.share).toFixed(1)} percentage points ahead of ${runnerUp.label.toLowerCase()}` : ''}.`
+      ? `${leader.label} ${leader.n === runnerUp.n ? 'tied for most frequently coded' : 'was most frequently coded'} at ${pct(leader.share)}${leader.n > runnerUp.n ? `, ${(leader.share - runnerUp.share).toFixed(1)} percentage points ahead of ${runnerUp.label.toLowerCase()}` : ''}.`
       : leader.denominator ? 'No reviews in this cohort matched a journey and sentiment.' : 'No written reviews in this rating cohort.';
   }
 
@@ -229,18 +231,17 @@ function render() {
   const active = months.filter(month => selected({month}));
   const comparison = compareMonths(active, ratings, themes);
   const mix = renderMix(comparison);
-  const january = renderJanuary(active, total, low, friction.find(row => row.label === 'Trading').n);
   const heatmap = renderHeatmap(comparison, scale);
   const context = renderTradingContext(friction);
   byId('summary-take').textContent = friction[0].n
-    ? friction[0].label + ' was the most frequently coded journey on the friction side in this selection at ' +
+    ? friction[0].label + ' was the most frequently coded friction theme in this selection at ' +
       pct(friction[0].share) + ' of low-rated reviews. ' +
       (praise[0].n ? praise[0].label + ' led coded praise at ' + pct(praise[0].share) +
         ' of high-rated reviews.' +
         (friction[0].label === praise[0].label ? ' The same journey can work well for some reviewers and surface problems for others.' : '') : '')
     : 'No low-rated review in this selection matched the journey and friction rules. The rating distribution still includes all written reviews.';
   downloadRows = [['rating', ratingRows], ['friction', friction], ['praise', praise], ['monthly_1_2_star', trend],
-    ['monthly_rating_mix', mix], ['january_daily', january], ['monthly_friction', heatmap], ['trading_context', context]]
+    ['monthly_rating_mix', mix], ['monthly_friction', heatmap], ['trading_context', context]]
     .flatMap(([metric, rows]) => rows.map(r => ['Robinhood', start, end, metric, r.label, r.n, r.denominator, r.sparse ? '' : r.share?.toFixed(4) ?? '']));
 }
 
@@ -271,6 +272,7 @@ async function init() {
   };
   byId('reset').addEventListener('click', reset);
   byId('export').addEventListener('click', download);
+  renderFixedAnalysis();
   reset();
 }
 init().catch(() => {

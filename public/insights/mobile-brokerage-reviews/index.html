@@ -17,6 +17,16 @@
 <h1>Where Mobile Brokerage<br class="wide"> Customers Get Stuck</h1>
 <p class="dek">What written reviews reveal about the trading, funding, and account journeys.</p>
 </header>
+<section class="card sensitivity" aria-labelledby="sensitivity-title">
+<p class="overline">FIXED ANALYSIS · JAN–APR 2021</p>
+<h2 id="sensitivity-title">Trading friction held steady after excluding the January surge</h2>
+<p class="subtitle">Share of 1–2-star written reviews matching the trading-friction coding rule</p>
+<div id="sensitivity-chart"></div>
+<p class="take" id="sensitivity-take"></p>
+<p class="coding-note"><strong>Coding limitation.</strong> The holdout matched 2 of 9 manually assigned labels. The rules may miss themes unevenly. This comparison describes historical, self-selected Robinhood U.S. Google Play written reviews. <a href="validation.md">Read the validation notes</a>.</p>
+</section>
+<section class="card january-card" id="january-card"><h2>Four days dominated January</h2><p class="subtitle">Daily written review volume · January 2021 · fixed view</p><div id="january"></div><p id="january-take" class="take"></p></section>
+<section class="exploration-heading"><h2>Explore the review sample</h2><p>Month filters apply to the charts below.</p></section>
 <section class="filters" aria-label="Review filters">
 <label>Start month <select id="from"></select></label>
 <label>End month <select id="to"></select></label>
@@ -32,14 +42,14 @@
 <div id="views">
 <section class="card rating"><h2>Rating distribution</h2><p class="subtitle">Share of written reviews, by star rating</p><div id="rating"></div><p class="take" id="rating-take"></p></section>
 <div class="grid">
-<section class="card friction"><h2>Where people get stuck</h2><p class="subtitle">Share of 1–2-star reviews with each friction theme</p><div id="friction"></div><p class="take" id="friction-take"></p></section>
-<section class="card praise"><h2>What works well</h2><p class="subtitle">Share of 4–5-star reviews with each praise theme</p><div id="praise"></div><p class="take" id="praise-take"></p></section>
+<section class="card friction"><h2>Where people get stuck</h2><p class="subtitle">Share matching a coding rule among 1–2-star written reviews</p><div id="friction"></div><p class="take" id="friction-take"></p></section>
+<section class="card praise"><h2>What works well</h2><p class="subtitle">Share matching a coding rule among 4–5-star written reviews</p><div id="praise"></div><p class="take" id="praise-take"></p></section>
 </div>
 <section class="card overview"><h2>What the reviews point to</h2><p id="summary-take"></p><p>Use the review mix to see which periods drive the result, then look at the daily January counts and the journey patterns by month. Review volume measures how much was written in this archive. It gives us no count of active customers or attempted trades.</p></section>
 <section class="card trend"><h2>How the review mix changed</h2><p class="subtitle">Monthly 1–2-star share and written review volume</p><div id="trend"></div><p class="take" id="trend-take"></p></section>
 <section class="card mix-card"><h2>How ratings were distributed each month</h2><p class="subtitle">100% stacked bars · all written reviews in each month</p><div id="mix"></div><p id="mix-take" class="take"></p></section>
-<section class="card january-card" id="january-card"><h2>Four days dominated January</h2><p class="subtitle">Daily written review volume · January 2021 · linear scale</p><div id="january"></div><p id="january-take" class="take"></p></section>
-<section class="card"><h2>Which themes persisted?</h2><p class="subtitle">Monthly share of 1–2-star written reviews coded for each friction theme</p><div id="heatmap"></div><p id="heatmap-take" class="take"></p></section>
+
+<section class="card"><h2>Which themes persisted?</h2><p class="subtitle">Monthly share matching a coding rule among 1–2-star written reviews</p><div id="heatmap"></div><p id="heatmap-take" class="take"></p></section>
 <section class="card"><h2>What kind of trading friction was described?</h2><p class="subtitle">Wording cues among low-rated reviews coded for trading friction</p><div id="context-chart"></div><p id="context-take" class="take"></p></section>
 </div>
 <section class="card hypotheses" aria-labelledby="hypotheses-title">
