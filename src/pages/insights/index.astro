@@ -10,10 +10,11 @@ const categories = [...new Set(articles.map(({data}) => data.category))];
   <section class="wrap section">
     <header class="page-heading"><h1>Insights</h1><p>Product strategy, market intelligence, technology positioning, and people analytics.</p></header>
     <section class="editorial-note" id="mobile-brokerage-reviews">
-      <p class="eyebrow">Product analytics</p>
+      <p class="eyebrow">Independent analytics project</p>
       <h2><a href="/insights/mobile-brokerage-reviews/">Where Mobile Brokerage Customers Get Stuck</a></h2>
-      <p>An interactive analysis of 138,666 written Robinhood reviews. Explore where reviewers reported friction and whether trading concerns persisted after the January 2021 review surge.</p>
+      <p>Among 1–2-star written Robinhood reviews, 14.3% matched the trading-friction rule overall and 14.5% did so without Jan 28–31, 2021. Explore the sensitivity check and rating breakdown in the interactive dashboard.</p>
       <p><strong>Built with Python, DuckDB SQL, and JavaScript.</strong> I used multi-label review coding, manual validation across star ratings, and a sensitivity check that excluded the four-day January surge.</p>
+      <p><a class="text-link" href="/insights/mobile-brokerage-reviews/">Open the interactive dashboard <span aria-hidden="true">→</span></a></p>
       <a class="text-link" href="/insights/mobile-brokerage-reviews/#method">See the methods and SQL <span aria-hidden="true">→</span></a>
     </section>
     {research.map(({ publication: { metadata } }) => (
