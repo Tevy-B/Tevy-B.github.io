@@ -105,7 +105,7 @@ function renderFixedAnalysis() {
     Math.abs(rows[1].share - rows[0].share).toFixed(1) + ' percentage points after removing the four days.';
   byId('january-take').innerHTML = '<strong>' + pct(rate(count('volume'), total)) +
     ' of all written reviews in the full Jan–Apr sample</strong> came from Jan 28–31 (' +
-    display(count('volume')) + ' of ' + display(total) + '). The lime bars mark those four days.';
+    display(count('volume')) + ' of ' + display(total) + ').';
 
   const days = Array.from({length: 31}, (_, index) => {
     const day = '2021-01-' + String(index + 1).padStart(2, '0');
@@ -124,6 +124,9 @@ function renderFixedAnalysis() {
   byId('january').innerHTML = '<div class="daily-grid" aria-hidden="true"><div class="daily-axis">' +
     ticks + '</div><div class="daily-plot">' + columns +
     '</div><div class="daily-ticks"><span>Jan 1</span><span>Jan 10</span><span>Jan 20</span><span>Jan 31</span></div></div>' +
+    '<div class="surge-days">' + burst.map(row =>
+      '<span>Jan ' + row.day.slice(-2) + '<strong>' + display(row.volume) + '</strong></span>'
+    ).join('') + '</div>' +
     table(dailyRows, 'Daily January volume, rating mix and coded trading friction');
 
 }
