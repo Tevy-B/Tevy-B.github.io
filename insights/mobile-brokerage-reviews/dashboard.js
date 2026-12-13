@@ -77,7 +77,7 @@ function renderMix(comparison) {
     }).join('') + '</div></div>').join('');
   byId('mix').innerHTML = '<div class="mix-key">' + legend + '</div><div aria-hidden="true">' +
     stack + '</div>' + table(mixRows, 'Rating mix by month');
-  const first = comparison[0], last = comparison.at(-1);
+  const first = comparison[0], last = comparison[comparison.length - 1];
   const topShare = month => rate(month.stars[3] + month.stars[4], month.total);
   byId('mix-take').textContent = comparison.length > 1
     ? 'The 4–5-star share moved from ' + pct(topShare(first)) + ' in ' + monthLabel(first.month) +
@@ -101,8 +101,8 @@ function renderFixedAnalysis() {
   ];
   byId('sensitivity-chart').innerHTML = bars(rows, 20, 'share', 'Share, from 0 to 20 percent') +
     table(rows, 'Trading-friction rule matches in the full study and after excluding the January surge');
-  byId('sensitivity-take').textContent = 'Trading was the most frequently coded friction theme. Its match rate changed by ' +
-    Math.abs(rows[1].share - rows[0].share).toFixed(1) + ' percentage points after removing the four days.';
+  byId('sensitivity-take').textContent = 'Trading was the most frequently coded friction theme. Using unrounded shares, the match rate rose by ' +
+    (rows[1].share - rows[0].share).toFixed(2) + ' percentage points after removing the four days.';
   byId('january-take').innerHTML = '<strong>' + pct(rate(count('volume'), total)) +
     ' of all written reviews in the full Jan–Apr sample</strong> came from Jan 28–31 (' +
     display(count('volume')) + ' of ' + display(total) + ').';
@@ -270,7 +270,7 @@ async function init() {
   }
   const reset = () => {
     byId('from').value = months[0];
-    byId('to').value = months.at(-1);
+    byId('to').value = months[months.length - 1];
     render();
   };
   byId('reset').addEventListener('click', reset);
