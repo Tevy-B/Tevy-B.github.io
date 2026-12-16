@@ -25,7 +25,7 @@ def build(output, font_dir):
         "focus": ParagraphStyle("Focus", fontName="Bold", fontSize=11.5, leading=16, textColor=green),
         "contact": ParagraphStyle("Contact", fontName="Regular", fontSize=9.5, leading=14, textColor=muted, spaceBefore=3),
         "summary": ParagraphStyle("Summary", fontName="Regular", fontSize=11, leading=15, textColor=ink, spaceBefore=9),
-        "section": ParagraphStyle("Section", fontName="Bold", fontSize=10, leading=13, textColor=green, spaceBefore=14, spaceAfter=4),
+        "section": ParagraphStyle("Section", fontName="Bold", fontSize=10, leading=13, textColor=green, spaceBefore=13, spaceAfter=4),
         "role": ParagraphStyle("Role", fontName="Regular", fontSize=10.5, leading=14, textColor=ink, spaceBefore=6, spaceAfter=2),
         "bullet": ParagraphStyle("Bullet", fontName="Regular", fontSize=10.5, leading=15, textColor=ink, leftIndent=11, bulletIndent=0, spaceAfter=2),
         "detail": ParagraphStyle("Detail", fontName="Regular", fontSize=10.4, leading=14, textColor=ink, spaceAfter=3),
@@ -66,14 +66,14 @@ def build(output, font_dir):
     section("EXPERIENCE")
     role(
         "Fidelity Investments", "Full Stack Software Engineer", "Jul 2022–Present",
-        "Drive requirements, solution design, and delivery for trading and cash management technology within Fidelity’s $1.7T+ money market business.",
-        "Shape backlog priorities with product owners by assessing business value, feasibility, and dependencies. Turn decisions into functional requirements and acceptance criteria.",
-        "Validate releases with operations and engineering through user acceptance testing and issue triage.",
+        "Drive requirements analysis, solution design, and cross-functional delivery for trading and cash management technology in Fidelity’s $1.7T+ money market business.",
+        "Shape backlog priorities with product owners by weighing business value, feasibility, and dependencies. Define user stories and acceptance criteria.",
+        "Coordinate release testing and issue triage with operations and engineering, then verify system behavior in production.",
     )
     role(
         "Taro Food Delivery", "Co-founder, CEO & Product Lead", "Jan 2021–Jan 2023",
         "Led customer interviews and competitive research to define pricing assumptions and prioritize MVP scope for a marketplace serving informal vendors in Phnom Penh.",
-        "Coordinated product and technical work, built buyer and vendor flows in Figma, and pitched the prototype and financial forecasts. Reached the 2021 Draper semifinal.",
+        "Led product and technical work, prototyped buyer and vendor flows in Figma, and pitched the concept and forecasts. Reached the 2021 Draper semifinal.",
         evidence=(
             "2021 Grinspoon Concept Award · Smith College coverage",
             "https://www.smith.edu/news-events/news/capturing-smiths-entrepreneurial-spirit",
@@ -81,18 +81,18 @@ def build(output, font_dir):
     )
     role(
         "Northeastern University", "Consultant (Technical Product Development)", "Jun 2022–Jan 2023",
-        "Built Ada’s SaaS alpha with PhD researchers and UX designers, integrating application workflows with pre-trained models for stakeholder testing.",
-        "Tested and refined the alpha in design sprints using stakeholder feedback. The Northeastern project later became Tadavo, a Boston startup.",
+        "Helped design Ada’s SaaS architecture with PhD researchers and UX designers. Integrated front-end and back-end components with pre-trained models in a working alpha.",
+        "Tested and refined the alpha in design sprints using client and stakeholder feedback. Ada later became Tadavo, a Boston startup.",
     )
     role(
         "Vertex Pharmaceuticals", "Process Excellence Intern", "Jun–Aug 2021",
-        "Designed operator workflows and helped integrate Tulip and OSI PI via REST APIs for automation supporting roughly 2,500 manufacturing components.",
+        "Designed operator workflows with embedded procedures and helped integrate Tulip and OSI PI via REST APIs, supporting automation for about 2,500 manufacturing components.",
     )
 
     section("SELECTED RESEARCH")
     add(
         '<b><a href="https://tevy-b.github.io/insights/mobile-brokerage-reviews/" color="#174b39"><u>Mobile Brokerage Research</u></a></b>'
-        ' | Analyzed customer reviews to identify recurring trading friction and formulate product hypotheses.',
+        ' | Analyzed customer reviews to identify recurring trading friction and propose product changes to test.',
         "detail",
     )
     add(
@@ -117,8 +117,8 @@ def build(output, font_dir):
     add("<b>Tools</b> | SQL, Python, Tableau, Figma, Jira, Confluence, REST APIs", "detail")
 
     SimpleDocTemplate(
-        str(output), pagesize=letter, leftMargin=48, rightMargin=48, topMargin=35,
-        bottomMargin=35, title="Tevy Bong | Product Management Resume", author="Tevy Bong",
+        str(output), pagesize=letter, leftMargin=48, rightMargin=48, topMargin=32,
+        bottomMargin=32, title="Tevy Bong | Product Management Resume", author="Tevy Bong",
     ).build(story)
 
 
