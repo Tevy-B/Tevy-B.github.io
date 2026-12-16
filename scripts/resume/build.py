@@ -25,9 +25,9 @@ def build(output, font_dir):
         "focus": ParagraphStyle("Focus", fontName="Bold", fontSize=11.5, leading=16, textColor=green),
         "contact": ParagraphStyle("Contact", fontName="Regular", fontSize=9.5, leading=14, textColor=muted, spaceBefore=3),
         "summary": ParagraphStyle("Summary", fontName="Regular", fontSize=11, leading=15, textColor=ink, spaceBefore=9),
-        "section": ParagraphStyle("Section", fontName="Bold", fontSize=10, leading=13, textColor=green, spaceBefore=12, spaceAfter=4),
+        "section": ParagraphStyle("Section", fontName="Bold", fontSize=10, leading=13, textColor=green, spaceBefore=14, spaceAfter=4),
         "role": ParagraphStyle("Role", fontName="Regular", fontSize=10.5, leading=14, textColor=ink, spaceBefore=6, spaceAfter=2),
-        "bullet": ParagraphStyle("Bullet", fontName="Regular", fontSize=10.5, leading=14, textColor=ink, leftIndent=11, bulletIndent=0, spaceAfter=2),
+        "bullet": ParagraphStyle("Bullet", fontName="Regular", fontSize=10.5, leading=15, textColor=ink, leftIndent=11, bulletIndent=0, spaceAfter=2),
         "detail": ParagraphStyle("Detail", fontName="Regular", fontSize=10.4, leading=14, textColor=ink, spaceAfter=3),
     }
     story = []
@@ -69,11 +69,12 @@ def build(output, font_dir):
     role(
         "Taro Food Delivery", "Co-founder, CEO & Product Lead", "Jan 2021–Jan 2023",
         "Led customer discovery, pricing analysis, and MVP prioritization for a marketplace concept serving informal food vendors in Phnom Penh.",
-        "Led product and technical work, built interactive vendor and customer flows in Figma, and pitched the prototype and forecasts to judges. Earned a Grinspoon Concept Award.",
+        "Led the Figma MVP and pitched it with financial forecasts. Reached the 2021 Draper semifinal and earned a Grinspoon Concept Award.",
     )
     role(
         "Northeastern University", "Consultant (Technical Product Development)", "Jun 2022–Jan 2023",
-        "Built and refined Ada’s SaaS alpha with PhD researchers and UX designers, integrating application workflows with pre-trained models for stakeholder testing.",
+        "Built Ada’s SaaS alpha with PhD researchers and UX designers, integrating application workflows with pre-trained models for stakeholder testing.",
+        "Tested and refined the alpha in design sprints using stakeholder feedback. The Northeastern project later became Tadavo, a Boston startup.",
     )
     role(
         "Vertex Pharmaceuticals", "Process Excellence Intern", "Jun–Aug 2021",
