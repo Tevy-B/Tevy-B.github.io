@@ -68,7 +68,7 @@ def build(output, font_dir):
         "Fidelity Investments", "Full Stack Software Engineer", "Jul 2022–Present",
         "Drive requirements analysis, solution design, and cross-functional delivery for trading and cash management technology in Fidelity’s $1.7T+ money market business.",
         "Shape backlog priorities with product owners by weighing business value, feasibility, and dependencies. Define user stories and acceptance criteria.",
-        "Coordinate release testing and issue triage with operations and engineering, then verify system behavior in production.",
+        "Validate production releases with operations and engineering through testing and issue triage.",
     )
     role(
         "Taro Food Delivery", "Co-founder, CEO & Product Lead", "Jan 2021–Jan 2023",
@@ -97,7 +97,7 @@ def build(output, font_dir):
     )
     add(
         '<b><a href="https://tevy-b.github.io/insights/ai-infrastructure-bottleneck/" color="#174b39"><u>AI Infrastructure Strategy</u></a></b>'
-        ' | Published a workload segmentation model, a roadmap with decision criteria, and a reuse economics simulator.',
+        ' | Semiconductor research on how high-bandwidth memory (HBM) shapes accelerator strategy and platform economics.',
         "detail",
     )
     add(
