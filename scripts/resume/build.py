@@ -39,10 +39,14 @@ def build(output, font_dir):
         add(title, "section")
         story.append(HRFlowable(width="100%", thickness=.65, color=rule, spaceAfter=3))
 
-    def role(organization, position, dates, *bullets):
+    def role(organization, position, dates, *bullets, evidence=None):
         heading = f"<b>{escape(organization)}</b> | {escape(position)} | {escape(dates)}"
         paragraphs = [Paragraph(heading, styles["role"])]
         paragraphs.extend(Paragraph(escape(bullet), styles["bullet"], bulletText="•") for bullet in bullets)
+        if evidence:
+            label, url = evidence
+            link = f'<a href="{escape(url)}" color="#174b39"><u>{escape(label)}</u></a>'
+            paragraphs.append(Paragraph(link, styles["bullet"], bulletText="•"))
         story.append(KeepTogether(paragraphs))
 
     add("Tevy Bong", "name")
@@ -54,8 +58,8 @@ def build(output, font_dir):
         "contact",
     )
     add(
-        "Lead product discovery and prototype development, shape priorities for enterprise platforms, "
-        "and turn customer and business needs into requirements teams can build and validate.",
+        "Lead customer discovery and MVP scoping, shape enterprise platform priorities, and translate "
+        "user needs and technical constraints into requirements teams can build and validate.",
         "summary",
     )
 
@@ -68,8 +72,12 @@ def build(output, font_dir):
     )
     role(
         "Taro Food Delivery", "Co-founder, CEO & Product Lead", "Jan 2021–Jan 2023",
-        "Led customer discovery, pricing analysis, and MVP prioritization for a marketplace concept serving informal food vendors in Phnom Penh.",
-        "Led the Figma MVP and pitched it with financial forecasts. Reached the 2021 Draper semifinal and earned a Grinspoon Concept Award.",
+        "Led customer interviews and competitive research to define pricing assumptions and prioritize MVP scope for a marketplace serving informal vendors in Phnom Penh.",
+        "Coordinated product and technical work, built buyer and vendor flows in Figma, and pitched the prototype and financial forecasts. Reached the 2021 Draper semifinal.",
+        evidence=(
+            "2021 Grinspoon Concept Award · Smith College coverage",
+            "https://www.smith.edu/news-events/news/capturing-smiths-entrepreneurial-spirit",
+        ),
     )
     role(
         "Northeastern University", "Consultant (Technical Product Development)", "Jun 2022–Jan 2023",
