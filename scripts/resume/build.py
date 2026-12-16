@@ -1,0 +1,121 @@
+"""Generate the public US Letter résumé with ReportLab and Open Sans."""
+import argparse
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+from reportlab.lib.colors import HexColor
+from reportlab.lib.pagesizes import letter
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus import HRFlowable, KeepTogether, Paragraph, SimpleDocTemplate
+
+
+def build(output, font_dir):
+    for face in ("Regular", "Bold"):
+        pdfmetrics.registerFont(TTFont(face, str(font_dir / f"OpenSans-{face}.ttf")))
+    pdfmetrics.registerFontFamily("Regular", normal="Regular", bold="Bold")
+
+    ink = HexColor("#202b26")
+    green = HexColor("#174b39")
+    muted = HexColor("#45554c")
+    rule = HexColor("#b2c2b6")
+    styles = {
+        "name": ParagraphStyle("Name", fontName="Bold", fontSize=29, leading=34, textColor=green),
+        "focus": ParagraphStyle("Focus", fontName="Bold", fontSize=11.5, leading=16, textColor=green),
+        "contact": ParagraphStyle("Contact", fontName="Regular", fontSize=9.5, leading=14, textColor=muted, spaceBefore=3),
+        "summary": ParagraphStyle("Summary", fontName="Regular", fontSize=11, leading=15, textColor=ink, spaceBefore=9),
+        "section": ParagraphStyle("Section", fontName="Bold", fontSize=10, leading=13, textColor=green, spaceBefore=12, spaceAfter=4),
+        "role": ParagraphStyle("Role", fontName="Regular", fontSize=10.5, leading=14, textColor=ink, spaceBefore=6, spaceAfter=2),
+        "bullet": ParagraphStyle("Bullet", fontName="Regular", fontSize=10.5, leading=14, textColor=ink, leftIndent=11, bulletIndent=0, spaceAfter=2),
+        "detail": ParagraphStyle("Detail", fontName="Regular", fontSize=10.4, leading=14, textColor=ink, spaceAfter=3),
+    }
+    story = []
+
+    def add(text, style):
+        story.append(Paragraph(text, styles[style]))
+
+    def section(title):
+        add(title, "section")
+        story.append(HRFlowable(width="100%", thickness=.65, color=rule, spaceAfter=3))
+
+    def role(organization, position, dates, *bullets):
+        heading = f"<b>{escape(organization)}</b> | {escape(position)} | {escape(dates)}"
+        paragraphs = [Paragraph(heading, styles["role"])]
+        paragraphs.extend(Paragraph(escape(bullet), styles["bullet"], bulletText="•") for bullet in bullets)
+        story.append(KeepTogether(paragraphs))
+
+    add("Tevy Bong", "name")
+    add("Product Management &amp; Strategy", "focus")
+    add(
+        'Greater Boston, MA | <a href="mailto:sethatevy98@gmail.com">sethatevy98@gmail.com</a>'
+        ' | <a href="https://www.linkedin.com/in/tevy-bong-a68019180/" color="#174b39"><u>LinkedIn</u></a>'
+        ' | <a href="https://tevy-b.github.io/" color="#174b39"><u>Portfolio</u></a>',
+        "contact",
+    )
+    add(
+        "Lead product discovery and prototype development, shape priorities for enterprise platforms, "
+        "and turn customer and business needs into requirements teams can build and validate.",
+        "summary",
+    )
+
+    section("EXPERIENCE")
+    role(
+        "Fidelity Investments", "Full Stack Software Engineer", "Jul 2022–Present",
+        "Drive requirements, solution design, and delivery for trading and cash management technology within Fidelity’s $1.7T+ money market business.",
+        "Shape backlog priorities with product owners by assessing business value, feasibility, and dependencies. Turn decisions into functional requirements and acceptance criteria.",
+        "Validate releases with operations and engineering through user acceptance testing and issue triage.",
+    )
+    role(
+        "Taro Food Delivery", "Co-founder, CEO & Product Lead", "Jan 2021–Jan 2023",
+        "Led customer discovery, pricing analysis, and MVP prioritization for a marketplace concept serving informal food vendors in Phnom Penh.",
+        "Led product and technical work, built interactive vendor and customer flows in Figma, and pitched the prototype and forecasts to judges. Earned a Grinspoon Concept Award.",
+    )
+    role(
+        "Northeastern University", "Consultant (Technical Product Development)", "Jun 2022–Jan 2023",
+        "Built and refined Ada’s SaaS alpha with PhD researchers and UX designers, integrating application workflows with pre-trained models for stakeholder testing.",
+    )
+    role(
+        "Vertex Pharmaceuticals", "Process Excellence Intern", "Jun–Aug 2021",
+        "Designed operator workflows and helped integrate Tulip and OSI PI via REST APIs for automation supporting roughly 2,500 manufacturing components.",
+    )
+
+    section("SELECTED RESEARCH")
+    add(
+        '<b><a href="https://tevy-b.github.io/insights/mobile-brokerage-reviews/" color="#174b39"><u>Mobile Brokerage Research</u></a></b>'
+        ' | Analyzed customer reviews to identify recurring trading friction and formulate product hypotheses.',
+        "detail",
+    )
+    add(
+        '<b><a href="https://tevy-b.github.io/insights/ai-infrastructure-bottleneck/" color="#174b39"><u>AI Infrastructure Strategy</u></a></b>'
+        ' | Published a workload segmentation model, a roadmap with decision criteria, and a reuse economics simulator.',
+        "detail",
+    )
+    add(
+        "<b>NIST Surface Measurement</b> | Built MATLAB tools and applied Monte Carlo methods to assess "
+        "measurement error across roughly 17 million data points.",
+        "detail",
+    )
+
+    add("<b>Complaint Analytics</b> | Built a Tableau dashboard tracking service KPIs across 75,513 complaints.", "detail")
+
+    section("EDUCATION &amp; LEADERSHIP")
+    add(
+        "<b>Smith College</b> | B.A., Computer Science, minor in Statistical &amp; Data Sciences | 2022",
+        "detail",
+    )
+    add("<b>Leadership</b> | President, Society of Women Engineers chapter", "detail")
+    add("<b>Tools</b> | SQL, Python, Tableau, Figma, Jira, Confluence, REST APIs", "detail")
+
+    SimpleDocTemplate(
+        str(output), pagesize=letter, leftMargin=48, rightMargin=48, topMargin=35,
+        bottomMargin=35, title="Tevy Bong | Product Management Resume", author="Tevy Bong",
+    ).build(story)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--font-dir", type=Path, default=Path("/usr/share/fonts/truetype/open-sans"))
+    args = parser.parse_args()
+    build(args.output, args.font_dir)
