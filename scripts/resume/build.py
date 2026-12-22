@@ -114,7 +114,7 @@ def build(output, font_dir):
         "detail",
     )
     add("<b>Leadership</b> | President, Society of Women Engineers chapter", "detail")
-    add("<b>Tools</b> | SQL, Python, Tableau, Figma, Jira, Confluence, REST APIs", "detail")
+    add("<b>Tools</b> | SQL, Python, Power BI, Tableau, Figma, Jira, Confluence, REST APIs", "detail")
 
     SimpleDocTemplate(
         str(output), pagesize=letter, leftMargin=48, rightMargin=48, topMargin=32,
