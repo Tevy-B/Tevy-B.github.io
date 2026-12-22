@@ -1,5 +1,6 @@
 """Generate the public US Letter résumé with ReportLab and Open Sans."""
 import argparse
+import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -42,10 +43,12 @@ def build(output, font_dir):
     def role(organization, position, dates, *bullets, evidence=None):
         heading = f"<b>{escape(organization)}</b> | {escape(position)} | {escape(dates)}"
         paragraphs = [Paragraph(heading, styles["role"])]
-        paragraphs.extend(Paragraph(escape(bullet), styles["bullet"], bulletText="•") for bullet in bullets)
+        for bullet in bullets:
+            marked = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", escape(bullet))
+            paragraphs.append(Paragraph(marked, styles["bullet"], bulletText="•"))
         if evidence:
             label, url = evidence
-            link = f'<a href="{escape(url)}" color="#174b39"><u>{escape(label)}</u></a>'
+            link = f'<a href="{escape(url)}" color="#174b39"><b><u>{escape(label)}</u></b></a>'
             paragraphs.append(Paragraph(link, styles["bullet"], bulletText="•"))
         story.append(KeepTogether(paragraphs))
 
@@ -66,14 +69,14 @@ def build(output, font_dir):
     section("EXPERIENCE")
     role(
         "Fidelity Investments", "Full Stack Software Engineer", "Jul 2022–Present",
-        "Drive requirements analysis, solution design, and cross-functional delivery for trading and cash management technology in Fidelity’s $1.7T+ money market business.",
-        "Shape roadmap and backlog priorities with product owners by weighing business value, technical feasibility, and dependencies. Write user stories and acceptance criteria.",
-        "Coordinate user acceptance testing (UAT), issue triage, and post-release checks.",
+        "Drive requirements analysis, solution design, and **cross-functional delivery** for trading and cash management technology in Fidelity’s $1.7T+ money market business.",
+        "Shape **roadmap and backlog priorities** with product owners by weighing business value, technical feasibility, and dependencies. Write user stories and acceptance criteria.",
+        "Coordinate **user acceptance testing (UAT)**, issue triage, and post-release checks.",
     )
     role(
         "Taro Food Delivery", "Co-founder, CEO & Product Lead", "Jan 2021–Jan 2023",
-        "Led customer interviews and competitive analysis to set pricing assumptions and scope a minimum viable product (MVP) for informal food vendors in Phnom Penh.",
-        "Led product and technical work, prototyped buyer and vendor flows in Figma, and pitched the concept and forecasts. Reached the 2021 Draper semifinal.",
+        "Led **customer interviews and competitive analysis** to set pricing assumptions and scope a minimum viable product (MVP) for informal food vendors in Phnom Penh.",
+        "Led product and technical work, prototyped buyer and vendor flows in Figma, and pitched the concept and forecasts. Reached the **2021 Draper semifinal**.",
         evidence=(
             "2021 Grinspoon Concept Award · Smith College coverage",
             "https://www.smith.edu/news-events/news/capturing-smiths-entrepreneurial-spirit",
@@ -81,7 +84,7 @@ def build(output, font_dir):
     )
     role(
         "Northeastern University", "Consultant (Technical Product Development)", "Jun 2022–Jan 2023",
-        "Helped design Ada’s SaaS architecture with PhD researchers and UX designers. Integrated front-end and back-end components with pre-trained models in a working alpha.",
+        "Helped design Ada’s SaaS architecture with PhD researchers and UX designers. Integrated front-end and back-end components with pre-trained models in a **working alpha**.",
         "Tested and refined the alpha in design sprints using client and stakeholder feedback. Ada later became Tadavo, a Boston startup.",
     )
     role(
@@ -90,7 +93,7 @@ def build(output, font_dir):
     )
     role(
         "Vertex Pharmaceuticals", "Process Excellence Intern", "Jun–Aug 2021",
-        "Designed operator workflows with embedded procedures and helped integrate Tulip and OSI PI via REST APIs, supporting automation for about 2,500 manufacturing components.",
+        "Designed operator workflows with embedded procedures and helped integrate Tulip and OSI PI via REST APIs, supporting automation for about **2,500 manufacturing components**.",
     )
 
 
