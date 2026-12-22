@@ -58,8 +58,8 @@ def build(output, font_dir):
         "contact",
     )
     add(
-        "Lead customer discovery and MVP scoping, shape enterprise platform priorities, and translate "
-        "user needs and technical constraints into requirements teams can build and validate.",
+        "Product management experience across enterprise investment technology and early-stage SaaS. "
+        "Lead customer discovery and MVP scoping, shape roadmap priorities, and validate releases.",
         "summary",
     )
 
@@ -67,12 +67,12 @@ def build(output, font_dir):
     role(
         "Fidelity Investments", "Full Stack Software Engineer", "Jul 2022–Present",
         "Drive requirements analysis, solution design, and cross-functional delivery for trading and cash management technology in Fidelity’s $1.7T+ money market business.",
-        "Shape backlog priorities with product owners by weighing business value, technical feasibility, delivery risk, and cross-team dependencies. Write user stories and define release criteria.",
+        "Shape roadmap and backlog priorities with product owners by weighing business value, technical feasibility, and dependencies. Write user stories and acceptance criteria.",
         "Coordinate user acceptance testing (UAT), issue triage, and post-release checks.",
     )
     role(
         "Taro Food Delivery", "Co-founder, CEO & Product Lead", "Jan 2021–Jan 2023",
-        "Led customer interviews and competitive research to define pricing assumptions and prioritize MVP scope for a marketplace serving informal vendors in Phnom Penh.",
+        "Led customer interviews and competitive analysis to set pricing assumptions and scope a minimum viable product (MVP) for informal food vendors in Phnom Penh.",
         "Led product and technical work, prototyped buyer and vendor flows in Figma, and pitched the concept and forecasts. Reached the 2021 Draper semifinal.",
         evidence=(
             "2021 Grinspoon Concept Award · Smith College coverage",
@@ -120,8 +120,8 @@ def build(output, font_dir):
     )
     add("<b>Leadership</b> | President, Society of Women Engineers chapter", "detail")
     add(
-        "<b>Product skills</b> | Customer discovery, competitive analysis, product roadmaps, backlog prioritization, "
-        "prototyping, release validation, KPI analysis",
+        "<b>Product skills</b> | Customer discovery, competitive analysis, roadmap planning, backlog prioritization, "
+        "product requirements, prototyping, release validation, KPI analysis",
         "detail",
     )
     add("<b>Tools</b> | SQL, Python, Power BI, Tableau, Figma, Jira, Confluence, ServiceNow, REST APIs", "detail")
