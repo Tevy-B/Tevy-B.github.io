@@ -24,11 +24,11 @@ def build(output, font_dir):
         "name": ParagraphStyle("Name", fontName="Bold", fontSize=29, leading=34, textColor=green),
         "focus": ParagraphStyle("Focus", fontName="Bold", fontSize=11.5, leading=16, textColor=green),
         "contact": ParagraphStyle("Contact", fontName="Regular", fontSize=9.5, leading=14, textColor=muted, spaceBefore=3),
-        "summary": ParagraphStyle("Summary", fontName="Regular", fontSize=11, leading=15, textColor=ink, spaceBefore=9),
-        "section": ParagraphStyle("Section", fontName="Bold", fontSize=10, leading=13, textColor=green, spaceBefore=13, spaceAfter=4),
-        "role": ParagraphStyle("Role", fontName="Regular", fontSize=10.5, leading=14, textColor=ink, spaceBefore=6, spaceAfter=2),
-        "bullet": ParagraphStyle("Bullet", fontName="Regular", fontSize=10.5, leading=15, textColor=ink, leftIndent=11, bulletIndent=0, spaceAfter=2),
-        "detail": ParagraphStyle("Detail", fontName="Regular", fontSize=10.4, leading=14, textColor=ink, spaceAfter=3),
+        "summary": ParagraphStyle("Summary", fontName="Regular", fontSize=10.5, leading=14, textColor=ink, spaceBefore=7),
+        "section": ParagraphStyle("Section", fontName="Bold", fontSize=10, leading=13, textColor=green, spaceBefore=10, spaceAfter=3),
+        "role": ParagraphStyle("Role", fontName="Regular", fontSize=10.5, leading=14, textColor=ink, spaceBefore=5, spaceAfter=2),
+        "bullet": ParagraphStyle("Bullet", fontName="Regular", fontSize=10, leading=13, textColor=ink, leftIndent=11, bulletIndent=0, spaceAfter=2),
+        "detail": ParagraphStyle("Detail", fontName="Regular", fontSize=10, leading=13, textColor=ink, spaceAfter=3),
     }
     story = []
 
@@ -67,8 +67,8 @@ def build(output, font_dir):
     role(
         "Fidelity Investments", "Full Stack Software Engineer", "Jul 2022–Present",
         "Drive requirements analysis, solution design, and cross-functional delivery for trading and cash management technology in Fidelity’s $1.7T+ money market business.",
-        "Shape backlog priorities with product owners by weighing business value, feasibility, and dependencies. Define user stories and acceptance criteria.",
-        "Validate production releases with operations and engineering through testing and issue triage.",
+        "Shape backlog priorities with product owners by weighing business value, technical feasibility, delivery risk, and cross-team dependencies. Write user stories and define release criteria.",
+        "Coordinate user acceptance testing (UAT), issue triage, and post-release checks.",
     )
     role(
         "Taro Food Delivery", "Co-founder, CEO & Product Lead", "Jan 2021–Jan 2023",
@@ -85,9 +85,14 @@ def build(output, font_dir):
         "Tested and refined the alpha in design sprints using client and stakeholder feedback. Ada later became Tadavo, a Boston startup.",
     )
     role(
+        "Toyota Research Institute–sponsored project", "Student Researcher", "Sep 2021–May 2022",
+        "Tested an automated story-generation system, improved a discriminator network, and documented Common Lisp debugging workflows for research collaborators.",
+    )
+    role(
         "Vertex Pharmaceuticals", "Process Excellence Intern", "Jun–Aug 2021",
         "Designed operator workflows with embedded procedures and helped integrate Tulip and OSI PI via REST APIs, supporting automation for about 2,500 manufacturing components.",
     )
+
 
     section("SELECTED RESEARCH")
     add(
@@ -108,12 +113,17 @@ def build(output, font_dir):
 
     add("<b>Complaint Analytics</b> | Built a Tableau dashboard tracking service KPIs across 75,513 complaints.", "detail")
 
-    section("EDUCATION &amp; LEADERSHIP")
+    section("EDUCATION, LEADERSHIP &amp; SKILLS")
     add(
         "<b>Smith College</b> | B.A., Computer Science, minor in Statistical &amp; Data Sciences | 2022",
         "detail",
     )
     add("<b>Leadership</b> | President, Society of Women Engineers chapter", "detail")
+    add(
+        "<b>Product skills</b> | Customer discovery, competitive analysis, product roadmaps, backlog prioritization, "
+        "prototyping, release validation, KPI analysis",
+        "detail",
+    )
     add("<b>Tools</b> | SQL, Python, Power BI, Tableau, Figma, Jira, Confluence, ServiceNow, REST APIs", "detail")
 
     SimpleDocTemplate(
