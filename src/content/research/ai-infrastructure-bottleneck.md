@@ -54,12 +54,14 @@ Microsoft’s Foundry model router selects models per request and supports confi
 
 Choose Frontier first when credible anchor demand, architectural modularity, financing and qualified supply support it. Early deployments can establish representative workloads, acceptance criteria and reuse opportunities before derivative products are funded.
 
+**When I would change course:** Start with Scale if premium demand or reuse cannot justify the added cost. Defer Frontier if qualified supply or financing cannot support an initial launch. Revisit the sequence when those constraints change.
+
 {{figure:roadmap}}
 
 AMD’s CDNA4 family shows how one architecture can support offerings with different capacity, bandwidth and rated board power [3]. This does not show that a premium-first launch reduces cost. AMD and OpenAI’s October 2025 agreement described six gigawatts of planned accelerator deployment across generations [6]. It illustrates demand alignment, not completed installations.
 
 <details class="research-detail">
-<summary>What could reverse the launch sequence</summary>
+<summary>The trade-offs behind the launch sequence</summary>
 
 A premium-first program can yield reusable engineering assets, software and customer knowledge, but packaging, cooling and power may be difficult to adapt. Delaying accessible configurations can give competitors room. Starting with Scale or a more accessible product can reduce initial complexity when premium demand or reuse is insufficient.
 

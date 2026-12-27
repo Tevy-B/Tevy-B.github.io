@@ -4,6 +4,7 @@ import WorkCard from '../components/WorkCard.astro';
 import { getWork, linkedIn, resume } from '../site';
 const [work, archive] = await Promise.all([getWork(), getWork(true)]);
 const evidence = [
+  { entry: archive.find(({ id }) => id === 'valetbike'), path: '/archive/', detail: 'Led a five-person team through MVP planning and delivery of a working station map.' },
   { entry: work.find(({ id }) => id === 'trip-com-hybrid-pilot'), path: '/work/', detail: 'Six data visualizations on retention and employee experience in a randomized hybrid work pilot.' },
   { entry: work.find(({ id }) => id === 'financial-complaints'), path: '/work/', detail: 'A public Tableau workbook covering 75,513 complaints.' },
   { entry: archive.find(({ id }) => id === 'nist'), path: '/archive/', detail: 'MATLAB tools and a surface visualization from measurement research.' },
@@ -15,7 +16,7 @@ const evidence = [
       <div class="hero-copy">
         <p class="eyebrow hero-kicker"><span aria-hidden="true"></span> Product Strategy &amp; Technology</p>
         <h1>Engineering depth.<br /><em>Product judgment.</em></h1>
-        <p class="hero-lead">I’m Tevy Bong, a Full Stack Software Engineer at Fidelity Investments. I work with product owners and operations teams to define platform requirements, weigh delivery trade-offs, and validate releases.</p>
+        <p class="hero-lead">I’m Tevy Bong. At Fidelity, I work with product and operations teams to prioritize platform changes and validate releases. My independent work spans marketplace discovery, customer analytics, and AI infrastructure strategy.</p>
         <div class="actions">
           <a class="button primary" href="#selected-work">Explore my work <span aria-hidden="true">↓</span></a>
           <a class="button secondary" href={linkedIn}>LinkedIn <span aria-hidden="true">→</span></a>

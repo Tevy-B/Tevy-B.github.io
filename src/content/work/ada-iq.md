@@ -5,9 +5,9 @@ evidenceSummary:
 order: 3
 name: Ada IQ
 title: Building an alpha to test a SaaS concept
-description: Working with founders, researchers, and designers to turn an early idea into an alpha stakeholders could try.
+description: Built a working SaaS alpha with researchers and designers so stakeholders could test the workflow end to end.
 category: SaaS product development
-role: Technology Consultant (Product Development)
+role: Consultant (Technical Product Development)
 stage: Early-stage product validation
 period: June 2022–January 2023
 tools: [SaaS prototyping, Front-end and back-end integration, Pre-trained data models]

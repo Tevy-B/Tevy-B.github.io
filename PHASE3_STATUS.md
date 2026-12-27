@@ -64,3 +64,10 @@ The existing Astro Insights collection and article layout support metadata, an e
 - Default-visible article text fell from 2,417 to 1,575 words (34.8%), measured from rendered article text with disclosures closed. The four original figures, citations, simulator, and supporting qualifications remain available.
 - Standard build, six simulator tests, and Chromium acceptance passed at 375, 768, and 1440 pixels. Screenshots are in `review/research-001-editorial/`.
 - Editorial revision approved December 10, 2026. The compiled article and stylesheet are included in the GitHub Pages release.
+
+## Portfolio product evidence review
+
+- The review branch puts Taro’s pickup confirmation decision first, features ValetBike on Home and Work, and clarifies the Fidelity case using documented responsibilities. A specific Fidelity release example awaits details cleared for publication.
+- About and the résumé now include Phi Theta Kappa leadership. About and Ada IQ use the résumé’s consultant title.
+- The brokerage report adds a follow-up test and sharing metadata. The HBM report surfaces when to change launch sequence. Anchor AI documents a three-scenario scripted comparison and a change to its ambiguous-blocker prompt. Live model evaluation and participant research remain pending.
+- The build, six economics tests, and browser checks at 375 and 1440 pixels passed. The Anchor scenario dataset also validated. Release awaits approval.

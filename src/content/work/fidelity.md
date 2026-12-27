@@ -5,7 +5,7 @@ evidenceSummary:
 order: 1
 name: Fidelity Investments
 title: Delivering change on investment platforms
-description: Translating trading and cash management needs into scoped requirements, delivery trade-offs, and release checks.
+description: Mapped downstream dependencies to help teams scope, sequence, and verify changes to trading and cash management workflows.
 category: Investment technology
 role: Full Stack Software Engineer
 stage: Enterprise platform delivery
@@ -19,17 +19,15 @@ Money Market trading and cash management workflows bring together business stake
 
 [Crane Data’s July 2026 U.S. money fund family rankings](https://k8.cranedata.com/archives/news/2026/7/) reported $1.724 trillion in money fund assets for Fidelity Investments. This is firm-level business context.
 
-## My contribution
+## How a change moves from scope to release
 
-I partner with business and technology stakeholders to understand workflows and write functional requirements, user stories, and acceptance criteria. I contribute to roadmap discussions and backlog refinement by surfacing implementation risks and dependencies and weighing them against business value and feasibility. Product owners and partner teams participate in prioritization and release decisions.
+A change in trading or cash management can also change what a downstream team needs to receive and verify. I trace those handoffs with product and operations, then document the expected behavior and dependencies before engineering starts.
 
-## Technical approach
+- **Scope the change.** Translate the operations need into user stories and acceptance criteria. Surface implementation risks and dependencies so product owners and partner teams can weigh business value against delivery effort.
+- **Plan around affected teams.** Identify which data and workflow handoffs change, then use those dependencies to inform release sequencing and test coverage.
+- **Verify the release.** Support user acceptance testing and issue triage, then check expected workflow behavior with product and operations after the release.
 
-I trace business workflows through system and data dependencies to identify where a proposed change may affect another team or an existing operational process. Those dependencies inform acceptance criteria, test coverage, and release sequencing. I use issue triage and post-release checks to verify expected behavior with partner teams.
-
-## From requirements to release
-
-I help make upcoming work ready for development by clarifying acceptance criteria and identifying cross-team dependencies. During delivery, I support user acceptance testing, issue triage, production releases, and post-release validation. The acceptance criteria define the behavior to check. Dependency mapping helps determine which scenarios and partner teams need to be included in validation.
+This summarizes my documented responsibilities across platform changes. Individual release outcomes are confidential or unverified for publication.
 
 ## What I would measure
 

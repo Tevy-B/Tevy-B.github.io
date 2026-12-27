@@ -2,7 +2,8 @@
 import Site from '../../layouts/Site.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import { getWork } from '../../site';
-const work = await getWork();
+const [work, archive] = await Promise.all([getWork(), getWork(true)]);
+const valetBike = archive.find(({ id }) => id === "valetbike");
 ---
 <Site title="Selected Work" description="Product case studies across investment technology, marketplace discovery, SaaS validation, analytics, and research.">
   <section class="wrap section">
@@ -24,6 +25,12 @@ const work = await getWork();
       </article>
       {work.map((entry) => <WorkCard entry={entry} heading="h2" />)}
     </div>
+    {valetBike && <div class="more-work">
+      <a href="/archive/valetbike/">
+        <span><span class="eyebrow">Team leadership</span><strong>{valetBike.data.name}</strong><span class="card-summary">{valetBike.data.description}</span></span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>}
     <p class="archive-link"><a class="text-link" href="/archive/">Browse earlier projects <span aria-hidden="true">→</span></a></p>
   </section>
 </Site>

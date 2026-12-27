@@ -8,7 +8,7 @@ evidenceSummary:
 order: 2
 name: Taro Food Delivery
 title: Designing a marketplace for informal food vendors
-description: A two-sided marketplace concept for Phnom Penh, with a retrospective prototype that shows how order requests become vendor commitments.
+description: A two-sided marketplace concept for Phnom Penh, with a retrospective prototype that explores where vendor confirmation belongs in the pickup flow.
 category: Zero-to-one product
 role: Product strategy and prototyping
 stage: Marketplace concept and MVP development
@@ -18,22 +18,6 @@ evidence:
   label: Smith College coverage
   href: https://www.smith.edu/news-events/news/capturing-smiths-entrepreneurial-spirit
 ---
-
-## The opportunity
-
-Taro explored how a digital marketplace could help informal food vendors in Phnom Penh reach customers online. The concept had to address the needs of both vendors and customers, with a pricing model and operating assumptions that could support the service.
-
-## Discovery and scope
-
-I conducted customer discovery interviews and used market and competitor research to inform the concept. I worked on pricing and financial forecasts, translated needs into product requirements and MVP priorities, and created interactive Figma prototypes of vendor and customer workflows.
-
-## Technical approach
-
-I used Figma to prototype the marketplace from both sides. The flows showed how a customer would find a vendor and how a vendor would participate in the service. I paired the prototypes with requirements and a feature backlog so the team could discuss the minimum workflow needed for an MVP alongside pricing and operating assumptions.
-
-## From prototype to pitch
-
-I coordinated product and technical work and presented strategy, forecasts, and implementation plans to judges. Smith College recognized Taro’s team with a 2021 Grinspoon Concept Award. The outputs of this work included a marketplace concept, prototype flows, and an MVP plan.
 
 ## Retrospective redesign
 
@@ -92,3 +76,19 @@ The trade-off is an extra confirmation step for customers and vendors. In a pilo
 | Vendor effort | Median active handling minutes per reviewed request, including requests that are declined. | Whether the workflow is manageable during service and which step to simplify. |
 
 These measures would be collected in a pilot. The retrospective prototype has no observed results for them.
+
+## Original concept and competition
+
+Taro explored how a digital marketplace could help informal food vendors in Phnom Penh reach customers online. The concept had to address the needs of both vendors and customers, with a pricing model and operating assumptions that could support the service.
+
+## Discovery and scope
+
+I conducted customer discovery interviews and used market and competitor research to inform the concept. I worked on pricing and financial forecasts, translated needs into product requirements and MVP priorities, and created interactive Figma prototypes of vendor and customer workflows.
+
+## Technical approach
+
+I used Figma to prototype the marketplace from both sides. The flows showed how a customer would find a vendor and how a vendor would participate in the service. I paired the prototypes with requirements and a feature backlog so the team could discuss the minimum workflow needed for an MVP alongside pricing and operating assumptions.
+
+## From prototype to pitch
+
+I coordinated product and technical work and presented strategy, forecasts, and implementation plans to judges. Smith College recognized Taro’s team with a 2021 Grinspoon Concept Award. The outputs of this work included a marketplace concept, prototype flows, and an MVP plan.

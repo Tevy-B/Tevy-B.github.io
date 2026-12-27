@@ -121,10 +121,10 @@ def build(output, font_dir):
         "<b>Smith College</b> | B.A., Computer Science, minor in Statistical &amp; Data Sciences | 2022",
         "detail",
     )
-    add("<b>Leadership</b> | President, Society of Women Engineers chapter", "detail")
+    add("<b>Leadership</b> | President, Society of Women Engineers chapter, Smith College", "detail")
+    add("Vice President, Phi Theta Kappa Honor Society, Montgomery College", "detail")
     add(
-        "<b>Product skills</b> | Customer discovery, competitive analysis, roadmap planning, backlog prioritization, "
-        "product requirements, prototyping, release validation, KPI analysis",
+        "<b>Product skills</b> | Discovery, roadmap planning, backlog prioritization, prototyping, KPI analysis",
         "detail",
     )
     add("<b>Tools</b> | SQL, Python, Power BI, Tableau, Figma, Jira, Confluence, ServiceNow, REST APIs", "detail")
