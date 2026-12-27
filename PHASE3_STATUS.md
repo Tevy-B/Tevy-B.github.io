@@ -70,4 +70,4 @@ The existing Astro Insights collection and article layout support metadata, an e
 - The review branch puts Taro’s pickup confirmation decision first, features ValetBike on Home and Work, and clarifies the Fidelity case using documented responsibilities. A specific Fidelity release example awaits details cleared for publication.
 - About and the résumé now include Phi Theta Kappa leadership. About and Ada IQ use the résumé’s consultant title.
 - The brokerage report adds a follow-up test and sharing metadata. The HBM report surfaces when to change launch sequence. Anchor AI documents a three-scenario scripted comparison and a change to its ambiguous-blocker prompt. Live model evaluation and participant research remain pending.
-- The build, six economics tests, and browser checks at 375 and 1440 pixels passed. The Anchor scenario dataset also validated. Release awaits approval.
+- The build, six economics tests, and browser checks at 375 and 1440 pixels passed. The Anchor scenario dataset also validated. The approved release includes the compiled pages and PDF.
